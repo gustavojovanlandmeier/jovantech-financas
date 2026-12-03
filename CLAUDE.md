@@ -3,7 +3,7 @@
 Fluxo de caixa da Jovantech (empresa do Gustavo, só ele, sem sócios nem funcionários) junto com as contas pessoais, mais clientes e orçamentos. Substitui o Excel. Responda sempre em português do Brasil, direto e objetivo.
 
 ## Onde está cada peça
-- **Site:** Cloudflare Pages ligado a este repositório (`main`, sem build, saída `site`). Todo push na `main` publica. Publicar sozinho ao terminar uma mudança (commit + push), sem deixar para o Gustavo.
+- **Site:** Cloudflare **Workers** (projeto `jovantech-financas`, Workers Builds ligado a este repositório, branch `main`, comando `npx wrangler deploy`). O `wrangler.jsonc` publica a pasta `site` como arquivos estáticos. Todo push na `main` publica. Publicar sozinho ao terminar uma mudança (commit + push), sem deixar para o Gustavo.
 - **Autor dos commits:** `--author="gustavojovanlandmeier <353822540+gustavojovanlandmeier@users.noreply.github.com>"`.
 - **Código:** `site/index.html` (app inteiro). Bibliotecas locais: `site/supabase.js` (@supabase/supabase-js 2.45.4 UMD), `site/jspdf.js` (jspdf 2.5.2), `site/jspdf-autotable.js` (3.8.4).
 - **Banco + login:** Supabase, projeto **`dccsbhlzmtrvlkinurpb` (jovantech-financas)**, São Paulo, plano grátis. Separado de propósito do projeto do Controle de Caixas (`lwnsggentahbrtynumgb`) — não misturar.
