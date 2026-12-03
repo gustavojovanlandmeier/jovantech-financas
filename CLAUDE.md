@@ -23,3 +23,7 @@ Fluxo de caixa da Jovantech (empresa do Gustavo, só ele, sem sócios nem funcio
 - Tipos de lançamento: venda, servico, despesa (PJ), retirada (sai da PJ e entra na PF), gasto (PF), receita (PF). Caixa = saldo inicial + tudo pago/recebido (data `pg`).
 - Sem lançamentos reais, painel mostra dados de exemplo (gerados no navegador, nunca gravados).
 - Visual: escuro, tecnológico, menu fixo à direita (barra inferior no celular). Space Grotesk + Inter.
+
+## Painel e períodos (03/12/2026)
+- Filtro de período (Mensal, Bimestral, Trimestral, Semestral, Anual) no topo do Painel, Lançamentos, Vendas e Pessoal (`S.per`, lembrado no aparelho em `localStorage` `jf_per`). Períodos alinhados ao calendário (bimestre jan–fev, trimestre jan–mar…). Gráfico: 12 meses / 6 bimestres / 8 trimestres / 6 semestres / 5 anos. Contas fixas seguem sendo mensais (mês atual dentro do período).
+- Painel personalizável: botão Personalizar → arrastar ou setas para ordenar, tamanho por bloco (¼, ⅓, ½, ⅔, inteira, em grade de 12 colunas), ocultar/mostrar, Restaurar padrão. Salvo em `config.painel` (jsonb `[{id,s,h}]`). Blocos: kpis, orc, graf, prox, margem, nota, pessoal, fixas, proj, cli (`WG`).
