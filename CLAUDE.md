@@ -1,0 +1,25 @@
+# Jovantech Finanças — notas técnicas
+
+Fluxo de caixa da Jovantech (empresa do Gustavo, só ele, sem sócios nem funcionários) junto com as contas pessoais, mais clientes e orçamentos. Substitui o Excel. Responda sempre em português do Brasil, direto e objetivo.
+
+## Onde está cada peça
+- **Site:** Cloudflare Pages ligado a este repositório (`main`, sem build, saída `site`). Todo push na `main` publica. Publicar sozinho ao terminar uma mudança (commit + push), sem deixar para o Gustavo.
+- **Autor dos commits:** `--author="gustavojovanlandmeier <353822540+gustavojovanlandmeier@users.noreply.github.com>"`.
+- **Código:** `site/index.html` (app inteiro). Bibliotecas locais: `site/supabase.js` (@supabase/supabase-js 2.45.4 UMD), `site/jspdf.js` (jspdf 2.5.2), `site/jspdf-autotable.js` (3.8.4).
+- **Banco + login:** Supabase, projeto **`dccsbhlzmtrvlkinurpb` (jovantech-financas)**, São Paulo, plano grátis. Separado de propósito do projeto do Controle de Caixas (`lwnsggentahbrtynumgb`) — não misturar.
+- **Migrações:** `supabase/migrations/`. Ao mudar o banco, salvar o SQL aqui também.
+
+## Acesso
+- Login por e-mail e senha (Supabase Auth). O **primeiro usuário criado vira o dono** (tabela `dono`, gatilho `primeiro_dono`). Todas as tabelas exigem `user_id = auth.uid() and is_dono()`; qualquer outra conta entra e não vê nada (o app mostra "sem acesso" e sai).
+
+## Regras de negócio (do Gustavo, 03/12/2026)
+- Impostos: **revenda 7,47%**, **serviço 9%** (sobre o que sai com nota). Editáveis em Ajustes (`config`).
+- **ICMS interno RS 17%.** Compra com ICMS menor (ex.: 4%) soma a diferença (DIFAL) ao custo: `custo × (1 + (17 − icms)/100)`.
+- Orçamento por item: part number (opcional), nome, custo unit., ICMS da compra, qtd compra, qtd venda, venda unit. → total compra (com DIFAL), total venda, imposto, lucro. Lucro usa o custo das **unidades vendidas**; total compra é o desembolso.
+- PDF do orçamento (jsPDF) mostra só o que o cliente vê: itens, qtd, unitário, total, condições e observações. Nunca custo/margem.
+- WhatsApp: no celular usa o compartilhamento do sistema com o PDF anexado; no computador baixa o PDF e abre `wa.me` com a mensagem. E-mail: baixa o PDF e abre `mailto:`. Enviar muda rascunho → enviado.
+- "Aprovado: lançar venda" cria lançamentos: venda (produtos, com custo das unidades vendidas), serviço, compra da mercadoria (despesa Mercadoria, sem DIFAL) e DIFAL (despesa Impostos). Marca o orçamento `aprovado` + `lancado`.
+- Clientes: cadastro pelo CNPJ via BrasilAPI (`brasilapi.com.br/api/cnpj/v1/`), com reserva em `publica.cnpj.ws`. Clientes são só empresas (CNPJ).
+- Tipos de lançamento: venda, servico, despesa (PJ), retirada (sai da PJ e entra na PF), gasto (PF), receita (PF). Caixa = saldo inicial + tudo pago/recebido (data `pg`).
+- Sem lançamentos reais, painel mostra dados de exemplo (gerados no navegador, nunca gravados).
+- Visual: escuro, tecnológico, menu fixo à direita (barra inferior no celular). Space Grotesk + Inter.
