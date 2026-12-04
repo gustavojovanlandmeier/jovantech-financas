@@ -139,6 +139,10 @@ label.f{display:grid;gap:6px;font-size:12.5px;color:var(--mute);align-content:st
 .aqtop{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 @media(max-width:1060px){.dw{grid-column:span max(6,var(--w))}}
 @media(max-width:660px){.dw{grid-column:1/-1}.dw.fx{height:auto}.dw.fx>.wb{overflow:visible}}
+/* carteira */
+.cdot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.cdot.lg{width:30px;height:30px;display:grid;place-items:center;color:#fff;font:600 12px 'Space Grotesk',sans-serif}
+.ctab{font-size:12.5px}.ctab td,.ctab th{padding:7px 6px}.ctab th{font-size:11.5px}
+body[data-v=carteira] .card,body[data-v=carteira] .wb{font-size:12.5px}
 /* ações monitoradas */
 .aq{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.aq:first-child{border-top:0}
 .aq .lg{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 12px 'Space Grotesk',sans-serif;flex:none;letter-spacing:-.02em}
@@ -150,32 +154,32 @@ label.f{display:grid;gap:6px;font-size:12.5px;color:var(--mute);align-content:st
 .aqh{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);padding:8px 0 6px;border-bottom:2px solid color-mix(in srgb,var(--acc) 25%,transparent)}.aqh span{background:var(--accbg);color:var(--acc);border-radius:99px;padding:0 7px;font-size:11px;letter-spacing:0}
 .aqc .aq:first-of-type{border-top:0}
 /* dashboards mais compactos */
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .top{margin-bottom:14px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .top h1{font-size:clamp(19px,1.9vw,23px)}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.grid,.cols,.col){gap:12px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .c2b{margin-top:12px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .card{padding:13px 15px;border-radius:14px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .card>.h h3{font-size:13.5px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .kpi .v{font-size:clamp(16px,1.5vw,19px);margin-top:5px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.kpi .l,.kpi .d){font-size:11.5px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .strip>div{padding:9px 14px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .strip .v{font-size:17px;margin-top:3px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.strip .l,.strip .d){font-size:11.5px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .wh{height:34px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .wh h3{font-size:12.5px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .wb{padding:9px 12px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .row{padding:6px 0;font-size:12px;gap:10px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.tl,.pr){min-height:0;padding:6px 8px;font-size:12px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .orow{padding:6px 0;font-size:12px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .mini{padding:7px 11px}body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .mini b{font-size:14px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .ptab{height:32px;font-size:12.5px;padding:0 13px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .fig{min-height:220px}body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .fig.big{min-height:280px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .tile{width:24px;height:24px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .aq{padding:6px 0;gap:10px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .aq .lg{width:30px;height:30px;font-size:10px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.aq .t b,.aq .v b){font-size:13px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.aq .t span,.aq .v span){font-size:11.5px}
-body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .aq .sp{width:56px;height:22px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .top{margin-bottom:14px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .top h1{font-size:clamp(19px,1.9vw,23px)}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) :is(.grid,.cols,.col){gap:12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .c2b{margin-top:12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .card{padding:13px 15px;border-radius:14px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .card>.h h3{font-size:13.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .kpi .v{font-size:clamp(16px,1.5vw,19px);margin-top:5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) :is(.kpi .l,.kpi .d){font-size:11.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .strip>div{padding:9px 14px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .strip .v{font-size:17px;margin-top:3px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) :is(.strip .l,.strip .d){font-size:11.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .wh{height:34px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .wh h3{font-size:12.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .wb{padding:9px 12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .row{padding:6px 0;font-size:12px;gap:10px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) :is(.tl,.pr){min-height:0;padding:6px 8px;font-size:12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .orow{padding:6px 0;font-size:12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .mini{padding:7px 11px}body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .mini b{font-size:14px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .ptab{height:32px;font-size:12.5px;padding:0 13px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .fig{min-height:220px}body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .fig.big{min-height:280px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .tile{width:24px;height:24px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .aq{padding:6px 0;gap:10px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .aq .lg{width:30px;height:30px;font-size:10px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) :is(.aq .t b,.aq .v b){font-size:13px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) :is(.aq .t span,.aq .v span){font-size:11.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal],[data-v=carteira]) .aq .sp{width:56px;height:22px}
 /* parcelas */
 .pbox{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;background:var(--panel2)}
 .pbox>.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pbox>.ph b{font:600 14px 'Space Grotesk',sans-serif}.pbox>.ph .n{margin-left:auto;font-weight:600}
@@ -409,7 +413,7 @@ clientes:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy
 pessoal:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
 projecao:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
 ajustes:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
-banco:'<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',inicio:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',dpessoal:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',extratopf:'<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',extrato:'<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',estoque:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',plus:'<path d="M12 5v14M5 12h14"/>',l:'<path d="m15 18-6-6 6-6"/>',r:'<path d="m9 18 6-6-6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+banco:'<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',carteira:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.3"/>',inicio:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',dpessoal:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',extratopf:'<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',extrato:'<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',estoque:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',plus:'<path d="M12 5v14M5 12h14"/>',l:'<path d="m15 18-6-6 6-6"/>',r:'<path d="m9 18 6-6-6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>',
 trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
 search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 wa:'<path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.6l1.2-1.2 2 1-.4 1.5c-3.6.6-8-3.8-7.4-7.4l1.5-.4 1 2z"/>',wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7V21h3.3l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',down:'<path d="M12 4v16M5 13l7 7 7-7"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',ext:'<path d="M7 17 17 7M8 7h9v9"/>',out:'<path d="M15 12H3M10 7l-5 5 5 5M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>',up:'<path d="m6 15 6-6 6 6"/>',dn:'<path d="m6 9 6 6 6-6"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'};
@@ -469,7 +473,7 @@ const cashD=i=>i.pago?(i.pg||i.data):null;
 const dueD=i=>i.venc||i.data;
 
 const DEF={aliq_revenda:7.47,aliq_servico:9,icms_rs:17,ini_pj:0,ini_pf:0,validade_dias:7,condicoes:'Pagamento: à vista ou boleto 30 dias.\nPrazo de entrega: a combinar.',empresa:{},bancos:{},menu:{}};
-const S={L:[],C:[],O:[],E:[],X:[],xconta:'pj',eq:'',pkq:'',demo:[],cfg:{...DEF},cfgRow:false,mes:TODAY.slice(0,7),per:(()=>{try{return +localStorage.getItem('jf_per')||1}catch(_){return 1}})(),f:{esc:'todos',q:''},cq:'',oq:'',last:'',form:null,orc:null,dirty:false,user:null,PE:{}};
+const S={L:[],C:[],O:[],E:[],X:[],IP:[],IH:[],CH:[],xconta:'pj',eq:'',pkq:'',demo:[],cfg:{...DEF},cfgRow:false,mes:TODAY.slice(0,7),per:(()=>{try{return +localStorage.getItem('jf_per')||1}catch(_){return 1}})(),f:{esc:'todos',q:''},cq:'',oq:'',last:'',form:null,orc:null,dirty:false,user:null,PE:{}};
 const demo=()=>!S.L.length;
 const items=()=>demo()?S.demo:S.L;
 const cfg=()=>(demo()&&!S.cfgRow)?{...S.cfg,ini_pj:9000,ini_pf:3000}:S.cfg;
@@ -612,7 +616,11 @@ const WG={
  prox:{t:'Receber e pagar',hc:'#C0623B',dk:1,go:'contas'},
  pessoal:{t:'Pessoal',hc:'#6B5CA5',go:'pessoal'},
  acoes:{t:'Ações monitoradas',hc:'#253A57'},
- kpf:{t:'Indicadores pessoais',strip:1}};
+ kpf:{t:'Indicadores pessoais',strip:1},
+ ckpi:{t:'Resumo da carteira',strip:1},
+ cpos:{t:'Posições',hc:'#253A57'},
+ ccor:{t:'Corretoras',hc:'#2E5E86'},
+ chist:{t:'Evolução do patrimônio',hc:'#1E8A6E'}};
 const DEFLAY=[['kpis',0],['graf',1],['orc',1],['fixas',1],['cli',1],['proj',2],['nota',2],['margem',2],['atal',3],['prox',3],['pessoal',3]];
 function layout(){const sv=Array.isArray(S.cfg.painel)?S.cfg.painel.filter(x=>WG[x.id]&&x.c!=null):[];const out=sv.map(x=>({id:x.id,c:x.id==='kpis'?0:Math.min(3,Math.max(1,+x.c||1)),h:!!x.h}));for(const[id,c]of DEFLAY)if(!out.some(x=>x.id===id))out.push({id,c,h:false});return out}
 function proxRow(i){const inn=isIn(i),k=diffD(TODAY,dueD(i)),pl=k<0?`<span class="pill p-out">venceu</span>`:k===0?'<span class="pill p-warn">hoje</span>':`<span class="pill p-mute">${dm(dueD(i))}</span>`;
@@ -636,6 +644,7 @@ function nCols(){const w=($('#main')||{}).clientWidth||1200;return w>=1060?3:w>=
 /* ---------- dashboards em grade (Principal, Jovantech, Pessoal): ordem, largura e altura de cada bloco; salvo em config.dash ---------- */
 const DASHS={inicio:{def:[['acoes',12]],cat:['acoes','prox','atal','proj','graf']},
  painel:{def:[['kpis',12],['graf',4],['proj',4],['atal',4],['orc',4],['nota',4],['prox',4],['fixas',4],['margem',4],['pessoal',4],['cli',4]],cat:['kpis','graf','proj','atal','orc','nota','prox','fixas','margem','pessoal','cli','acoes']},
+ carteira:{def:[['ckpi',12],['cpos',8],['ccor',4],['acoes',8],['chist',4]],cat:['ckpi','cpos','ccor','chist','acoes']},
  dpessoal:{def:[['kpf',12],['acoes',8],['pessoal',4],['fixas',4]],cat:['kpf','acoes','pessoal','fixas','proj','prox','atal']}};
 const DW=[[3,'¼'],[4,'⅓'],[6,'½'],[8,'⅔'],[12,'Inteira']],DH=[['a','Auto'],['p','Baixa'],['m','Média'],['g','Alta']],DHPX={p:260,m:380,g:540};
 function dDef(k){const D=DASHS[k],L=D.def.map(([id,w])=>({id,w,ht:'a',h:false}));for(const id of D.cat)if(!L.some(x=>x.id===id))L.push({id,w:WG[id].strip?12:4,ht:'a',h:true});return L}
@@ -650,8 +659,8 @@ function dashGrid(k){S._a=aggP(0);S._p=aggP(-1);const ed=S.dedit===k,L=ed?S.dlay
  const ctl=(w,i)=>ed?`<button class="wi" data-act="dMove" data-w="${w.id}" data-d="-1" aria-label="Mover para trás"${i===0?' disabled':''}>${ic('l')}</button><button class="wi" data-act="dMove" data-w="${w.id}" data-d="1" aria-label="Mover para frente"${i===vis.length-1?' disabled':''}>${ic('r')}</button><button class="wi" data-act="dHide" data-w="${w.id}" aria-label="Ocultar">${ic('x')}</button>`:'';
  const szb=w=>ed?`<div class="dsz">${WG[w.id].strip?'':`<span>Largura</span><span class="wsz">${DW.map(([v,l])=>`<button class="${w.w===v?'on':''}" data-act="dW" data-w="${w.id}" data-v="${v}">${l}</button>`).join('')}</span><span>Altura</span><span class="wsz">${DH.map(([v,l])=>`<button class="${w.ht===v?'on':''}" data-act="dH" data-w="${w.id}" data-v="${v}">${l}</button>`).join('')}</span>`}</div>`:'';
  const card=(w,i)=>{const g=WG[w.id],st=`--w:${g.strip?12:w.w}${w.ht!=='a'&&!g.strip?';--hh:'+DHPX[w.ht]+'px':''}`,cls=`dw${w.ht!=='a'&&!g.strip?' fx':''}`;
-  if(g.strip)return `<div class="${cls} dstrip" data-w="${w.id}" style="${st}"${ed?' draggable="true"':''}>${ed?`<header class="wh" style="--hc:#687789"><span class="sq"></span><h3>${esc(g.t)}</h3><span class="sp"></span>${ctl(w,i)}</header>`:''}<div class="strip" style="margin:0">${w.id==='kpis'?stripHTML():kpfHTML()}</div></div>`;
-  let sub='',body='';if(w.id==='acoes'){body=acoesBody()}else{[sub,body]=wInfo(w.id)}
+  if(g.strip)return `<div class="${cls} dstrip" data-w="${w.id}" style="${st}"${ed?' draggable="true"':''}>${ed?`<header class="wh" style="--hc:#687789"><span class="sq"></span><h3>${esc(g.t)}</h3><span class="sp"></span>${ctl(w,i)}</header>`:''}<div class="strip" style="margin:0">${w.id==='kpis'?stripHTML():w.id==='ckpi'?ckpiHTML():kpfHTML()}</div></div>`;
+  let sub='',body='';if(w.id==='acoes'){body=acoesBody()}else if(CW[w.id]){[sub,body]=CW[w.id]()}else{[sub,body]=wInfo(w.id)}
   const tools=ed?ctl(w,i):`${g.go?`<a class="wi" href="#${g.go}" aria-label="Abrir ${esc(g.t)}" title="Abrir">${ic('ext')}</a>`:''}<button class="wi" data-act="dEdit" data-k="${k}" aria-label="Organizar" title="Organizar e mudar tamanhos">${ic('ajustes')}</button>`;
   return `<section class="${cls} wd${g.dk?' dk':''}" data-w="${w.id}" style="${st}"${ed?' draggable="true"':''}><header class="wh" style="--hc:${g.hc}"><span class="sq"></span><h3>${esc(g.t)}</h3>${sub?`<span class="ws">· ${sub}</span>`:''}<span class="sp"></span>${tools}</header>${szb(w)}<div class="wb">${body}</div></section>`};
  return edMsg+`<div class="dg${ed?' dedit':''}">${vis.map(card).join('')||'<div class="empty" style="grid-column:1/-1">Nenhum bloco. Clique em Organizar para adicionar.</div>'}</div>`}
@@ -712,9 +721,9 @@ function aqSym(t){t=t.trim().toUpperCase().replace(/\s+/g,'');if(!t)return null;
  if(/^[A-Z]{6}$/.test(t)&&['USD','BRL','EUR','GBP','JPY','ARS','CNY','CHF','CAD','AUD'].includes(t.slice(0,3))&&['USD','BRL','EUR','GBP','JPY','ARS','CNY','CHF','CAD','AUD'].includes(t.slice(3)))return{s:(t.slice(0,3)==='USD'?t.slice(3):t)+'=X',l:t};
  if(/^[A-Z0-9.^=\-]{1,20}$/.test(t))return{s:t,l:t.replace(/\.SA$/,'')};return null}
 S.cot={};S.cotT=0;S.cotErr='';
-async function cotLoad(force){const L=acoes();if(!force&&Date.now()-S.cotT<55000)return;S.cotT=Date.now();
- try{const r=await fetch('/api/cotacoes?s='+encodeURIComponent(L.map(a=>a.s).join(',')));if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();for(const q of j.q||[])S.cot[q.s]=q;S.cotErr=''}catch(e){S.cotErr='Não foi possível atualizar as cotações agora.'}
- const el=$('#aq_b');if(el)el.innerHTML=aqRows();const tt=$('#aq_t');if(tt)tt.textContent=aqHora()}
+async function cotLoad(force){if(!force&&Date.now()-S.cotT<55000)return;S.cotT=Date.now();const all=[...new Set([...acoes().map(a=>a.s),...(S.IP||[]).map(p=>p.simbolo),'BRL=X'])];
+ try{for(let i=0;i<all.length;i+=40){const r=await fetch('/api/cotacoes?s='+encodeURIComponent(all.slice(i,i+40).join(',')));if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();for(const q of j.q||[])S.cot[q.s]=q}S.cotErr=''}catch(e){S.cotErr='Não foi possível atualizar as cotações agora.'}
+ const el=$('#aq_b');if(el)el.innerHTML=aqRows();const tt=$('#aq_t');if(tt)tt.textContent=aqHora();if(S.last==='carteira'&&!S.dedit&&!$('#modal').classList.contains('on'))render()}
 const aqHora=()=>S.cotT?'atualizado '+new Date(S.cotT).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
 function aqSpark(v,up){if(!v||v.length<2)return '';const mn=Math.min(...v),mx=Math.max(...v),w=70,h=26,r=mx-mn||1;const pts=v.map((y,i)=>[(i/(v.length-1))*w,h-2-((y-mn)/r)*(h-4)]);
  return `<svg class="sp" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" style="fill:none;stroke:var(${up?'--in':'--out'});stroke-width:1.6;stroke-linejoin:round"/></svg>`}
@@ -737,9 +746,63 @@ function aqAddForm(err){$('#sheet').innerHTML=`<div class="h"><h3 style="font-si
  <label class="f">Grupo<select id="aq_g"><option value="">Automático</option>${AQG.map(([g,t])=>`<option value="${g}">${t}</option>`).join('')}</select></label></div>
  <div class="err">${esc(err||'')}</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="aqAddOk">${ic('plus')} Adicionar</button></div>`;openModal();setTimeout(()=>{const e=$('#aq_s');if(e)e.focus()},60)}
 async function aqSave(L){try{await saveCfg({acoes:L})}catch(_){}}
-setInterval(()=>{if(!document.hidden&&(S.last==='inicio'||S.last==='dpessoal')&&!$('#app').hidden)cotLoad(false)},60000);
+setInterval(()=>{if(!document.hidden&&['inicio','dpessoal','painel','carteira'].includes(S.last)&&!$('#app').hidden)cotLoad(false)},60000);
 V.inicio=()=>top('Visão','Dashboard',new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),false,dBtns('inicio'))+dashGrid('inicio');
 V.dpessoal=()=>{const a=aggP(0);return top('Pessoal','Dashboard Pessoal',`Entraram ${brl(a.pfIn)} e saíram ${brl(a.pfOut)} ${perW()} na conta pessoal.`,true,dBtns('dpessoal'))+dashGrid('dpessoal')};
+
+/* ---------- carteira de investimentos (posições em invest_pos; Binance/Bybit pela função corretoras-sync, região sa-east-1) ---------- */
+const CORR={binance:{n:'Binance',c:'#F0B90B',api:1},bybit:{n:'Bybit',c:'#1F2937',api:1},nomad:{n:'Nomad',c:'#2E5E86'},rico:{n:'Rico',c:'#E35205'},outra:{n:'Outra',c:'#687789'}};
+const ipFrom=r=>({...r,qtd:+r.qtd,preco_medio:r.preco_medio==null?null:+r.preco_medio,preco_ref:r.preco_ref==null?null:+r.preco_ref});
+const fxUSD=()=>{const q=S.cot['BRL=X'];return q&&q.preco?q.preco:null};
+function ipVal(p){const q=S.cot[p.simbolo],pr=q&&!q.erro&&q.preco?q.preco:p.preco_ref,fx=p.moeda==='USD'?fxUSD():1,v=pr!=null?p.qtd*pr:null,c=p.preco_medio!=null?p.qtd*p.preco_medio:null;
+ return{pr,v,vb:v!=null&&fx?v*fx:null,c,cb:c!=null&&fx?c*fx:null,res:v!=null&&c!=null?v-c:null,pct:v!=null&&c?(v-c)/c*100:null,dia:q&&q.pct!=null?q.pct:null,diab:q&&q.var!=null&&fx?q.var*p.qtd*fx:null}}
+function ipTot(L){let v=0,c=0,cv=0,d=0,sem=0;for(const p of L){const k=ipVal(p);if(k.vb==null){sem++;continue}v+=k.vb;if(k.cb!=null){c+=k.cb;cv+=k.vb}if(k.diab!=null)d+=k.diab}return{v,c,cv,res:cv-c,pct:c?(cv-c)/c*100:null,d,sem}}
+const fM=(v,m)=>v==null?'—':(m==='USD'?'US$ ':'R$ ')+fNum(v,2);
+const fQ=v=>v==null?'—':(+v).toLocaleString('pt-BR',{maximumFractionDigits:8});
+function ckpiHTML(){const t=ipTot(S.IP),fx=fxUSD(),sg=v=>v>=0?'up':'dn';
+ const it=[['Patrimônio',brl(t.v),t.sem?`${t.sem} sem cotação`:`${S.IP.length} posições`,'acc'],['Investido',t.c?brl(t.c):'—','onde há preço médio','pf'],['Resultado',t.c?`<span class="${sg(t.res)}">${t.res>=0?'+':'−'}${brl(Math.abs(t.res))}</span>`:'—',t.pct!=null?`<span class="${sg(t.res)}">${t.res>=0?'+':'−'}${fNum(Math.abs(t.pct),2)}%</span> sobre o custo`:'informe o preço médio','in'],['Hoje',`<span class="${sg(t.d)}">${t.d>=0?'+':'−'}${brl(Math.abs(t.d))}</span>`,'variação do dia','warn'],['Dólar',fx?'R$ '+fNum(fx,4):'—','para converter US$','line2']];
+ return it.map(([l,v,d,c])=>`<div><div class="l"><i class="tag" style="background:var(--${c})"></i>${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('')}
+function cposW(){const ks=Object.keys(CORR).filter(k=>S.IP.some(p=>p.corretora===k));setTimeout(()=>cotLoad(false),0);
+ const row=p=>{const k=ipVal(p),cl=k.res==null?'m':k.res>=0?'up':'dn';return `<tr><td data-l="Ativo"><b>${esc(p.rotulo||p.simbolo)}</b>${p.origem==='api'?' <span class="pill p-acc" style="font-size:10.5px">API</span>':''}<div class="m">${esc(p.nome||(S.cot[p.simbolo]||{}).nome||'')}</div></td><td class="r" data-l="Qtd">${fQ(p.qtd)}</td><td class="r" data-l="Preço médio">${fM(p.preco_medio,p.moeda)}</td><td class="r" data-l="Preço">${fM(k.pr,p.moeda)}${k.dia!=null?`<div class="${k.dia>=0?'up':'dn'}" style="font-size:11.5px">${k.dia>=0?'+':'−'}${fNum(Math.abs(k.dia),2)}%</div>`:''}</td><td class="r" data-l="Valor" style="font-weight:600">${k.vb!=null?brl(k.vb):'—'}${p.moeda==='USD'&&k.v!=null?`<div class="m" style="font-size:11.5px">${fM(k.v,'USD')}</div>`:''}</td><td class="r ${cl}" data-l="Resultado">${k.res==null?'<span class="m">—</span>':`${k.res>=0?'+':'−'}${fM(Math.abs(k.res),p.moeda)}<div style="font-size:11.5px">${k.res>=0?'+':'−'}${fNum(Math.abs(k.pct),2)}%</div>`}</td><td class="r"><button class="ib" style="display:inline-grid" data-act="ipEdit" data-id="${esc(p.id)}" aria-label="Editar">${ic('edit')}</button></td></tr>`};
+ return[`${S.IP.length} ativos`,`<div class="aqtop"><span class="m">Valores em R$ pelo dólar de hoje</span><div style="margin-left:auto"><button class="btn sm" data-act="ipNew">${ic('plus')} Adicionar posição</button></div></div>`+(ks.length?ks.map(k=>{const L=S.IP.filter(p=>p.corretora===k).sort((a,b)=>(ipVal(b).vb||0)-(ipVal(a).vb||0)),t=ipTot(L);
+  return `<div class="aqh" style="margin-top:10px"><span class="cdot" style="background:${CORR[k].c}"></span>${CORR[k].n}<span>${L.length}</span><b style="margin-left:auto;color:var(--ink);font-size:12.5px;text-transform:none;letter-spacing:0">${brl(t.v)}</b></div><table class="tbl stack ctab"><thead><tr><th>Ativo</th><th class="r">Qtd</th><th class="r">Preço médio</th><th class="r">Preço</th><th class="r">Valor</th><th class="r">Resultado</th><th></th></tr></thead><tbody>${L.map(row).join('')}</tbody></table>`}).join(''):'<div class="empty">Nenhuma posição ainda. Conecte a Binance/Bybit ou adicione posições da Nomad e da Rico.</div>')]}
+function ccorW(){const tot=ipTot(S.IP).v||0;
+ return['',`<div class="aqtop"><span class="m">${S.CH.some(c=>c.ultimo_sync)?'último sync '+new Date(Math.max(...S.CH.map(c=>c.ultimo_sync?Date.parse(c.ultimo_sync):0))).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</span><div style="margin-left:auto"><button class="btn sm pri" data-act="ipSync"${S.CH.length?'':' disabled title="Conecte uma corretora primeiro"'}>${ic('down')} Sincronizar</button></div></div>`+Object.entries(CORR).filter(([k])=>k!=='outra'||S.IP.some(p=>p.corretora==='outra')).map(([k,c])=>{const L=S.IP.filter(p=>p.corretora===k),v=ipTot(L).v,ch=S.CH.find(x=>x.corretora===k);
+  return `<div class="row"><span class="cdot lg" style="background:${c.c}">${c.n[0]}</span><div class="t"><div style="font-weight:600">${c.n}</div><div class="m">${c.api?(ch?(ch.ultimo_erro?`<span class="dn">erro: ${esc(ch.ultimo_erro.slice(0,80))}</span>`:`API conectada · chave •••${esc(ch.final)}`):'API não conectada'):'manual'}</div></div><div class="n" style="min-width:90px">${brl(v)}<div class="m">${tot?fNum(v/tot*100,1):'0'}%</div></div>${c.api?`<button class="btn sm" data-act="ipKey" data-k="${k}">${ch?'Chave':'Conectar'}</button>`:`<button class="btn sm" data-act="ipNew" data-k="${k}">${ic('plus')}</button>`}</div>`}).join('')]}
+function chistW(){const H=S.IH.slice(-120);if(H.length<2)return['',`<div class="empty" style="padding:18px 0">O gráfico começa a se formar a partir de amanhã: o app guarda o valor da carteira uma vez por dia quando você abre esta tela.</div>`];
+ const w=320,h=120,vs=H.map(x=>x.total_brl),mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1,pts=vs.map((v,i)=>[i/(vs.length-1)*w,h-6-(v-mn)/r*(h-12)]),up=vs.at(-1)>=vs[0];
+ return[`${H.length} dias`,`<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:150px" preserveAspectRatio="none"><path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" style="fill:none;stroke:var(${up?'--in':'--out'});stroke-width:2;vector-effect:non-scaling-stroke"/></svg><div class="row" style="border:0"><span class="m">${dmy(H[0].data)}</span><div class="t"></div><span class="m">${dmy(H.at(-1).data)}</span></div><div class="row"><div class="t">Variação no período</div><div class="n ${up?'up':'dn'}">${up?'+':'−'}${brl(Math.abs(vs.at(-1)-vs[0]))}</div></div>`]}
+const CW={cpos:cposW,ccor:ccorW,chist:chistW};
+async function ipHist(){const t=ipTot(S.IP);if(!S.IP.length||t.sem||!(t.v>0)||!fxUSD())return;const d=TODAY,h=S.IH.find(x=>x.data===d);if(h&&Math.abs(h.total_brl-t.v)<0.5)return;
+ const row={data:d,total_brl:r2(t.v),custo_brl:t.c?r2(t.c):null};const{error}=await sb.from('invest_hist').upsert(row);if(!error){if(h)Object.assign(h,row);else S.IH.push(row)}}
+async function chLoad(){const{data}=await sb.rpc('chaves_status');S.CH=Array.isArray(data)?data:[]}
+V.carteira=()=>{if(!S._chl){S._chl=1;chLoad().then(()=>{if(S.last==='carteira')render()})}setTimeout(ipHist,1500);
+ return top('Investimentos','Carteira de Investimentos','Binance e Bybit pela API (somente leitura) · Nomad e Rico com posições informadas por você.',false,dBtns('carteira'))+dashGrid('carteira')};
+function ipForm(p,err){const f=S.ipf=p;const api=f.origem==='api';
+ $('#sheet').innerHTML=`<div class="h"><h3 style="font-size:18px">${f.id?'Editar posição':'Nova posição'}</h3><button class="ib" data-act="close" aria-label="Fechar" style="margin-left:auto">${ic('x')}</button></div>
+ ${api?'<div class="hint" style="margin-top:0">Quantidade vem da API da corretora. Aqui você só informa o preço médio para o app calcular o resultado.</div>':'<div class="hint" style="margin-top:0">Ex.: Nomad: VOO, AAPL, IVV · Rico: PETR4, BOVA11, IVVB11 · Cripto: BTCUSDT.</div>'}
+ <div class="fg"><label class="f">Corretora<select id="ip_c"${api?' disabled':''}>${Object.entries(CORR).map(([k,c])=>`<option value="${k}"${k===f.corretora?' selected':''}>${c.n}</option>`).join('')}</select></label>
+ <label class="f">Código<input id="ip_s" value="${esc(f.rotulo||'')}" placeholder="AAPL, PETR4, BTCUSDT" style="text-transform:uppercase" autocomplete="off"${api?' disabled':''}></label>
+ <label class="f">Quantidade<input id="ip_q" inputmode="decimal" value="${esc(f.qtd!=null?String(f.qtd).replace('.',','):'')}"${api?' disabled':''}></label>
+ <label class="f">Preço médio (${f.moeda==='BRL'?'R$':'US$ ou R$ conforme o ativo'})<input id="ip_pm" inputmode="decimal" value="${esc(f.preco_medio!=null?String(f.preco_medio).replace('.',','):'')}" placeholder="opcional"></label>
+ <label class="f w">Nome (opcional)<input id="ip_n" value="${esc(f.nome||'')}"></label></div>
+ <div class="err">${esc(err||'')}</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap">${f.id&&!api?`<button class="btn" style="color:var(--out);margin-right:auto" data-act="ipDel">${ic('trash')} Excluir</button>`:''}<button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="ipSave">${ic('check')} Salvar</button></div>`;openModal()}
+async function ipSave(){const f=S.ipf,api=f.origem==='api',pm=$('#ip_pm').value.trim(),row={preco_medio:pm===''?null:num(pm),nome:$('#ip_n').value.trim()||null};
+ if(row.preco_medio!=null&&!(row.preco_medio>=0))return ipForm(f,'Preço médio inválido.');
+ if(!api){const r=aqSym($('#ip_s').value),q=num($('#ip_q').value);if(!r)return ipForm(f,'Informe o código.');if(!(q>0))return ipForm(f,'Informe a quantidade.');
+  Object.assign(row,{corretora:$('#ip_c').value,simbolo:r.s,rotulo:r.l,qtd:q,moeda:/\.SA$|^\^BVSP$/.test(r.s)||/-BRL$/.test(r.s)?'BRL':'USD',classe:/\.SA$/.test(r.s)?'br':/=X$|-(USD|BRL)$/.test(r.s)?'cm':'us',origem:'manual',atualizado:new Date().toISOString()})}
+ const q0=f.id?sb.from('invest_pos').update(row).eq('id',f.id).select().single():sb.from('invest_pos').insert(row).select().single();const{data,error}=await q0;
+ if(error)return ipForm(f,/invest_pos_uk|duplicate/.test(error.message)?'Esse ativo já está nessa corretora. Edite a posição existente.':'Não foi possível salvar: '+error.message);
+ const n=ipFrom(data),i=S.IP.findIndex(x=>x.id===n.id);if(i>=0)S.IP[i]=n;else S.IP.push(n);closeModal();toast('Posição salva');S.cotT=0;render()}
+function ipKeyForm(k,err){const c=CORR[k],ch=S.CH.find(x=>x.corretora===k);
+ $('#sheet').innerHTML=`<div class="h"><h3 style="font-size:18px">Conectar ${c.n}</h3><button class="ib" data-act="close" aria-label="Fechar" style="margin-left:auto">${ic('x')}</button></div>
+ <div class="hint" style="margin-top:0">${k==='binance'?'No site da Binance: <b>Perfil › Gerenciamento de API › Criar API › Chave gerada pelo sistema</b>. Deixe marcado só <b>Habilitar leitura</b> (Enable Reading). <b>Não</b> marque negociação nem saque.':'No site da Bybit: <b>Perfil › API › Criar nova chave › Chaves geradas pelo sistema › Transação de API</b>. Em permissões escolha <b>Somente leitura</b> e marque Conta unificada e Ativos. <b>Não</b> dê permissão de negociação nem de saque.'}<br>A chave fica guardada no servidor e o app nunca mostra de volta.</div>
+ ${ch?`<div class="row" style="margin-top:8px"><div class="t">Chave atual •••${esc(ch.final)}</div><button class="btn sm" style="color:var(--out)" data-act="ipKeyDel" data-k="${k}">Remover</button></div>`:''}
+ <div class="fg"><label class="f w">API Key<input id="ck_k" autocomplete="off" spellcheck="false"></label><label class="f w">Secret Key<input id="ck_s" type="password" autocomplete="off" spellcheck="false"></label></div>
+ <div class="err">${esc(err||'')}</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="ipKeySave" data-k="${k}">${ic('check')} Salvar e sincronizar</button></div>`;openModal()}
+async function ipSync(){const{data:{session}}=await sb.auth.getSession();const r=await fetch(SB_URL+'/functions/v1/corretoras-sync?forceFunctionRegion=sa-east-1',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:SB_KEY,'Content-Type':'application/json','x-region':'sa-east-1'},body:'{}'});
+ const j=await r.json().catch(()=>({}));const{data}=await sb.from('invest_pos').select('*').order('criado_em');S.IP=(data||[]).map(ipFrom);await chLoad();S.cotT=0;render();
+ const res=j.res||{},msg=Object.entries(res).map(([k,v])=>CORR[k].n+': '+(v.ok?v.n+' ativos':'erro')).join(' · ');toast(msg||(j.erro?'Erro: '+j.erro:'Nada para sincronizar'))}
 
 /* ---------- extrato do banco (OFX) ---------- */
 async function readTxt(file){const buf=await file.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);if(t.includes('�'))t=new TextDecoder('iso-8859-1').decode(buf);return t}
@@ -1000,8 +1063,8 @@ function drawProj(el){const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
 let ro=null;function drawAll(){const a=$('#fig12'),b=$('#figP');if(a)draw12(a);if(b)drawProj(b)}
 
 /* ---------- render ---------- */
-const NAV=[['g','Visão'],['inicio','Dashboard'],['projecao','Projeção'],['g','Movimento'],['lancamentos','Lançamentos'],['contas','Receber e pagar'],['g','Jovantech'],['painel','Dashboard Jovantech'],['orcamentos','Orçamentos'],['estoque','Estoque'],['clientes','Clientes'],['vendas','Vendas e margem'],['extrato','Extrato do banco'],['g','Pessoal'],['dpessoal','Dashboard Pessoal'],['pessoal','Contas pessoais'],['extratopf','Extrato do banco'],['g','Sistema'],['ajustes','Ajustes']];
-const TC={inicio:'#80AEBE',dpessoal:'#B3A6E0',extrato:'#7FB9D4',extratopf:'#B3A6E0',estoque:'#E59866',painel:'#80AEBE',projecao:'#5FB3A8',lancamentos:'#9DB0D8',contas:'#E0A458',orcamentos:'#8DB6DC',clientes:'#6FC3C9',vendas:'#6CC4A1',pessoal:'#B3A6E0',ajustes:'#A9B4C2'};
+const NAV=[['g','Visão'],['inicio','Dashboard'],['projecao','Projeção'],['g','Movimento'],['lancamentos','Lançamentos'],['contas','Receber e pagar'],['g','Jovantech'],['painel','Dashboard Jovantech'],['orcamentos','Orçamentos'],['estoque','Estoque'],['clientes','Clientes'],['vendas','Vendas e margem'],['extrato','Extrato do banco'],['g','Pessoal'],['dpessoal','Dashboard Pessoal'],['pessoal','Contas pessoais'],['extratopf','Extrato do banco'],['g','Investimentos'],['carteira','Carteira de Investimentos'],['g','Sistema'],['ajustes','Ajustes']];
+const TC={carteira:'#E8B04B',inicio:'#80AEBE',dpessoal:'#B3A6E0',extrato:'#7FB9D4',extratopf:'#B3A6E0',estoque:'#E59866',painel:'#80AEBE',projecao:'#5FB3A8',lancamentos:'#9DB0D8',contas:'#E0A458',orcamentos:'#8DB6DC',clientes:'#6FC3C9',vendas:'#6CC4A1',pessoal:'#B3A6E0',ajustes:'#A9B4C2'};
 $('#rail').innerHTML=`<div class="brand"><img src="logo-branco.png" alt="Jovantech Soluções em Informática"><button class="ib" data-act="navx" aria-label="Fechar menu" style="margin-left:auto" id="navx">${ic('x')}</button></div><button class="btn pri" data-act="new">${ic('plus')} Lançar</button>`+
  '<div id="navlist" style="display:contents"></div>'+
  `<div class="ufoot"><div class="user"><span class="av" id="uav">J</span><div><span id="unm">Jovantech</span><small id="uem"></small></div><button class="ib" data-act="logout" aria-label="Sair" title="Sair">${ic('out')}</button></div><div class="sync"><span class="dot" id="dot"></span><span id="synct">Conectando…</span><button data-act="reload" title="Atualizar dados">Atualizar</button></div></div>`;
@@ -1048,9 +1111,9 @@ let tt;function toast(msg,undo){const t=$('#toast');t.innerHTML=esc(msg)+(undo?'
 const fromRow=r=>({id:r.id,tipo:r.tipo,desc:r.descricao,valor:+r.valor,custo:r.custo==null?null:+r.custo,data:r.data,venc:r.venc,pg:r.pg,pago:r.pago,cliente_id:r.cliente_id,cliente:r.cliente_nome||'',nota:r.nota,cat:r.cat,fixa:r.fixa,orcamento_id:r.orcamento_id,forma:r.forma||''});
 const toRow=i=>({id:i.id,tipo:i.tipo,descricao:i.desc,valor:i.valor,custo:i.custo??null,data:i.data,venc:i.venc||null,pg:i.pg||null,pago:!!i.pago,cliente_id:i.cliente_id||null,cliente_nome:i.cliente||null,nota:!!i.nota,cat:i.cat||null,fixa:!!i.fixa,orcamento_id:i.orcamento_id||null,forma:i.forma||null});
 async function load(){setSync('Carregando…',false);
- const[a,b,c,d,x,xx]=await Promise.all([sb.from('lancamentos').select('*').order('data'),sb.from('clientes').select('*'),sb.from('orcamentos').select('*'),sb.from('config').select('*').maybeSingle(),sb.from('estoque').select('*'),sb.from('extrato').select('*').order('data')]);
+ const[a,b,c,d,x,xx,ip,ih]=await Promise.all([sb.from('lancamentos').select('*').order('data'),sb.from('clientes').select('*'),sb.from('orcamentos').select('*'),sb.from('config').select('*').maybeSingle(),sb.from('estoque').select('*'),sb.from('extrato').select('*').order('data'),sb.from('invest_pos').select('*').order('criado_em'),sb.from('invest_hist').select('*').order('data')]);
  const e=a.error||b.error||c.error||d.error||x.error||xx.error;if(e){setSync('Erro ao carregar',false);toast('Não foi possível carregar: '+e.message);return}
- S.L=a.data.map(fromRow);S.C=b.data;S.E=x.data.map(estFrom);S.X=xx.data.map(r=>({...r,valor:+r.valor}));S.O=c.data.map(o=>({...o,desconto:+o.desconto,total_venda:+o.total_venda,total_compra:+o.total_compra,itens:Array.isArray(o.itens)?o.itens:[]}));
+ S.L=a.data.map(fromRow);S.C=b.data;S.E=x.data.map(estFrom);S.X=xx.data.map(r=>({...r,valor:+r.valor}));S.IP=(ip.data||[]).map(ipFrom);S.IH=(ih.data||[]).map(r=>({...r,total_brl:+r.total_brl,custo_brl:r.custo_brl==null?null:+r.custo_brl}));S.O=c.data.map(o=>({...o,desconto:+o.desconto,total_venda:+o.total_venda,total_compra:+o.total_compra,itens:Array.isArray(o.itens)?o.itens:[]}));
  if(d.data){S.cfgRow=true;S.cfg={...DEF,...d.data,aliq_revenda:+d.data.aliq_revenda,aliq_servico:+d.data.aliq_servico,icms_rs:+d.data.icms_rs,ini_pj:+d.data.ini_pj,ini_pf:+d.data.ini_pf,empresa:d.data.empresa||{},bancos:d.data.bancos||{},menu:d.data.menu||{},acoes:Array.isArray(d.data.acoes)?d.data.acoes:null,painel:Array.isArray(d.data.painel)?d.data.painel:[]}}
  setSync('Salvo na nuvem',true);render()}
 async function put(it){const{error}=await sb.from('lancamentos').upsert(toRow(it));if(error){toast('Não foi possível salvar: '+error.message);throw error}const k=S.L.findIndex(x=>x.id===it.id);if(k>=0)S.L[k]=it;else S.L.push(it);render()}
@@ -1320,6 +1383,14 @@ document.addEventListener('click',async e=>{
  case 'nvHide':{const k=b.dataset.k,o=new Set(S.navOc);o.has(k)?o.delete(k):o.add(k);S.navOc=[...o];renderNav();break}
  case 'nvReset':S.navEd=NAV.map(x=>[...x]);S.navOc=[];renderNav();break;
  case 'nvDone':busy(async()=>{const m={nav:S.navEd.map(x=>x[0]==='g'?x:[x[0]]),oc:S.navOc};try{await saveCfg({menu:m});S.navEd=null;renderNav();render();toast('Menu salvo')}catch(_){}});break;
+ case 'ipNew':ipForm({corretora:b.dataset.k||'nomad',origem:'manual',moeda:'USD'});break;
+ case 'ipEdit':{const p=S.IP.find(x=>x.id===id);if(p)ipForm({...p});break}
+ case 'ipSave':busy(ipSave);break;
+ case 'ipDel':{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.lastChild.textContent=' Confirmar exclusão';return}const f=S.ipf;const{error}=await sb.from('invest_pos').delete().eq('id',f.id);if(error)return ipForm(f,'Não foi possível excluir.');S.IP=S.IP.filter(x=>x.id!==f.id);closeModal();toast('Posição excluída');render();break}
+ case 'ipKey':ipKeyForm(b.dataset.k);break;
+ case 'ipKeySave':busy(async()=>{const k=b.dataset.k,ak=$('#ck_k').value.trim(),sk=$('#ck_s').value.trim();if(!ak||!sk)return ipKeyForm(k,'Cole a API Key e a Secret Key.');const{error}=await sb.rpc('chave_salvar',{p_corretora:k,p_key:ak,p_secret:sk});if(error)return ipKeyForm(k,'Não foi possível salvar: '+error.message);closeModal();toast('Chave salva. Sincronizando…');await ipSync()});break;
+ case 'ipKeyDel':busy(async()=>{const k=b.dataset.k;await sb.rpc('chave_remover',{p_corretora:k});await chLoad();closeModal();toast('Chave removida. As posições continuam até você excluir.');render()});break;
+ case 'ipSync':busy(ipSync);break;
  case 'dEdit':S.dedit=b.dataset.k;S.dlay=dLayout(b.dataset.k).map(x=>({...x}));render();break;
  case 'dReset':S.dlay=dDef(b.dataset.k);render();break;
  case 'dDone':busy(async()=>{const k=b.dataset.k;try{await saveCfg({dash:{...(S.cfg.dash||{}),[k]:S.dlay}});S.dedit=null;S.dlay=null;toast('Dashboard salvo');render()}catch(_){}});break;

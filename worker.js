@@ -19,7 +19,7 @@ export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.pathname === '/api/cotacoes') {
-      const syms = [...new Set((u.searchParams.get('s') || '').split(',').map(x => x.trim()).filter(x => OK.test(x)))].slice(0, 40);
+      const syms = [...new Set((u.searchParams.get('s') || '').split(',').map(x => x.trim()).filter(x => OK.test(x)))].slice(0, 80);
       if (!syms.length) return Response.json({ erro: 'informe ?s=SIMBOLO,SIMBOLO' }, { status: 400 });
       const key = new Request('https://cache.local/cot?' + syms.slice().sort().join(','));
       const c = caches.default, hit = await c.match(key);
