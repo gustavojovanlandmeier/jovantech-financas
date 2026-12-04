@@ -378,20 +378,22 @@ function peHTML(k){const P=S.PE[k],w=P.inn?'recebido':'pago';
  <label>vezes de<select data-pg="${k}" data-g="f" style="width:128px">${fOpts(P.g.f)}</select></label>
  <label>1ª em<input data-pg="${k}" data-g="ini" type="date" value="${esc(P.g.ini)}" style="width:148px"></label>
  <label>a cada (dias)<input data-pg="${k}" data-g="int" type="number" min="1" value="${P.g.int}" style="width:60px"></label>
- <button class="btn sm" data-act="peGen" data-k="${k}">Gerar parcelas</button></div>
- ${P.rows.map((r,i)=>`<div class="prow"><span class="nr">${i+1}</span><select data-pr="${k}" data-i="${i}" data-pf="forma" aria-label="Forma">${fOpts(r.forma)}</select><input class="pd" type="date" data-pr="${k}" data-i="${i}" data-pf="data" value="${esc(r.data)}" aria-label="Data"><input class="pv" inputmode="decimal" data-pr="${k}" data-i="${i}" data-pf="valor" value="${esc(nv(r.valor))}" aria-label="Valor"><label class="tog"><input type="checkbox" data-pr="${k}" data-i="${i}" data-pf="pago"${r.pago?' checked':''}>${w}</label><button class="ib" data-act="peDel" data-k="${k}" data-i="${i}" aria-label="Remover parcela">${ic('x')}</button></div>`).join('')}
- <div class="psum"><button class="btn sm" data-act="peAdd" data-k="${k}">${ic('plus')} Parcela</button><button class="btn sm" data-act="peVista" data-k="${k}">À vista hoje</button><span style="margin-left:auto;display:flex;gap:8px;align-items:center" id="pes_${k}">${peSumHTML(k)}</span></div></div>`}
+</div>
+ <div id="per_${k}">${peRowsHTML(k)}</div></div>`}
+function peRowsHTML(k){const P=S.PE[k],w=P.inn?'recebido':'pago';return `${P.rows.map((r,i)=>`<div class="prow"><span class="nr">${i+1}</span><select data-pr="${k}" data-i="${i}" data-pf="forma" aria-label="Forma">${fOpts(r.forma)}</select><input class="pd" type="date" data-pr="${k}" data-i="${i}" data-pf="data" value="${esc(r.data)}" aria-label="Data"><input class="pv" inputmode="decimal" data-pr="${k}" data-i="${i}" data-pf="valor" value="${esc(nv(r.valor))}" aria-label="Valor"><label class="tog"><input type="checkbox" data-pr="${k}" data-i="${i}" data-pf="pago"${r.pago?' checked':''}>${w}</label><button class="ib" data-act="peDel" data-k="${k}" data-i="${i}" aria-label="Remover parcela">${ic('x')}</button></div>`).join('')}
+ <div class="psum"><button class="btn sm" data-act="peAdd" data-k="${k}">${ic('plus')} Parcela</button><button class="btn sm" data-act="peVista" data-k="${k}">À vista hoje</button><span style="margin-left:auto;display:flex;gap:8px;align-items:center" id="pes_${k}">${peSumHTML(k)}</span></div>`}
 function readPE(k){const P=S.PE&&S.PE[k];if(!P)return;
  document.querySelectorAll(`[data-pg="${k}"]`).forEach(e=>{const g=e.dataset.g;P.g[g]=(g==='n'||g==='int')?Math.min(48,Math.max(1,parseInt(e.value,10)||1)):e.value});
  document.querySelectorAll(`[data-pr="${k}"]`).forEach(e=>{const r=P.rows[+e.dataset.i],f=e.dataset.pf;if(!r)return;r[f]=f==='pago'?e.checked:f==='valor'?r2(nz(e.value)):e.value})}
 function rePE(k){const el=$('#pe_'+k);if(el)el.outerHTML=peHTML(k)}
-function peTotal(k,v){const P=S.PE&&S.PE[k];if(!P)return;readPE(k);P.total=r2(v||0);if(P.rows.length===1){P.rows[0].valor=P.total;const x=document.querySelector(`[data-pr="${k}"][data-pf="valor"]`);if(x)x.value=nv(P.total)}const a=$('#pet_'+k),b=$('#pes_'+k);if(a)a.textContent=brl2(P.total);if(b)b.innerHTML=peSumHTML(k)}
+function peTotal(k,v){const P=S.PE&&S.PE[k];if(!P)return;readPE(k);P.total=r2(v||0);peGen(P);const a=$('#pet_'+k),r=$('#per_'+k);if(a)a.textContent=brl2(P.total);if(r)r.innerHTML=peRowsHTML(k)}
 function peSetTotal(k,v){const P=S.PE&&S.PE[k];if(!P)return;readPE(k);P.total=r2(v||0);if(P.rows.length===1)P.rows[0].valor=P.total;rePE(k)}
-function peAction(a,k,i){readPE(k);const P=S.PE[k];if(!P)return;
- if(a==='peGen'){const ent=Math.min(P.total,Math.max(0,r2(nz(P.g.ent)))),n=P.g.n,rest=r2(P.total-ent),rows=[];
+function peGen(P){const ent=Math.min(P.total,Math.max(0,r2(nz(P.g.ent)))),n=P.g.n,rest=r2(P.total-ent),rows=[];
   if(ent>0)rows.push({forma:P.g.entF,data:TODAY,valor:ent,pago:P.g.entF!=='Boleto'&&P.g.entF!=='Pix agendado'});
   if(rest>0){const v=Math.floor(rest/n*100)/100;for(let j=0;j<n;j++)rows.push({forma:P.g.f,data:addD(P.g.ini||TODAY,j*P.g.int),valor:j===n-1?r2(rest-v*(n-1)):v,pago:false})}
   P.rows=rows.length?rows:[{forma:'Pix',data:TODAY,valor:P.total,pago:true}]}
+function peAction(a,k,i){readPE(k);const P=S.PE[k];if(!P)return;
+ if(a==='peGen')peGen(P);
  else if(a==='peAdd'){const l=P.rows.at(-1);P.rows.push({forma:l?l.forma:'Pix',data:l?addD(l.data,30):TODAY,valor:Math.max(0,peDif(P)),pago:false})}
  else if(a==='peDel')P.rows.splice(i,1);
  else if(a==='peVista')P.rows=[{forma:'Pix',data:TODAY,valor:P.total,pago:true}];
@@ -653,7 +655,7 @@ function renderEst(err){const e=S.est,nw=!e.id,forns=[...new Set([...S.L.filter(
  <div class="f" style="align-content:end"><div class="m" id="s_cu">Custo c/ DIFAL: <b style="color:var(--ink)">${brl2(estCu({custo:e.custo,icms:e.icms}))}</b> por unidade</div></div>
  ${nw?`<label class="tog w"><input type="checkbox" id="s_lanc"${e.lanc?' checked':''}>Lançar a compra no caixa (contas a pagar)</label>`:''}
  </div>
- ${nw&&e.lanc?peHTML('ec')+`<div class="fg"><label class="f">DIFAL de ICMS (se houver) vence em<input type="date" id="s_dvenc" value="${esc(e.dvenc)}"></label><label class="tog"><input type="checkbox" id="s_dpago"${e.dpago?' checked':''}>DIFAL já pago</label></div>`:''}
+ ${nw&&e.lanc?peHTML('ec')+'<div class="hint">O DIFAL (se houver) entra só no custo do item, para o lucro. Não vira conta a pagar.</div>':''}
  ${nw?'':'<div class="hint">A quantidade baixa sozinha quando você puxa o item num orçamento que vira venda ou numa venda avulsa. Aqui você corrige à mão se precisar.</div>'}
  <datalist id="dl_forn">${forns.map(f=>`<option value="${esc(f)}">`).join('')}</datalist><datalist id="dl_icms2"><option value="17"><option value="12"><option value="7"><option value="4"></datalist>
  <div class="err">${esc(err)}</div>
@@ -666,7 +668,7 @@ async function saveEst(){readEst();const e=S.est,nw=!e.id;
  const row={...e,id:e.id||uid()},rows=[];
  if(nw&&e.lanc&&e.custo>0){const P=S.PE.ec;P.total=estTotBase();const er=peErr('ec');if(er)return renderEst(er);const n=P.rows.length,nm=`Estoque · ${e.nome}`.slice(0,186);
   P.rows.forEach((r,j)=>{const{_p,...pp}=peFields(r,j,n);rows.push({data:e.data,cliente:e.fornecedor,...pp,id:uid(),tipo:'despesa',desc:nm+_p,valor:r2(r.valor),cat:'Mercadoria'})});
-  const dif=r2((estCu(e)-(+e.custo||0))*e.qtd);if(dif>0.005)rows.push({data:e.data,id:uid(),tipo:'despesa',desc:`DIFAL ICMS · ${e.nome}`.slice(0,200),valor:dif,cat:'Impostos',forma:'Guia',pago:e.dpago,...(e.dpago?{pg:TODAY}:{venc:e.dvenc})})}
+}
  try{await estSave([row])}catch(_){return renderEst('Não foi possível salvar.')}
  if(rows.length){const{error}=await sb.from('lancamentos').insert(rows.map(toRow));if(error){closeModal();render();return toast('Item salvo, mas a compra não entrou no caixa: '+error.message)}S.L.push(...rows)}
  closeModal();toast(nw?(rows.length?'Entrada no estoque e compra lançada':'Entrada no estoque registrada'):'Item atualizado');render()}
@@ -985,14 +987,14 @@ function renderLancar(err){const o=S.orc,k=calcOrc(o),L=S.lanc,sb2=sobras(o),de=
  ${k.tcBase>0?`<div class="row" style="margin-top:14px"><label class="tog" style="flex:1"><input type="checkbox" id="l_compra"${L.compra?' checked':''}>Lançar a compra da mercadoria</label></div>
  <div id="w_c" ${L.compra?'':'hidden'}><label class="f">Fornecedor<input id="l_forn" list="dl_forn" value="${esc(L.forn)}" placeholder="De quem você comprou" autocomplete="off"></label>
  ${peHTML('pag')}
- ${k.difal>0.005?`<div class="fg"><label class="f">DIFAL de ICMS (${brl2(k.difal)}) vence em<input type="date" id="l_dvenc" value="${esc(L.dvenc)}"></label><label class="tog"><input type="checkbox" id="l_dpago"${L.dpago?' checked':''}>DIFAL já pago</label></div>`:''}</div>`:''}
+ ${k.difal>0.005?`<div class="hint">DIFAL de ${brl2(k.difal)} entra só no custo, para o cálculo do lucro. Não vira conta a pagar.</div>`:''}</div>`:''}
  ${de.length?`<div class="hint">${ic('estoque')} Sai do estoque: ${de.map(i=>esc(fq(nz(i.qv))+'× '+i.nome)).join(', ')} (compra já lançada antes).</div>`:''}
  ${sb2.length?`<label class="tog" style="margin-top:8px"><input type="checkbox" id="l_sobra"${L.sobra?' checked':''}>Colocar a sobra no estoque: ${sb2.map(i=>esc(fq(nz(i.qc)-nz(i.qv))+'× '+i.nome)).join(', ')}</label>`:''}
  <datalist id="dl_forn">${forns.map(f=>`<option value="${esc(f)}">`).join('')}</datalist>
  <div class="err">${esc(err)}</div>
  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="lancarOk">${ic('check')} Gerar venda</button></div>`}
 async function doLancar(){const o=S.orc,k=calcOrc(o),g=id=>$('#'+id),L=S.lanc;readPE('rec');readPE('pag');
- L.nota=g('l_nota').checked;if(g('l_compra')){L.compra=g('l_compra').checked;L.forn=g('l_forn').value.trim();if(g('l_dvenc')){L.dvenc=g('l_dvenc').value||TODAY;L.dpago=g('l_dpago').checked}}
+ L.nota=g('l_nota').checked;if(g('l_compra')){L.compra=g('l_compra').checked;L.forn=g('l_forn').value.trim();}
  if(g('l_sobra'))L.sobra=g('l_sobra').checked;
  let er=peErr('rec');if(!er&&L.compra&&S.PE.pag)er=peErr('pag');
  if(!er)for(const i of doEst(o)){const e=estById(i.est);if(!e){er=`“${i.nome}” não existe mais no estoque. Desvincule o item.`;break}if(nz(i.qv)>e.qtd+0.001){er=`Estoque: só tem ${fq(e.qtd)} de “${e.nome}”.`;break}}
@@ -1006,7 +1008,7 @@ async function doLancar(){const o=S.orc,k=calcOrc(o),g=id=>$('#'+id),L=S.lanc;re
   if(vS>0.005)rows.push({...base,id:uid(),tipo:'servico',desc:`Orç. ${no} · serviços${_p}`,valor:vS,cat:'Instalação'})});
  let np=0;if(L.compra&&S.PE.pag&&k.tcBase>0){const C=S.PE.pag.rows;np=C.length;
   C.forEach((r,j)=>{const{_p,...pp}=peFields(r,j,C.length);rows.push({data:TODAY,orcamento_id:o.id,cliente:L.forn,...pp,id:uid(),tipo:'despesa',desc:`Compra orç. ${no}${L.forn?' · '+L.forn:''}`.slice(0,186)+_p,valor:r2(r.valor),cat:'Mercadoria'})});
-  if(k.difal>0.005)rows.push({data:TODAY,orcamento_id:o.id,id:uid(),tipo:'despesa',desc:`DIFAL ICMS orç. ${no}`,valor:r2(k.difal),cat:'Impostos',forma:'Guia',pago:L.dpago,...(L.dpago?{pg:TODAY}:{venc:L.dvenc})})}
+}
  if(!rows.length)return renderLancar('Nada a lançar: o orçamento está zerado.');
  const{error}=await sb.from('lancamentos').insert(rows.map(toRow));if(error)return renderLancar('Não foi possível lançar: '+error.message);
  S.L.push(...rows);
@@ -1089,7 +1091,8 @@ document.addEventListener('click',async e=>{
  }});
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const s=Math.min(1,500/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/png'))};im.src=r.result};r.readAsDataURL(file)})}
 document.addEventListener('input',e=>{const t=e.target;
- if(t.dataset.pr){readPE(t.dataset.pr);const el=$('#pes_'+t.dataset.pr);if(el)el.innerHTML=peSumHTML(t.dataset.pr)}
+ if(t.dataset.pg){const k=t.dataset.pg,P=S.PE[k];if(P){readPE(k);peGen(P);$('#per_'+k).innerHTML=peRowsHTML(k)}}
+ else if(t.dataset.pr){readPE(t.dataset.pr);const el=$('#pes_'+t.dataset.pr);if(el)el.innerHTML=peSumHTML(t.dataset.pr)}
  else if(t.id==='f_valor'&&S.PE.f)peTotal('f',nz(t.value));
  else if(t.id==='eq'){S.eq=t.value;const p=t.selectionStart;render();const n=$('#eq');n.focus();n.setSelectionRange(p,p)}
  else if(t.id==='pk_q'){S.pkq=t.value;$('#pk_l').innerHTML=pickList()}
