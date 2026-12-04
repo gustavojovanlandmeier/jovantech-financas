@@ -128,6 +128,17 @@ label.f{display:grid;gap:6px;font-size:12.5px;color:var(--mute);align-content:st
 .it{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--panel)}
 .it-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .it-h b{font:600 14px 'Space Grotesk',sans-serif}
+/* dashboards em grade */
+.dg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;grid-auto-flow:dense;align-items:start}
+.dw{grid-column:span var(--w);min-width:0}.dw.wd{display:flex;flex-direction:column}.dw.wd>.wb{flex:1}
+.dw.fx{height:var(--hh)}.dw.fx>.wb{min-height:0;overflow:auto;display:flex;flex-direction:column}.dw.fx .fig{min-height:0!important;flex:1}
+.dstrip{display:flex;flex-direction:column;gap:0}.dstrip .wh{border-radius:14px 14px 0 0}
+.dedit .dw{outline:2px dashed var(--acc);outline-offset:3px;cursor:grab}.dedit .dw.over{outline-color:#C94A42}.dedit .dw.dragging{opacity:.4}
+.dedit .wh .ws{display:none}.dedit .wh .wi{width:26px}
+.dsz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--mute)}.dsz .wsz button{height:26px;min-width:30px;font-size:11.5px;padding:0 7px}
+.aqtop{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+@media(max-width:1060px){.dw{grid-column:span max(6,var(--w))}}
+@media(max-width:660px){.dw{grid-column:1/-1}.dw.fx{height:auto}.dw.fx>.wb{overflow:visible}}
 /* ações monitoradas */
 .aq{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.aq:first-child{border-top:0}
 .aq .lg{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 12px 'Space Grotesk',sans-serif;flex:none;letter-spacing:-.02em}
@@ -599,7 +610,9 @@ const WG={
  margem:{t:'Margem',hc:'#3D7EA6',go:'vendas'},
  atal:{t:'Atalhos',hc:'#2E5E86',dk:1},
  prox:{t:'Receber e pagar',hc:'#C0623B',dk:1,go:'contas'},
- pessoal:{t:'Pessoal',hc:'#6B5CA5',go:'pessoal'}};
+ pessoal:{t:'Pessoal',hc:'#6B5CA5',go:'pessoal'},
+ acoes:{t:'Ações monitoradas',hc:'#253A57'},
+ kpf:{t:'Indicadores pessoais',strip:1}};
 const DEFLAY=[['kpis',0],['graf',1],['orc',1],['fixas',1],['cli',1],['proj',2],['nota',2],['margem',2],['atal',3],['prox',3],['pessoal',3]];
 function layout(){const sv=Array.isArray(S.cfg.painel)?S.cfg.painel.filter(x=>WG[x.id]&&x.c!=null):[];const out=sv.map(x=>({id:x.id,c:x.id==='kpis'?0:Math.min(3,Math.max(1,+x.c||1)),h:!!x.h}));for(const[id,c]of DEFLAY)if(!out.some(x=>x.id===id))out.push({id,c,h:false});return out}
 function proxRow(i){const inn=isIn(i),k=diffD(TODAY,dueD(i)),pl=k<0?`<span class="pill p-out">venceu</span>`:k===0?'<span class="pill p-warn">hoje</span>':`<span class="pill p-mute">${dm(dueD(i))}</span>`;
@@ -620,20 +633,32 @@ function wInfo(id){const a=S._a,p=S._p;switch(id){
 function stripHTML(){const a=S._a,p=S._p;const it=[['Caixa Jovantech',saldo('pj'),null,'acc'],['Entradas '+perW(),a.e,p.e,'in'],['Despesas '+perW(),a.d,p.d,'out',1],['Resultado '+(S.per===1?'do mês':'do período'),a.res,p.res,'acc'],['Caixa pessoal',saldo('pf'),null,'pf']];
  return it.map(([l,v,pv,c,inv])=>{let d='saldo hoje';if(pv!=null){if(!pv&&!v)d='sem movimento';else{const ch=pv?(v-pv)/Math.abs(pv)*100:100,good=inv?ch<=0:ch>=0;d=`<span class="${good?'up':'dn'}">${ch>=0?'▲':'▼'} ${Math.abs(Math.round(ch))}%</span> vs ${prevW()}`}}return `<div><div class="l"><i class="tag" style="background:var(--${c})"></i>${l}</div><div class="v${v<0?' dn':''}">${brl(v)}</div><div class="d">${d}</div></div>`}).join('')}
 function nCols(){const w=($('#main')||{}).clientWidth||1200;return w>=1060?3:w>=660?2:1}
-V.painel=()=>{const a=aggP(0),p=aggP(-1);S._a=a;S._p=p;const ed=!!S.edit;
- const L=ed?S.lay:layout(),hid=L.filter(w=>w.h),nc=nCols();S._nc=nc;
- let cols=[1,2,3].map(c=>L.filter(w=>w.c===c&&!w.h));
- if(nc<3){const m=Array.from({length:nc},()=>[]);let k=0;const mx=Math.max(...cols.map(c=>c.length));for(let r=0;r<mx;r++)for(const c of cols)if(c[r])m[(k++)%nc].push(c[r]);if(!ed)cols=m;else if(nc===2){cols=[cols[0],cols[1].concat(cols[2])]}else cols=[cols.flat()]}
- const kp=L.find(w=>w.id==='kpis');
- const tabs=Object.entries(PERS).map(([k,l])=>`<button class="ptab${+k===S.per?' on':''}" data-act="perTab" data-p="${k}">${l}</button>`).join('');
- const right=`<div class="mnav"><button class="ib" data-act="prev" aria-label="Período anterior">${ic('l')}</button><b>${pLabel()}</b><button class="ib" data-act="next" aria-label="Próximo período">${ic('r')}</button></div>`+(ed?`<button class="btn" data-act="dashReset">Restaurar padrão</button><button class="btn pri" data-act="dashDone">${ic('check')} Concluir</button>`:`<button class="btn" data-act="dashEdit">${ic('ajustes')} Organizar</button>`);
- const head=`<div class="ptop"><div class="ptabs" style="display:flex;gap:8px;flex-wrap:wrap">${tabs}</div><div class="r">${right}</div></div>`;
- const edMsg=ed?`<div class="banner"><span><b>Organizando o painel.</b> Arraste os blocos entre as colunas ou use as setas do cabeçalho (⇅ ordem, ⇆ coluna). O ✕ oculta. Toque em Concluir para salvar.</span></div><div class="tools">${kp&&!kp.h?`<button class="chip" data-act="wHide" data-w="kpis">${ic('x')} Ocultar indicadores</button>`:''}${hid.length?`<span class="m">Ocultos:</span>${hid.map(w=>`<button class="chip" data-act="wShow" data-w="${w.id}">${ic('plus')} ${esc(WG[w.id].t)}</button>`).join('')}`:''}</div>`:'';
- const strip=kp&&!kp.h?`<div class="strip${ed?' ed':''}">${stripHTML()}</div>`:'';
- const card=(w,ci,k,n)=>{const g=WG[w.id],[sub,body]=wInfo(w.id);const ctl=ed?`<button class="wi" data-act="wMove" data-w="${w.id}" data-d="-1" aria-label="Subir"${k===0?' disabled':''}>${ic('up')}</button><button class="wi" data-act="wMove" data-w="${w.id}" data-d="1" aria-label="Descer"${k===n-1?' disabled':''}>${ic('dn')}</button>${nc===3?`<button class="wi" data-act="wCol" data-w="${w.id}" data-d="-1" aria-label="Coluna à esquerda"${w.c===1?' disabled':''}>${ic('l')}</button><button class="wi" data-act="wCol" data-w="${w.id}" data-d="1" aria-label="Coluna à direita"${w.c===3?' disabled':''}>${ic('r')}</button>`:''}<button class="wi" data-act="wHide" data-w="${w.id}" aria-label="Ocultar">${ic('x')}</button>`
-  :`${g.go?`<a class="wi" href="#${g.go}" aria-label="Abrir ${esc(g.t)}" title="Abrir">${ic('ext')}</a>`:''}<button class="wi" data-act="dashEdit" aria-label="Organizar painel" title="Organizar">${ic('ajustes')}</button>`;
-  return `<section class="wd${g.dk?' dk':''}" data-w="${w.id}"${ed?' draggable="true"':''}><header class="wh" style="--hc:${g.hc}"><span class="sq"></span><h3>${esc(g.t)}</h3>${sub?`<span class="ws">· ${sub}</span>`:''}<span class="sp"></span>${ctl}</header><div class="wb">${body}</div></section>`};
- return head+edMsg+strip+`<div class="cols${ed?' editing':''}" style="--nc:${cols.length}">${cols.map((c,ci)=>`<div class="col" data-c="${ci+1}">${c.map((w,k)=>card(w,ci,k,c.length)).join('')}</div>`).join('')}</div>`};
+/* ---------- dashboards em grade (Principal, Jovantech, Pessoal): ordem, largura e altura de cada bloco; salvo em config.dash ---------- */
+const DASHS={inicio:{def:[['acoes',12]],cat:['acoes','prox','atal','proj','graf']},
+ painel:{def:[['kpis',12],['graf',4],['proj',4],['atal',4],['orc',4],['nota',4],['prox',4],['fixas',4],['margem',4],['pessoal',4],['cli',4]],cat:['kpis','graf','proj','atal','orc','nota','prox','fixas','margem','pessoal','cli','acoes']},
+ dpessoal:{def:[['kpf',12],['acoes',8],['pessoal',4],['fixas',4]],cat:['kpf','acoes','pessoal','fixas','proj','prox','atal']}};
+const DW=[[3,'¼'],[4,'⅓'],[6,'½'],[8,'⅔'],[12,'Inteira']],DH=[['a','Auto'],['p','Baixa'],['m','Média'],['g','Alta']],DHPX={p:260,m:380,g:540};
+function dDef(k){const D=DASHS[k],L=D.def.map(([id,w])=>({id,w,ht:'a',h:false}));for(const id of D.cat)if(!L.some(x=>x.id===id))L.push({id,w:WG[id].strip?12:4,ht:'a',h:true});return L}
+function dLayout(k){const D=DASHS[k];let sv=S.cfg.dash&&Array.isArray(S.cfg.dash[k])?S.cfg.dash[k]:null;
+ if(!sv&&k==='painel'&&Array.isArray(S.cfg.painel)&&S.cfg.painel.length){sv=[...S.cfg.painel].sort((x,y)=>(x.id==='kpis'?-1:y.id==='kpis'?1:(+x.c||1)-(+y.c||1))).map(x=>({id:x.id,w:x.id==='kpis'?12:4,ht:'a',h:!!x.h}))}
+ if(!sv)return dDef(k);const out=[];for(const x of sv)if(D.cat.includes(x.id)&&!out.some(y=>y.id===x.id))out.push({id:x.id,w:DW.some(d=>d[0]===+x.w)?+x.w:4,ht:DHPX[x.ht]?x.ht:'a',h:!!x.h});
+ for(const y of dDef(k))if(!out.some(x=>x.id===y.id))out.push(y);return out}
+function kpfHTML(){const a=aggP(0),p=aggP(-1),it=[['Caixa pessoal',saldo('pf'),null,'pf'],['Entradas '+perW(),a.pfIn,p.pfIn,'in'],['Gastos '+perW(),a.pfOut,p.pfOut,'out',1],['Sobra '+(S.per===1?'do mês':'do período'),a.pfIn-a.pfOut,p.pfIn-p.pfOut,'pf']];
+ return it.map(([l,v,pv,c,inv])=>{let d='saldo hoje';if(pv!=null){if(!pv&&!v)d='sem movimento';else{const ch=pv?(v-pv)/Math.abs(pv)*100:100,good=inv?ch<=0:ch>=0;d=`<span class="${good?'up':'dn'}">${ch>=0?'▲':'▼'} ${Math.abs(Math.round(ch))}%</span> vs ${prevW()}`}}return `<div><div class="l"><i class="tag" style="background:var(--${c})"></i>${l}</div><div class="v${v<0?' dn':''}">${brl(v)}</div><div class="d">${d}</div></div>`}).join('')}
+function dashGrid(k){S._a=aggP(0);S._p=aggP(-1);const ed=S.dedit===k,L=ed?S.dlay:dLayout(k),vis=L.filter(w=>!w.h),hid=L.filter(w=>w.h);
+ const edMsg=ed?`<div class="banner"><span><b>Organizando.</b> Arraste os blocos para mudar a ordem (ou use as setas). Em cada bloco escolha a <b>largura</b> e a <b>altura</b>. O ✕ oculta. Toque em Concluir para salvar.</span></div>${hid.length?`<div class="tools" style="margin-bottom:10px"><span class="m">Adicionar:</span>${hid.map(w=>`<button class="chip" data-act="dShow" data-w="${w.id}">${ic('plus')} ${esc(WG[w.id].t)}</button>`).join('')}</div>`:''}`:'';
+ const ctl=(w,i)=>ed?`<button class="wi" data-act="dMove" data-w="${w.id}" data-d="-1" aria-label="Mover para trás"${i===0?' disabled':''}>${ic('l')}</button><button class="wi" data-act="dMove" data-w="${w.id}" data-d="1" aria-label="Mover para frente"${i===vis.length-1?' disabled':''}>${ic('r')}</button><button class="wi" data-act="dHide" data-w="${w.id}" aria-label="Ocultar">${ic('x')}</button>`:'';
+ const szb=w=>ed?`<div class="dsz">${WG[w.id].strip?'':`<span>Largura</span><span class="wsz">${DW.map(([v,l])=>`<button class="${w.w===v?'on':''}" data-act="dW" data-w="${w.id}" data-v="${v}">${l}</button>`).join('')}</span><span>Altura</span><span class="wsz">${DH.map(([v,l])=>`<button class="${w.ht===v?'on':''}" data-act="dH" data-w="${w.id}" data-v="${v}">${l}</button>`).join('')}</span>`}</div>`:'';
+ const card=(w,i)=>{const g=WG[w.id],st=`--w:${g.strip?12:w.w}${w.ht!=='a'&&!g.strip?';--hh:'+DHPX[w.ht]+'px':''}`,cls=`dw${w.ht!=='a'&&!g.strip?' fx':''}`;
+  if(g.strip)return `<div class="${cls} dstrip" data-w="${w.id}" style="${st}"${ed?' draggable="true"':''}>${ed?`<header class="wh" style="--hc:#687789"><span class="sq"></span><h3>${esc(g.t)}</h3><span class="sp"></span>${ctl(w,i)}</header>`:''}<div class="strip" style="margin:0">${w.id==='kpis'?stripHTML():kpfHTML()}</div></div>`;
+  let sub='',body='';if(w.id==='acoes'){body=acoesBody()}else{[sub,body]=wInfo(w.id)}
+  const tools=ed?ctl(w,i):`${g.go?`<a class="wi" href="#${g.go}" aria-label="Abrir ${esc(g.t)}" title="Abrir">${ic('ext')}</a>`:''}<button class="wi" data-act="dEdit" data-k="${k}" aria-label="Organizar" title="Organizar e mudar tamanhos">${ic('ajustes')}</button>`;
+  return `<section class="${cls} wd${g.dk?' dk':''}" data-w="${w.id}" style="${st}"${ed?' draggable="true"':''}><header class="wh" style="--hc:${g.hc}"><span class="sq"></span><h3>${esc(g.t)}</h3>${sub?`<span class="ws">· ${sub}</span>`:''}<span class="sp"></span>${tools}</header>${szb(w)}<div class="wb">${body}</div></section>`};
+ return edMsg+`<div class="dg${ed?' dedit':''}">${vis.map(card).join('')||'<div class="empty" style="grid-column:1/-1">Nenhum bloco. Clique em Organizar para adicionar.</div>'}</div>`}
+const dBtns=k=>S.dedit===k?`<button class="btn" data-act="dReset" data-k="${k}">Restaurar padrão</button><button class="btn pri" data-act="dDone" data-k="${k}">${ic('check')} Concluir</button>`:`<button class="btn" data-act="dEdit" data-k="${k}">${ic('ajustes')} Organizar</button>`;
+V.painel=()=>{const tabs=Object.entries(PERS).map(([k,l])=>`<button class="ptab${+k===S.per?' on':''}" data-act="perTab" data-p="${k}">${l}</button>`).join('');
+ const right=`<div class="mnav"><button class="ib" data-act="prev" aria-label="Período anterior">${ic('l')}</button><b>${pLabel()}</b><button class="ib" data-act="next" aria-label="Próximo período">${ic('r')}</button></div>`+dBtns('painel');
+ return `<div class="ptop"><div class="ptabs" style="display:flex;gap:8px;flex-wrap:wrap">${tabs}</div><div class="r">${right}</div></div>`+dashGrid('painel')};
 function lancList(){const q=S.f.q.toLowerCase(),e=S.f.esc;return items().filter(i=>inP(i.data))
  .filter(i=>e==='todos'||(e==='pend'?!i.pago:e==='pj'?T[i.tipo].s==='pj':(T[i.tipo].s==='pf'||i.tipo==='retirada')))
  .filter(i=>!q||(i.desc+' '+lCli(i)+' '+(i.cat||'')).toLowerCase().includes(q)).sort((a,b)=>a.data<b.data?1:-1)}
@@ -702,9 +727,9 @@ function aqRow(a,i,L,ed){const q=S.cot[a.s]||{},up=(q.var||0)>=0,cl=q.var==null?
 function aqRows(){const L=acoes(),ed=!!S.aqEd;if(!L.length)return '<div class="empty">Nenhum símbolo. Use “Adicionar símbolo”.</div>';
  return (S.cotErr?`<div class="hint" style="margin:0 0 8px;color:var(--out)">${esc(S.cotErr)}</div>`:'')+`<div class="aqg">`+AQG.map(([g,t])=>{const it=L.map((a,i)=>[a,i]).filter(([a])=>aqGrp(a)===g);
   return `<div class="aqc"><div class="aqh">${t}<span>${it.length}</span></div>${it.map(([a,i])=>aqRow(a,i,L,ed)).join('')||`<div class="m" style="padding:10px 0;font-size:12.5px">Nada aqui. ${g==='br'?'Ex.: PETR4, VALE3, ITUB4.':''}</div>`}</div>`}).join('')+`</div>`}
-function acoesCard(){setTimeout(()=>cotLoad(false),0);const ed=!!S.aqEd;
- return `<section class="card"><div class="h"><h3>Ações monitoradas</h3><span class="s" id="aq_t">${aqHora()}</span><div style="margin-left:auto;display:flex;gap:6px">${ed?`<button class="btn sm pri" data-act="aqDone">${ic('check')} Concluir</button>`:`<button class="btn sm" data-act="aqAdd">${ic('plus')} Adicionar símbolo</button><button class="btn sm" data-act="aqEd" title="Organizar ou remover">${ic('edit')}</button>`}</div></div>
- <div id="aq_b">${aqRows()}</div><div class="hint" style="margin-top:10px">Cotações com atraso de alguns minutos (Yahoo Finance). Atualiza sozinho a cada minuto.</div></section>`}
+function acoesBody(){setTimeout(()=>cotLoad(false),0);const ed=!!S.aqEd;
+ return `<div class="aqtop"><span class="m" id="aq_t">${aqHora()}</span><div style="margin-left:auto;display:flex;gap:6px">${ed?`<button class="btn sm pri" data-act="aqDone">${ic('check')} Concluir</button>`:`<button class="btn sm" data-act="aqAdd">${ic('plus')} Adicionar símbolo</button><button class="btn sm" data-act="aqEd" title="Organizar ou remover">${ic('edit')}</button>`}</div></div>
+ <div id="aq_b">${aqRows()}</div><div class="hint" style="margin-top:8px;font-size:11.5px">Cotações com atraso de alguns minutos (Yahoo Finance). Atualiza a cada minuto.</div>`}
 function aqAddForm(err){$('#sheet').innerHTML=`<div class="h"><h3 style="font-size:18px">Adicionar símbolo</h3><button class="ib" data-act="close" aria-label="Fechar" style="margin-left:auto">${ic('x')}</button></div>
  <div class="hint" style="margin-top:0">Exemplos: <b>PETR4</b>, <b>VALE3</b>, <b>ITUB4</b> (B3) · <b>AAPL</b>, <b>TSLA</b> (EUA) · <b>SOLUSDT</b> (cripto) · <b>EURBRL</b> (moeda) · <b>IBOV</b>.</div>
  <div class="tools" style="margin-top:12px;gap:6px">${['PETR4','VALE3','ITUB4','BBAS3','BBDC4','WEGE3','ABEV3','B3SA3','TAEE11','ELET3'].filter(t=>!acoes().some(a=>a.l===t)).map(t=>`<button class="chip" data-act="aqChip" data-t="${t}">${t}</button>`).join('')}</div>
@@ -713,10 +738,8 @@ function aqAddForm(err){$('#sheet').innerHTML=`<div class="h"><h3 style="font-si
  <div class="err">${esc(err||'')}</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="aqAddOk">${ic('plus')} Adicionar</button></div>`;openModal();setTimeout(()=>{const e=$('#aq_s');if(e)e.focus()},60)}
 async function aqSave(L){try{await saveCfg({acoes:L})}catch(_){}}
 setInterval(()=>{if(!document.hidden&&(S.last==='inicio'||S.last==='dpessoal')&&!$('#app').hidden)cotLoad(false)},60000);
-V.inicio=()=>top('Visão','Dashboard',new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),false)+acoesCard();
-V.dpessoal=()=>{const a=aggP(0),p=aggP(-1);return top('Pessoal','Dashboard Pessoal',`Entraram ${brl(a.pfIn)} e saíram ${brl(a.pfOut)} ${perW()} na conta pessoal.`)+
- `<div class="grid kpis">${kpi('Caixa pessoal',saldo('pf'),null,'pf')}${kpi('Entradas',a.pfIn,p.pfIn,'in')}${kpi('Gastos',a.pfOut,p.pfOut,'out',true)}${kpi('Sobra '+(S.per===1?'do mês':'do período'),a.pfIn-a.pfOut,p.pfIn-p.pfOut,'pf')}</div>
- <div class="grid c2b">${acoesCard()}<div style="display:grid;gap:16px;align-content:start"><section class="card">${pessoalBox()}</section><section class="card">${fixasBox()}</section></div></div>`};
+V.inicio=()=>top('Visão','Dashboard',new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),false,dBtns('inicio'))+dashGrid('inicio');
+V.dpessoal=()=>{const a=aggP(0);return top('Pessoal','Dashboard Pessoal',`Entraram ${brl(a.pfIn)} e saíram ${brl(a.pfOut)} ${perW()} na conta pessoal.`,true,dBtns('dpessoal'))+dashGrid('dpessoal')};
 
 /* ---------- extrato do banco (OFX) ---------- */
 async function readTxt(file){const buf=await file.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);if(t.includes('�'))t=new TextDecoder('iso-8859-1').decode(buf);return t}
@@ -1271,13 +1294,6 @@ document.addEventListener('click',async e=>{
  case 'cliSave':busy(saveCli);break;
  case 'cliDel':{const c=S.cliForm;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Toque de novo para excluir';return}const{error}=await sb.from('clientes').delete().eq('id',c.id);if(error)return renderCli('Não foi possível excluir: '+error.message);S.C=S.C.filter(x=>x.id!==c.id);closeModal();toast('Cliente excluído');render();break}
  case 'cliOrc':{const c=S.cliForm;closeModal();newOrc(c.id);break}
- case 'dashEdit':S.lay=layout();S.edit=true;render();break;
- case 'dashReset':S.lay=DEFLAY.map(([id,c])=>({id,c,h:false}));render();break;
- case 'dashDone':busy(async()=>{try{await saveCfg({painel:S.lay});S.edit=false;toast('Painel salvo');render()}catch(_){}});break;
- case 'wMove':{const L=S.lay,w=L.find(x=>x.id===b.dataset.w);const same=L.filter(x=>x.c===w.c&&!x.h),k=same.indexOf(w),t=same[k+ +b.dataset.d];if(!t)return;const i1=L.indexOf(w),i2=L.indexOf(t);[L[i1],L[i2]]=[L[i2],L[i1]];render();break}
- case 'wCol':{const L=S.lay,w=L.find(x=>x.id===b.dataset.w);w.c=Math.min(3,Math.max(1,w.c+ +b.dataset.d));L.splice(L.indexOf(w),1);L.push(w);render();break}
- case 'wHide':{const w=S.lay.find(x=>x.id===b.dataset.w);if(w){w.h=true;render()}break}
- case 'wShow':{const w=S.lay.find(x=>x.id===b.dataset.w);if(w){w.h=false;render()}break}
  case 'perTab':S.per=+b.dataset.p;try{localStorage.setItem('jf_per',S.per)}catch(_){}render();break;
  case 'quick':{const k=b.dataset.k;if(k==='orc')newOrc();else if(k==='cli'){location.hash='clientes';openCli(null)}else openForm({tipo:k,data:TODAY,pago:true,nota:k==='venda'||k==='servico',cat:(CATS[k]||[])[0]});break}
  case 'navo':document.body.classList.add('navopen');break;
@@ -1304,6 +1320,14 @@ document.addEventListener('click',async e=>{
  case 'nvHide':{const k=b.dataset.k,o=new Set(S.navOc);o.has(k)?o.delete(k):o.add(k);S.navOc=[...o];renderNav();break}
  case 'nvReset':S.navEd=NAV.map(x=>[...x]);S.navOc=[];renderNav();break;
  case 'nvDone':busy(async()=>{const m={nav:S.navEd.map(x=>x[0]==='g'?x:[x[0]]),oc:S.navOc};try{await saveCfg({menu:m});S.navEd=null;renderNav();render();toast('Menu salvo')}catch(_){}});break;
+ case 'dEdit':S.dedit=b.dataset.k;S.dlay=dLayout(b.dataset.k).map(x=>({...x}));render();break;
+ case 'dReset':S.dlay=dDef(b.dataset.k);render();break;
+ case 'dDone':busy(async()=>{const k=b.dataset.k;try{await saveCfg({dash:{...(S.cfg.dash||{}),[k]:S.dlay}});S.dedit=null;S.dlay=null;toast('Dashboard salvo');render()}catch(_){}});break;
+ case 'dMove':{const L=S.dlay,w=L.find(x=>x.id===b.dataset.w),vis=L.filter(x=>!x.h),k=vis.indexOf(w),t=vis[k+ +b.dataset.d];if(!t)return;const i1=L.indexOf(w),i2=L.indexOf(t);[L[i1],L[i2]]=[L[i2],L[i1]];render();break}
+ case 'dW':{const w=S.dlay.find(x=>x.id===b.dataset.w);if(w){w.w=+b.dataset.v;render()}break}
+ case 'dH':{const w=S.dlay.find(x=>x.id===b.dataset.w);if(w){w.ht=b.dataset.v;render()}break}
+ case 'dHide':{const w=S.dlay.find(x=>x.id===b.dataset.w);if(w){w.h=true;render()}break}
+ case 'dShow':{const L=S.dlay,w=L.find(x=>x.id===b.dataset.w);if(w){w.h=false;L.splice(L.indexOf(w),1);const lastVis=L.map(x=>!x.h).lastIndexOf(true);L.splice(lastVis+1,0,w);render()}break}
  case 'aqAdd':aqAddForm('');break;
  case 'aqChip':$('#aq_s').value=b.dataset.t;$('#aq_n').focus();break;
  case 'aqAddOk':busy(async()=>{const r=aqSym($('#aq_s').value),n=$('#aq_n').value.trim();if(!r)return aqAddForm('Símbolo inválido.');const L=[...acoes()];if(L.some(a=>a.s===r.s))return aqAddForm('Esse símbolo já está na lista.');
@@ -1371,13 +1395,11 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName
  if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();
  else if(e.key==='n'&&!$('#modal').classList.contains('on')&&!/INPUT|TEXTAREA|SELECT/.test(tag)&&!e.metaKey&&!e.ctrlKey&&!$('#app').hidden){e.preventDefault();openForm()}
  else if(e.key==='Enter'&&S.form&&tag==='INPUT'){e.preventDefault();saveForm()}});
-document.addEventListener('dragstart',e=>{const w=e.target.closest&&e.target.closest('.editing .wd');if(!w)return;S.drag=w.dataset.w;w.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',S.drag)}catch(_){}});
-document.addEventListener('dragover',e=>{if(!S.drag)return;const t=e.target.closest&&(e.target.closest('.editing .wd')||e.target.closest('.editing .col'));if(!t)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x!==t&&x.classList.remove('over'));t.classList.add('over')});
+document.addEventListener('dragstart',e=>{const w=e.target.closest&&e.target.closest('.dedit .dw');if(!w)return;S.drag=w.dataset.w;w.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',S.drag)}catch(_){}});
+document.addEventListener('dragover',e=>{if(!S.drag)return;const t=e.target.closest&&e.target.closest('.dedit .dw');if(!t)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x!==t&&x.classList.remove('over'));t.classList.add('over')});
 document.addEventListener('dragend',()=>{S.drag=null;document.querySelectorAll('.over,.dragging').forEach(x=>x.classList.remove('over','dragging'))});
-document.addEventListener('drop',e=>{if(!S.drag)return;const tw=e.target.closest&&e.target.closest('.editing .wd'),tc=e.target.closest&&e.target.closest('.editing .col');if(!tw&&!tc)return;e.preventDefault();const L=S.lay,it=L.find(x=>x.id===S.drag);if(!it)return;
- const nc=S._nc||3;let c=tc?+tc.dataset.c:it.c;if(nc===2&&c===2&&tw){c=L.find(x=>x.id===tw.dataset.w).c}else if(nc===1&&tw){c=L.find(x=>x.id===tw.dataset.w).c}
- L.splice(L.indexOf(it),1);it.c=c;if(tw&&tw.dataset.w!==it.id){const r=tw.getBoundingClientRect(),after=(e.clientY-r.top)>r.height/2,t=L.findIndex(x=>x.id===tw.dataset.w);L.splice(after?t+1:t,0,it)}else L.push(it);S.drag=null;render()});
-let rsz;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(S.last==='painel'&&nCols()!==S._nc)render()},150)});
+document.addEventListener('drop',e=>{if(!S.drag||!S.dlay)return;const tw=e.target.closest&&e.target.closest('.dedit .dw');if(!tw)return;e.preventDefault();const L=S.dlay,it=L.find(x=>x.id===S.drag);if(!it||tw.dataset.w===it.id){S.drag=null;return}
+ L.splice(L.indexOf(it),1);const r=tw.getBoundingClientRect(),after=(e.clientX-r.left)>r.width/2,t=L.findIndex(x=>x.id===tw.dataset.w);L.splice(after?t+1:t,0,it);S.drag=null;render()});
 window.addEventListener('hashchange',async()=>{if(S.last==='orcamento'&&location.hash!=='#orcamento'&&S.orc&&S.dirty){try{readOrcHead()}catch(_){}try{await saveOrc(true);toast('Orçamento salvo')}catch(_){}}if(location.hash!=='#orcamento')S.orc=null;if(S.edit&&location.hash!=='#painel'&&location.hash!==''){S.edit=false}render()});
 window.addEventListener('beforeunload',e=>{if(S.dirty&&S.orc){e.preventDefault();e.returnValue=''}});
 
