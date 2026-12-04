@@ -360,8 +360,8 @@ const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>
 
 const T={venda:{l:'Venda',s:'pj',c:'p-in'},servico:{l:'Serviço',s:'pj',c:'p-in'},despesa:{l:'Despesa PJ',s:'pj',c:'p-out'},retirada:{l:'Retirada',s:'pj',c:'p-pf'},gasto:{l:'Gasto pessoal',s:'pf',c:'p-out'},receita:{l:'Receita pessoal',s:'pf',c:'p-pf'}};
 const ORD=['venda','servico','despesa','retirada','gasto','receita'];
-const CATS={venda:['Equipamento','Peça','Licença','Acessório'],servico:['Suporte','Manutenção','Instalação','Contrato mensal'],despesa:['Mercadoria','Imposto Simples','Imposto Pró-labore','Contador','Software','Combustível','Ferramentas','Marketing','Outros'],gasto:['Casa','Mercado','Combustível','Saúde','Lazer','Educação','Cartão','Outros'],receita:['Outros'],retirada:['Retirada']};
-const HINT={venda:'Equipamento ou produto vendido. O custo serve só para calcular a margem; a compra do item você lança como Despesa PJ › Mercadoria (o orçamento aprovado faz isso sozinho).',servico:'Mão de obra: suporte, manutenção, instalação, contrato mensal.',despesa:'Tudo que sai do caixa da Jovantech: mercadoria, imposto, contador, software, combustível de trabalho.',retirada:'O que você tira da Jovantech para a conta pessoal. Sai do caixa da empresa e entra no seu.',gasto:'Contas da casa e gastos seus.',receita:'Dinheiro pessoal que não vem da Jovantech.'};
+const CATS={venda:['Equipamento','Peça','Licença','Acessório'],servico:['Suporte','Manutenção','Instalação','Contrato mensal'],despesa:['Fornecedores','Imposto Simples','Imposto Pró-labore','Contabilidade','Combustível','Outros'],gasto:['Casa','Mercado','Combustível','Saúde','Lazer','Educação','Cartão','Outros'],receita:['Outros'],retirada:['Retirada']};
+const HINT={venda:'Equipamento ou produto vendido. O custo serve só para calcular a margem; a compra do item você lança como Despesa PJ › Fornecedores (o orçamento aprovado faz isso sozinho).',servico:'Mão de obra: suporte, manutenção, instalação, contrato mensal.',despesa:'Tudo que sai do caixa da Jovantech: fornecedores, Simples, INSS do pró-labore, contabilidade, combustível.',retirada:'O que você tira da Jovantech para a conta pessoal. Sai do caixa da empresa e entra no seu.',gasto:'Contas da casa e gastos seus.',receita:'Dinheiro pessoal que não vem da Jovantech.'};
 const PH={venda:'Notebook Lenovo i5',servico:'Formatação + backup',despesa:'Contador',retirada:'Retirada mensal',gasto:'Conta de luz',receita:'Venda de item pessoal'};
 const ST={rascunho:['Rascunho','p-mute'],enviado:['Enviado','p-acc'],aprovado:['Aprovado','p-in'],recusado:['Recusado','p-out']};
 const FORMAS=['Pix','Boleto','Pix agendado','Dinheiro','Cartão','Transferência'];
@@ -429,16 +429,16 @@ function genDemo(){let seed=11;const r=()=>(seed=seed*16807%2147483647)/21474836
  for(let k=-11;k<=1;k++){const m=addM(cur,k),dd=dim(m),D=d=>m+'-'+pad(Math.min(d,dd)),fut=k===1;let custos=0;
   const nv2=fut?2:rn(4,7);for(let j=0;j<nv2;j++){const[p,c]=pick(PR);custos+=c;add({tipo:'venda',desc:p,valor:Math.round(c*(1.25+r()*.4)/10)*10,custo:c,cliente:pick(CL),nota:r()<.66,cat:'Equipamento',data:D(fut?rn(5,25):rn(1,dd))})}
   const ns=fut?1:rn(4,8);for(let j=0;j<ns;j++){const[p,v,c]=pick(SV);add({tipo:'servico',desc:p,valor:Math.round(v*(.9+r()*.4)/10)*10,cliente:pick(CL),nota:r()<.6,cat:c,data:D(fut?rn(5,25):rn(1,dd))})}
-  add({tipo:'despesa',desc:'Contador',valor:350,cat:'Contador',fixa:true,data:D(5)});
-  add({tipo:'despesa',desc:'Sistema de gestão',valor:89,cat:'Software',fixa:true,data:D(10)});
+  add({tipo:'despesa',desc:'Contador',valor:350,cat:'Contabilidade',fixa:true,data:D(5)});
+  add({tipo:'despesa',desc:'Sistema de gestão',valor:89,cat:'Outros',fixa:true,data:D(10)});
   add({tipo:'despesa',desc:'DAS Simples Nacional',valor:rn(380,560),cat:'Imposto Simples',fixa:true,data:D(20)});
   add({tipo:'gasto',desc:'Conta de luz',valor:rn(240,320),cat:'Casa',fixa:true,data:D(10)});
   add({tipo:'gasto',desc:'Internet',valor:119,cat:'Casa',fixa:true,data:D(15)});
   add({tipo:'gasto',desc:'Financiamento da casa',valor:1200,cat:'Casa',fixa:true,data:D(15)});
   add({tipo:'gasto',desc:'Fatura do cartão',valor:rn(900,1500),cat:'Cartão',fixa:true,data:D(22)});
   if(fut)continue;
-  add({tipo:'despesa',desc:'Compra de mercadoria',valor:Math.round(custos*.55),cat:'Mercadoria',data:D(rn(1,12))});
-  add({tipo:'despesa',desc:'Compra de mercadoria',valor:Math.round(custos*.45),cat:'Mercadoria',data:D(rn(13,dd))});
+  add({tipo:'despesa',desc:'Compra de mercadoria',valor:Math.round(custos*.55),cat:'Fornecedores',data:D(rn(1,12))});
+  add({tipo:'despesa',desc:'Compra de mercadoria',valor:Math.round(custos*.45),cat:'Fornecedores',data:D(rn(13,dd))});
   add({tipo:'despesa',desc:'Combustível (visitas)',valor:rn(180,380),cat:'Combustível',data:D(rn(1,dd))});
   add({tipo:'retirada',desc:'Retirada mensal',valor:rn(38,46)*100,cat:'Retirada',data:D(6)});
   add({tipo:'gasto',desc:'Supermercado',valor:rn(700,1000),cat:'Mercado',data:D(rn(1,dd))});
@@ -667,7 +667,7 @@ async function saveEst(){readEst();const e=S.est,nw=!e.id;
  if(e.icms!=null&&(isNaN(e.icms)||e.icms<0||e.icms>40))return renderEst('ICMS entre 0 e 40%.');
  const row={...e,id:e.id||uid()},rows=[];
  if(nw&&e.lanc&&e.custo>0){const P=S.PE.ec;P.total=estTotBase();const er=peErr('ec');if(er)return renderEst(er);const n=P.rows.length,nm=`Estoque · ${e.nome}`.slice(0,186);
-  P.rows.forEach((r,j)=>{const{_p,...pp}=peFields(r,j,n);rows.push({data:e.data,cliente:e.fornecedor,...pp,id:uid(),tipo:'despesa',desc:nm+_p,valor:r2(r.valor),cat:'Mercadoria'})});
+  P.rows.forEach((r,j)=>{const{_p,...pp}=peFields(r,j,n);rows.push({data:e.data,cliente:e.fornecedor,...pp,id:uid(),tipo:'despesa',desc:nm+_p,valor:r2(r.valor),cat:'Fornecedores'})});
 }
  try{await estSave([row])}catch(_){return renderEst('Não foi possível salvar.')}
  if(rows.length){const{error}=await sb.from('lancamentos').insert(rows.map(toRow));if(error){closeModal();render();return toast('Item salvo, mas a compra não entrou no caixa: '+error.message)}S.L.push(...rows)}
@@ -1007,7 +1007,7 @@ async function doLancar(){const o=S.orc,k=calcOrc(o),g=id=>$('#'+id),L=S.lanc;re
   if(vP>0.005)rows.push({...base,id:uid(),tipo:'venda',desc:desc+_p,valor:r2(vP),custo:Math.max(0,cP),cat:'Equipamento'});
   if(vS>0.005)rows.push({...base,id:uid(),tipo:'servico',desc:`Orç. ${no} · serviços${_p}`,valor:vS,cat:'Instalação'})});
  let np=0;if(L.compra&&S.PE.pag&&k.tcBase>0){const C=S.PE.pag.rows;np=C.length;
-  C.forEach((r,j)=>{const{_p,...pp}=peFields(r,j,C.length);rows.push({data:TODAY,orcamento_id:o.id,cliente:L.forn,...pp,id:uid(),tipo:'despesa',desc:`Compra orç. ${no}${L.forn?' · '+L.forn:''}`.slice(0,186)+_p,valor:r2(r.valor),cat:'Mercadoria'})});
+  C.forEach((r,j)=>{const{_p,...pp}=peFields(r,j,C.length);rows.push({data:TODAY,orcamento_id:o.id,cliente:L.forn,...pp,id:uid(),tipo:'despesa',desc:`Compra orç. ${no}${L.forn?' · '+L.forn:''}`.slice(0,186)+_p,valor:r2(r.valor),cat:'Fornecedores'})});
 }
  if(!rows.length)return renderLancar('Nada a lançar: o orçamento está zerado.');
  const{error}=await sb.from('lancamentos').insert(rows.map(toRow));if(error)return renderLancar('Não foi possível lançar: '+error.message);
