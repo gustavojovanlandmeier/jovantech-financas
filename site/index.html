@@ -767,7 +767,7 @@ V.ajustes=()=>{const c=S.cfg,E=c.empresa||{};return top('Sistema','Ajustes','Imp
  <label class="f w">Endereço<input id="e_end" value="${esc(E.endereco||'')}"></label>
  <label class="f">WhatsApp / telefone<input id="e_tel" inputmode="tel" value="${esc(fmtTel(E.telefone))}"></label>
  <label class="f">E-mail<input id="e_email" type="email" value="${esc(E.email||'')}"></label>
- <label class="f w">Logo (PNG ou JPG)<div class="inrow" style="align-items:center">${E.logo?`<img src="${esc(E.logo)}" alt="Logo atual" style="height:44px;max-width:140px;object-fit:contain;background:#000;border-radius:8px;padding:4px">`:''}<input id="e_logo" type="file" accept="image/png,image/jpeg,image/webp" style="padding-top:9px">${E.logo?`<button class="btn sm" data-act="logoDel">Remover</button>`:''}</div></label></div>
+ <label class="f w">Logo do orçamento (padrão: Jovantech; envie outra só se quiser trocar)<div class="inrow" style="align-items:center"><img src="${esc(E.logo||'logo.png')}" alt="Logo atual" style="height:44px;max-width:180px;object-fit:contain;background:#fff;border-radius:8px;padding:4px"><input id="e_logo" type="file" accept="image/png,image/jpeg,image/webp" style="padding-top:9px">${E.logo?`<button class="btn sm" data-act="logoDel">Remover</button>`:''}</div></label></div>
  <div class="err" id="eerr"></div><button class="btn pri" data-act="empSave">Salvar dados da empresa</button></section></div>
  <div class="grid c2b"><section class="card"><div class="h"><h3>Backup</h3></div><div class="hint" style="margin-top:0">Copia lançamentos, clientes, orçamentos e configuração como texto.</div>
  <div class="tools" style="margin-top:12px"><button class="btn" data-act="copy">${ic('copy')} Copiar backup</button></div><textarea id="bk" class="mono" placeholder="O backup aparece aqui se o navegador não deixar copiar" aria-label="Backup"></textarea></section>
@@ -938,14 +938,15 @@ async function saveOrc(silent,noHead){const o=S.orc;if(!noHead)readOrcHead();con
  const n={...data,desconto:+data.desconto,total_venda:+data.total_venda,total_compra:+data.total_compra};const i=S.O.findIndex(x=>x.id===n.id);if(i>=0)S.O[i]=n;else S.O.push(n);
  o.id=n.id;o.numero=n.numero;S.dirty=false;if(!silent){toast('Orçamento '+numOrc(n.numero)+' salvo');if(S.last==='orcamento')render()}return n}
 function orcCheck(){readOrcHead();const o=S.orc;if(!o.cliente_id){toast('Escolha o cliente antes de enviar.');return false}if(!o.itens.some(it=>it.nome&&nz(it.pv)>0&&nz(it.qv)>0)){toast('Adicione pelo menos um item com nome, quantidade e preço.');return false}return true}
-function orcPDF(o){const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),E=S.cfg.empresa||{},c=cliById(o.cliente_id)||{},k=calcOrc(o),W=210,M=15;
- const ACC=[47,107,255],INK=[11,18,32],MUT=[100,112,128];let y=15;
- if(E.logo){try{const pr=doc.getImageProperties(E.logo),h=16,w=Math.min(50,pr.width/pr.height*h);doc.setFillColor(...INK);doc.roundedRect(M,y-7,w+6,h+6,2,2,'F');doc.addImage(E.logo,pr.fileType||'PNG',M+3,y-4,w,h)}catch(_){}}
+let LOGO_DEF='';fetch('logo.png').then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const fr=new FileReader();fr.onload=()=>{LOGO_DEF=fr.result};fr.readAsDataURL(b)}).catch(()=>{});
+function orcPDF(o){const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),E=S.cfg.empresa||{},LG=E.logo||LOGO_DEF,c=cliById(o.cliente_id)||{},k=calcOrc(o),W=210,M=15;
+ const ACC=[37,58,87],LINE=[128,174,190],INK=[23,33,48],MUT=[100,112,128];let y=15;
+ if(LG){try{const pr=doc.getImageProperties(LG),r=pr.width/pr.height;let w=62,h=w/r;if(h>18){h=18;w=h*r}doc.addImage(LG,pr.fileType||'PNG',M,y-5,w,h)}catch(_){}}
  doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(E.razao_social||'Jovantech',W-M,y,{align:'right'});
  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...MUT);
  const el=[E.cnpj?'CNPJ '+fmtCNPJ(E.cnpj):'',E.endereco||'',[E.telefone?fmtTel(E.telefone):'',E.email||''].filter(Boolean).join('  ·  ')].filter(Boolean);
  el.forEach((t,i)=>doc.text(doc.splitTextToSize(t,110),W-M,y+5+i*4.2,{align:'right'}));
- y=Math.max(y+8+el.length*4.2,34);doc.setDrawColor(...ACC);doc.setLineWidth(.8);doc.line(M,y,W-M,y);y+=10;
+ y=Math.max(y+8+el.length*4.2,34);doc.setDrawColor(...LINE);doc.setLineWidth(.8);doc.line(M,y,W-M,y);y+=10;
  doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('Orçamento nº '+numOrc(o.numero),M,y);
  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text('Data: '+dmy(o.data),W-M,y-4,{align:'right'});if(o.validade)doc.text('Válido até: '+dmy(o.validade),W-M,y+1,{align:'right'});
  y+=8;doc.setFillColor(244,246,250);const cl=[c.razao_social||o.cliente_nome||'',[c.cnpj?'CNPJ '+fmtCNPJ(c.cnpj):'',[c.cidade,c.uf].filter(Boolean).join('/')].filter(Boolean).join('  ·  '),[c.contato,fmtTel(c.whatsapp||c.telefone),c.email].filter(Boolean).join('  ·  ')].filter(Boolean);
@@ -954,7 +955,7 @@ function orcPDF(o){const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4
  const body=o.itens.filter(it=>it.nome).map((it,i)=>{const kk=calcIt(it);return[String(i+1),it.t==='s'?'Serviço':(it.pn||'-'),it.nome,String(nz(it.qv)).replace('.',','),brl2(nz(it.pv)),brl2(kk.tv)]});
  doc.autoTable({startY:y,head:[['#','Part number','Descrição','Qtd','Unitário','Total']],body,margin:{left:M,right:M},theme:'plain',
   styles:{font:'helvetica',fontSize:9.5,cellPadding:{top:2.6,bottom:2.6,left:2,right:2},textColor:INK,lineColor:[225,230,238],lineWidth:{bottom:.2}},
-  headStyles:{fillColor:INK,textColor:[255,255,255],fontStyle:'bold',fontSize:9},
+  headStyles:{fillColor:ACC,textColor:[255,255,255],fontStyle:'bold',fontSize:9},
   columnStyles:{0:{cellWidth:8,halign:'center',textColor:MUT},1:{cellWidth:32,textColor:MUT,fontSize:8.5},3:{cellWidth:14,halign:'right'},4:{cellWidth:28,halign:'right'},5:{cellWidth:30,halign:'right',fontStyle:'bold'}}});
  y=doc.lastAutoTable.finalY+6;const rx=W-M,lx=W-M-70;doc.setFontSize(10);doc.setFont('helvetica','normal');doc.setTextColor(...MUT);
  if(k.desc){doc.text('Subtotal',lx,y);doc.text(brl2(k.tv),rx,y,{align:'right'});y+=6;doc.text('Desconto',lx,y);doc.text('- '+brl2(k.desc),rx,y,{align:'right'});y+=4}
