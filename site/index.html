@@ -815,7 +815,8 @@ V.ajustes=()=>{const c=S.cfg,E=c.empresa||{};return top('Sistema','Ajustes','Imp
  <div class="err" id="cerr"></div><button class="btn pri" data-act="cfgsave">Salvar</button></section>
  <section class="card"><div class="h"><h3>Jovantech no orçamento</h3></div>
  <label class="f">CNPJ<div class="inrow"><input id="e_cnpj" inputmode="numeric" value="${esc(fmtCNPJ(E.cnpj))}" placeholder="00.000.000/0000-00"><button class="btn" data-act="empBusca">${ic('search')} Buscar</button></div></label>
- <div class="fg"><label class="f w">Razão social<input id="e_razao" value="${esc(E.razao_social||'')}"></label>
+ <div class="fg"><label class="f">Razão social<input id="e_razao" value="${esc(E.razao_social||'')}"></label>
+ <label class="f">Inscrição estadual<input id="e_ie" value="${esc(E.ie||'')}"></label>
  <label class="f w">Endereço<input id="e_end" value="${esc(E.endereco||'')}"></label>
  <label class="f">WhatsApp / telefone<input id="e_tel" inputmode="tel" value="${esc(fmtTel(E.telefone))}"></label>
  <label class="f">E-mail<input id="e_email" type="email" value="${esc(E.email||'')}"></label>
@@ -994,11 +995,11 @@ let LOGO_DEF='';fetch('logo.png').then(r=>r.ok?r.blob():null).then(b=>{if(!b)ret
 function orcPDF(o){const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),E=S.cfg.empresa||{},LG=E.logo||LOGO_DEF,c=cliById(o.cliente_id)||{},k=calcOrc(o),W=210,M=15;
  const ACC=[37,58,87],LINE=[128,174,190],INK=[23,33,48],MUT=[100,112,128];let y=15;
  if(LG){try{const pr=doc.getImageProperties(LG),r=pr.width/pr.height;let w=62,h=w/r;if(h>18){h=18;w=h*r}doc.addImage(LG,pr.fileType||'PNG',M,y-5,w,h)}catch(_){}}
- doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(E.razao_social||'Jovantech',W-M,y,{align:'right'});
- doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...MUT);
- const el=[E.cnpj?'CNPJ '+fmtCNPJ(E.cnpj):'',E.endereco||'',[E.telefone?fmtTel(E.telefone):'',E.email||''].filter(Boolean).join('  ·  ')].filter(Boolean);
- el.forEach((t,i)=>doc.text(doc.splitTextToSize(t,110),W-M,y+5+i*4.2,{align:'right'}));
- y=Math.max(y+8+el.length*4.2,34);doc.setDrawColor(...LINE);doc.setLineWidth(.8);doc.line(M,y,W-M,y);y+=10;
+ const hl=[['Razão Social: ',E.razao_social||'Jovantech'],[E.cnpj?'CNPJ: ':'',E.cnpj?fmtCNPJ(E.cnpj)+(E.ie?'   IE: '+E.ie:''):(E.ie?'IE: '+E.ie:'')],['Endereço: ',E.endereco||''],['E-mail: ',E.email||''],['Telefone: ',E.telefone?fmtTel(E.telefone):'']].filter(x=>x[1]);
+ const el=[];doc.setFontSize(8.5);const wrap=t=>{if(doc.getTextWidth(t)<=112)return[t];const cut=[...t.matchAll(/[.,] /g)].map(m=>m.index+1).filter(k=>doc.getTextWidth(t.slice(0,k))<=112).pop();return cut?[t.slice(0,cut).trim(),...wrap(t.slice(cut).trim())]:doc.splitTextToSize(t,112)};
+ hl.forEach(([l,v],i)=>{doc.setFont('helvetica',i?'normal':'bold');doc.setFontSize(i?8.5:9.5);wrap(l+v).forEach(t=>el.push([t,i===0]))});
+ el.forEach(([t,b0],i)=>{doc.setFont('helvetica',b0?'bold':'normal');doc.setFontSize(b0?9.5:8.5);doc.setTextColor(...(b0?INK:MUT));doc.text(t,W-M,y-2+i*4.4,{align:'right'})});
+ y=Math.max(y+2+el.length*4.4,34);doc.setDrawColor(...LINE);doc.setLineWidth(.8);doc.line(M,y,W-M,y);y+=10;
  doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('Orçamento nº '+numOrc(o.numero),M,y);
  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...MUT);doc.text('Data: '+dmy(o.data),W-M,y-4,{align:'right'});if(o.validade)doc.text('Válido até: '+dmy(o.validade),W-M,y+1,{align:'right'});
  y+=8;doc.setFillColor(244,246,250);const cl=[c.razao_social||o.cliente_nome||'',[c.cnpj?'CNPJ '+fmtCNPJ(c.cnpj):'',[c.cidade,c.uf].filter(Boolean).join('/')].filter(Boolean).join('  ·  '),[c.contato,fmtTel(c.whatsapp||c.telefone),c.email].filter(Boolean).join('  ·  ')].filter(Boolean);
@@ -1014,7 +1015,7 @@ function orcPDF(o){const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4
  doc.setFillColor(...ACC);doc.roundedRect(lx-4,y,74,12,2,2,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('TOTAL',lx,y+7.8);doc.setFontSize(13);doc.text(brl2(k.total),rx-2,y+8,{align:'right'});y+=22;
  const blk=(t,txt)=>{if(!txt||!txt.trim())return;if(y>262){doc.addPage();y=20}doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(t,M,y);y+=5;doc.setFont('helvetica','normal');doc.setTextColor(...MUT);doc.setFontSize(9);const ls=doc.splitTextToSize(txt.trim(),W-2*M);doc.text(ls,M,y);y+=ls.length*4.3+5};
  blk('Condições',o.condicoes);blk('Observações',o.obs);
- const pg=doc.getNumberOfPages();for(let i=1;i<=pg;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(...MUT);doc.text((E.razao_social||'Jovantech')+'  ·  Orçamento '+numOrc(o.numero),M,289);doc.text(i+'/'+pg,W-M,289,{align:'right'})}
+ const pg=doc.getNumberOfPages();for(let i=1;i<=pg;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(...MUT);doc.text('Jovantech Soluções em Informática  ·  Orçamento '+numOrc(o.numero),M,289);doc.text(i+'/'+pg,W-M,289,{align:'right'})}
  return doc}
 const pdfName=o=>('Orcamento '+numOrc(o.numero)+' - '+(o.cliente_nome||'cliente')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w .-]/g,'').trim()+'.pdf';
 function orcMsg(o){const c=cliById(o.cliente_id)||{},k=calcOrc(o);return `Olá${c.contato?', '+c.contato.split(' ')[0]:''}! Segue o orçamento nº ${numOrc(o.numero)} da ${(S.cfg.empresa||{}).razao_social?'Jovantech':'Jovantech'}, no valor total de ${brl2(k.total)}${o.validade?', válido até '+dmy(o.validade):''}. Qualquer dúvida, estou à disposição.`}
@@ -1144,7 +1145,7 @@ document.addEventListener('click',async e=>{
   if(isNaN(v.ini_pj)||isNaN(v.ini_pf)){$('#cerr').textContent='Saldos precisam ser números.';return}if(!(v.validade_dias>0)){$('#cerr').textContent='Validade em dias, maior que zero.';return}
   try{await saveCfg(v);toast('Configuração salva');render()}catch(_){}});break;
  case 'empBusca':busy(async()=>{const c=dig($('#e_cnpj').value);if(!cnpjOk(c)){$('#eerr').textContent='CNPJ inválido.';return}$('#eerr').textContent='Consultando…';try{const d=await buscaCNPJ(c);$('#e_razao').value=d.razao_social||'';$('#e_end').value=[[d.logradouro,d.numero].filter(Boolean).join(', '),d.bairro,[d.cidade,d.uf].filter(Boolean).join('/'),d.cep?'CEP '+d.cep.replace(/^(\d{5})(\d{3})$/,'$1-$2'):''].filter(Boolean).join(' · ');if(!$('#e_tel').value)$('#e_tel').value=fmtTel(d.telefone);if(!$('#e_email').value)$('#e_email').value=d.email||'';$('#eerr').textContent=''}catch(err){$('#eerr').textContent=err.message}});break;
- case 'empSave':busy(async()=>{const E={...(S.cfg.empresa||{}),cnpj:dig($('#e_cnpj').value),razao_social:$('#e_razao').value.trim(),endereco:$('#e_end').value.trim(),telefone:dig($('#e_tel').value),email:$('#e_email').value.trim()};
+ case 'empSave':busy(async()=>{const E={...(S.cfg.empresa||{}),cnpj:dig($('#e_cnpj').value),razao_social:$('#e_razao').value.trim(),ie:$('#e_ie').value.trim(),endereco:$('#e_end').value.trim(),telefone:dig($('#e_tel').value),email:$('#e_email').value.trim()};
   const f=$('#e_logo').files[0];if(f){try{E.logo=await shrink(f)}catch(_){$('#eerr').textContent='Não foi possível ler a imagem.';return}}
   try{await saveCfg({empresa:E});toast('Dados da empresa salvos');render()}catch(_){}});break;
  case 'logoDel':busy(async()=>{const E={...(S.cfg.empresa||{})};delete E.logo;try{await saveCfg({empresa:E});render()}catch(_){}});break;

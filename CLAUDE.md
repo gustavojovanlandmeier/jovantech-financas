@@ -16,6 +16,7 @@ Fluxo de caixa da Jovantech (empresa do Gustavo, só ele, sem sócios nem funcio
 - Impostos: **revenda 7,47%**, **serviço 9%** (sobre o que sai com nota). Editáveis em Ajustes (`config`).
 - **ICMS interno RS 17%.** Compra com ICMS menor (ex.: 4%) soma a diferença (DIFAL) ao custo: `custo × (1 + (17 − icms)/100)`.
 - Orçamento por item: part number (opcional), nome, custo unit., ICMS da compra, qtd compra, qtd venda, venda unit. → total compra (com DIFAL), total venda, imposto, lucro. Lucro usa o custo das **unidades vendidas**; total compra é o desembolso.
+- Dados da empresa (config.empresa, preenchidos 04/12/2026): Jovantech Soluções em Informática LTDA, CNPJ 40.060.906/0001-16, IE 497/0003415, Rua Alfredo Dahmer, 706, Bairro Germânia, Westfália/RS, CEP 95893-000, gustavo@jovantech.com.br. Topo direito do PDF com rótulos (Razão Social, CNPJ + IE, Endereço, E-mail).
 - PDF do orçamento: logo padrão `site/logo.png` (Jovantech azul-marinho, fundo transparente; Ajustes pode trocar por `empresa.logo`), cores da marca (#253A57 e linha #80AEBE). Mostra só o que o cliente vê: itens, qtd, unitário, total, condições e observações. Nunca custo/margem.
 - WhatsApp: no celular usa o compartilhamento do sistema com o PDF anexado; no computador baixa o PDF e abre `wa.me` com a mensagem. E-mail: baixa o PDF e abre `mailto:`. Enviar muda rascunho → enviado.
 - "Aprovado: lançar venda" cria lançamentos: venda (produtos, com custo das unidades vendidas), serviço, compra da mercadoria (despesa Fornecedores, sem DIFAL). Marca o orçamento `aprovado` + `lancado`.
