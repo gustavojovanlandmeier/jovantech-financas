@@ -128,6 +128,16 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--mute);align-content:star
 .it{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--panel)}
 .it-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .it-h b{font:600 15px 'Space Grotesk',sans-serif}
+/* parcelas */
+.pbox{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;background:var(--panel2)}
+.pbox>.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pbox>.ph b{font:600 15px 'Space Grotesk',sans-serif}.pbox>.ph .n{margin-left:auto;font-weight:600}
+.pgen{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px;font-size:13px;color:var(--mute)}
+.pgen label{display:grid;gap:4px}.pgen input,.pgen select{height:38px;font-size:14px;padding:0 8px}
+.prow{display:grid;grid-template-columns:28px minmax(110px,1.1fr) minmax(130px,1fr) minmax(100px,.9fr) auto 36px;gap:8px;align-items:center;margin-top:8px}
+.prow input,.prow select{height:40px;font-size:14px;padding:0 8px}.prow .nr{font-size:12px;color:var(--mute);text-align:center}
+.prow .tog{min-height:40px;font-size:13px;gap:6px}
+.psum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px}
+@media(max-width:600px){.prow{grid-template-columns:1fr 1fr 36px;row-gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}.prow .nr{display:none}.prow>.ib{order:2}.prow .pv{order:3}.prow .tog{order:4}}
 .it-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.it-g .nm{grid-column:span 4}.it-g .nm.s{grid-column:1/-1}
 .it-g label.f{font-size:13px;white-space:nowrap}
 .it-c{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--mute)}
@@ -354,6 +364,41 @@ const CATS={venda:['Equipamento','Peça','Licença','Acessório'],servico:['Supo
 const HINT={venda:'Equipamento ou produto vendido. O custo serve só para calcular a margem; a compra do item você lança como Despesa PJ › Mercadoria (o orçamento aprovado faz isso sozinho).',servico:'Mão de obra: suporte, manutenção, instalação, contrato mensal.',despesa:'Tudo que sai do caixa da Jovantech: mercadoria, imposto, contador, software, combustível de trabalho.',retirada:'O que você tira da Jovantech para a conta pessoal. Sai do caixa da empresa e entra no seu.',gasto:'Contas da casa e gastos seus.',receita:'Dinheiro pessoal que não vem da Jovantech.'};
 const PH={venda:'Notebook Lenovo i5',servico:'Formatação + backup',despesa:'Contador',retirada:'Retirada mensal',gasto:'Conta de luz',receita:'Venda de item pessoal'};
 const ST={rascunho:['Rascunho','p-mute'],enviado:['Enviado','p-acc'],aprovado:['Aprovado','p-in'],recusado:['Recusado','p-out']};
+const FORMAS=['Pix','Boleto','Pix agendado','Dinheiro','Cartão','Transferência'];
+const fOpts=v=>FORMAS.map(f=>`<option${f===v?' selected':''}>${f}</option>`).join('')+(v&&!FORMAS.includes(v)?`<option selected>${esc(v)}</option>`:'');
+/* editor de parcelas (recebimento do cliente / pagamento ao fornecedor / lançamento avulso) */
+function newPE(total,title,inn,forma,dias){const d=addD(TODAY,dias??30);return{total:r2(total),title,inn,rows:[{forma:forma||'Boleto',data:d,valor:r2(total),pago:false}],g:{ent:'',entF:'Pix',n:1,f:forma||'Boleto',int:30,ini:d}}}
+function peDif(P){return r2(P.total-P.rows.reduce((a,r)=>a+nz(r.valor),0))}
+function peSumHTML(k){const P=S.PE[k],d=peDif(P),ok=Math.abs(d)<0.005;return `<span class="${ok?'m':'dn'}">${ok?P.rows.length+(P.rows.length>1?' parcelas':' parcela')+' · soma confere':d>0?'Faltam '+brl2(d):'Passou '+brl2(-d)}</span>${!ok&&P.rows.length?` <button class="btn sm" data-act="peFix" data-k="${k}">Ajustar última</button>`:''}`}
+function peHTML(k){const P=S.PE[k],w=P.inn?'recebido':'pago';
+ return `<div class="pbox" id="pe_${k}"><div class="ph"><b>${esc(P.title)}</b><span class="n ${P.inn?'up':'dn'}" id="pet_${k}">${brl2(P.total)}</span></div>
+ <div class="pgen"><label>Entrada (R$)<input data-pg="${k}" data-g="ent" inputmode="decimal" value="${esc(P.g.ent)}" placeholder="0,00" style="width:92px"></label>
+ <label>na forma<select data-pg="${k}" data-g="entF" style="width:128px">${fOpts(P.g.entF)}</select></label>
+ <label>restante em<input data-pg="${k}" data-g="n" type="number" min="1" max="48" value="${P.g.n}" style="width:60px"></label>
+ <label>vezes de<select data-pg="${k}" data-g="f" style="width:128px">${fOpts(P.g.f)}</select></label>
+ <label>1ª em<input data-pg="${k}" data-g="ini" type="date" value="${esc(P.g.ini)}" style="width:148px"></label>
+ <label>a cada (dias)<input data-pg="${k}" data-g="int" type="number" min="1" value="${P.g.int}" style="width:60px"></label>
+ <button class="btn sm" data-act="peGen" data-k="${k}">Gerar parcelas</button></div>
+ ${P.rows.map((r,i)=>`<div class="prow"><span class="nr">${i+1}</span><select data-pr="${k}" data-i="${i}" data-pf="forma" aria-label="Forma">${fOpts(r.forma)}</select><input class="pd" type="date" data-pr="${k}" data-i="${i}" data-pf="data" value="${esc(r.data)}" aria-label="Data"><input class="pv" inputmode="decimal" data-pr="${k}" data-i="${i}" data-pf="valor" value="${esc(nv(r.valor))}" aria-label="Valor"><label class="tog"><input type="checkbox" data-pr="${k}" data-i="${i}" data-pf="pago"${r.pago?' checked':''}>${w}</label><button class="ib" data-act="peDel" data-k="${k}" data-i="${i}" aria-label="Remover parcela">${ic('x')}</button></div>`).join('')}
+ <div class="psum"><button class="btn sm" data-act="peAdd" data-k="${k}">${ic('plus')} Parcela</button><button class="btn sm" data-act="peVista" data-k="${k}">À vista hoje</button><span style="margin-left:auto;display:flex;gap:8px;align-items:center" id="pes_${k}">${peSumHTML(k)}</span></div></div>`}
+function readPE(k){const P=S.PE&&S.PE[k];if(!P)return;
+ document.querySelectorAll(`[data-pg="${k}"]`).forEach(e=>{const g=e.dataset.g;P.g[g]=(g==='n'||g==='int')?Math.min(48,Math.max(1,parseInt(e.value,10)||1)):e.value});
+ document.querySelectorAll(`[data-pr="${k}"]`).forEach(e=>{const r=P.rows[+e.dataset.i],f=e.dataset.pf;if(!r)return;r[f]=f==='pago'?e.checked:f==='valor'?r2(nz(e.value)):e.value})}
+function rePE(k){const el=$('#pe_'+k);if(el)el.outerHTML=peHTML(k)}
+function peSetTotal(k,v){const P=S.PE&&S.PE[k];if(!P)return;readPE(k);P.total=r2(v||0);if(P.rows.length===1)P.rows[0].valor=P.total;rePE(k)}
+function peAction(a,k,i){readPE(k);const P=S.PE[k];if(!P)return;
+ if(a==='peGen'){const ent=Math.min(P.total,Math.max(0,r2(nz(P.g.ent)))),n=P.g.n,rest=r2(P.total-ent),rows=[];
+  if(ent>0)rows.push({forma:P.g.entF,data:TODAY,valor:ent,pago:P.g.entF!=='Boleto'&&P.g.entF!=='Pix agendado'});
+  if(rest>0){const v=Math.floor(rest/n*100)/100;for(let j=0;j<n;j++)rows.push({forma:P.g.f,data:addD(P.g.ini||TODAY,j*P.g.int),valor:j===n-1?r2(rest-v*(n-1)):v,pago:false})}
+  P.rows=rows.length?rows:[{forma:'Pix',data:TODAY,valor:P.total,pago:true}]}
+ else if(a==='peAdd'){const l=P.rows.at(-1);P.rows.push({forma:l?l.forma:'Pix',data:l?addD(l.data,30):TODAY,valor:Math.max(0,peDif(P)),pago:false})}
+ else if(a==='peDel')P.rows.splice(i,1);
+ else if(a==='peVista')P.rows=[{forma:'Pix',data:TODAY,valor:P.total,pago:true}];
+ else if(a==='peFix'){const l=P.rows.at(-1);if(l)l.valor=r2(l.valor+peDif(P))}
+ rePE(k)}
+function peErr(k){const P=S.PE[k];if(!P.rows.length)return P.title+': adicione pelo menos uma parcela.';if(P.rows.some(r=>!(r.valor>0)))return P.title+': toda parcela precisa de valor.';if(P.rows.some(r=>!r.data))return P.title+': toda parcela precisa de data.';const d=peDif(P);if(Math.abs(d)>=0.005)return P.title+': a soma das parcelas '+(d>0?'está '+brl2(d)+' abaixo':'passou '+brl2(-d))+' do total.';return ''}
+/* parcela → campos de lançamento */
+const peFields=(r,j,n)=>({forma:r.forma,pago:!!r.pago,...(r.pago?{pg:r.data<=TODAY?r.data:TODAY}:{venc:r.data}),_p:n>1?` (${j+1}/${n})`:''});
 const isInT=t=>t==='venda'||t==='servico'||t==='receita';
 const isIn=i=>isInT(i.tipo);
 const isFat=i=>i.tipo==='venda'||i.tipo==='servico';
@@ -363,7 +408,7 @@ const cashD=i=>i.pago?(i.pg||i.data):null;
 const dueD=i=>i.venc||i.data;
 
 const DEF={aliq_revenda:7.47,aliq_servico:9,icms_rs:17,ini_pj:0,ini_pf:0,validade_dias:7,condicoes:'Pagamento: à vista ou boleto 30 dias.\nPrazo de entrega: a combinar.',empresa:{}};
-const S={L:[],C:[],O:[],demo:[],cfg:{...DEF},cfgRow:false,mes:TODAY.slice(0,7),per:(()=>{try{return +localStorage.getItem('jf_per')||1}catch(_){return 1}})(),f:{esc:'todos',q:''},cq:'',oq:'',last:'',form:null,orc:null,dirty:false,user:null};
+const S={L:[],C:[],O:[],demo:[],cfg:{...DEF},cfgRow:false,mes:TODAY.slice(0,7),per:(()=>{try{return +localStorage.getItem('jf_per')||1}catch(_){return 1}})(),f:{esc:'todos',q:''},cq:'',oq:'',last:'',form:null,orc:null,dirty:false,user:null,PE:{}};
 const demo=()=>!S.L.length;
 const items=()=>demo()?S.demo:S.L;
 const cfg=()=>(demo()&&!S.cfgRow)?{...S.cfg,ini_pj:9000,ini_pf:3000}:S.cfg;
@@ -447,7 +492,7 @@ function kpi(l,v,prev,col,inv){let d='saldo hoje';if(prev!=null){if(!prev&&!v)d=
 function kpiS(l,v,d,col,cls=''){return `<div class="card kpi"><div class="l"><i class="tag" style="background:var(--${col})"></i>${l}</div><div class="v ${cls}">${v}</div><div class="d">${d}</div></div>`}
 function dueTxt(i){const k=diffD(TODAY,dueD(i));if(k<0)return `<span class="pill p-out">vencida há ${-k} d</span>`;if(k===0)return '<span class="pill p-warn">vence hoje</span>';if(k<=3)return `<span class="pill p-warn">${dm(dueD(i))}</span>`;return `<span class="m">${dm(dueD(i))}</span>`}
 const lCli=i=>{const c=i.cliente_id&&cliById(i.cliente_id);return c?cliNome(c):(i.cliente||'')};
-function rowPend(i){const inn=isIn(i),w=inn?'recebido':i.tipo==='retirada'?'transferido':'pago';return `<div class="row"><button class="ib" data-act="pay" data-id="${esc(i.id)}" aria-label="Marcar como ${w}" title="Marcar como ${w}">${ic('check')}</button><div class="t"><div>${esc(i.desc)}</div><div class="m">${esc(lCli(i)||T[i.tipo].l)}</div></div>${dueTxt(i)}<div class="n ${inn?'up':'dn'}" style="min-width:88px">${inn?'+':'−'} ${brl(i.valor)}</div></div>`}
+function rowPend(i){const inn=isIn(i),w=inn?'recebido':i.tipo==='retirada'?'transferido':'pago';return `<div class="row"><button class="ib" data-act="pay" data-id="${esc(i.id)}" aria-label="Marcar como ${w}" title="Marcar como ${w}">${ic('check')}</button><div class="t"><div>${esc(i.desc)}</div><div class="m">${esc([lCli(i)||T[i.tipo].l,i.forma].filter(Boolean).join(' · '))}</div></div>${dueTxt(i)}<div class="n ${inn?'up':'dn'}" style="min-width:88px">${inn?'+':'−'} ${brl(i.valor)}</div></div>`}
 function rpBox(days,lim){const P2=pend().filter(i=>diffD(TODAY,dueD(i))<=days),rec=P2.filter(isIn),pag=P2.filter(i=>!isIn(i)),s=a=>a.reduce((x,i)=>x+i.valor,0);
  return `<div class="h"><h3>Próximos ${days} dias</h3><a class="lnk" href="#contas">Ver tudo</a></div>
  <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px"><div class="mini"><span>A receber</span><b class="up">${brl(s(rec))}</b></div><div class="mini"><span>A pagar</span><b class="dn">${brl(s(pag))}</b></div></div>
@@ -543,7 +588,7 @@ function lancList(){const q=S.f.q.toLowerCase(),e=S.f.esc;return items().filter(
  .filter(i=>e==='todos'||(e==='pend'?!i.pago:e==='pj'?T[i.tipo].s==='pj':(T[i.tipo].s==='pf'||i.tipo==='retirada')))
  .filter(i=>!q||(i.desc+' '+lCli(i)+' '+(i.cat||'')).toLowerCase().includes(q)).sort((a,b)=>a.data<b.data?1:-1)}
 function lancRows(){const L=lancList();if(!L.length)return '<tr><td colspan="6" class="empty">Nenhum lançamento neste filtro.</td></tr>';
- return L.map(i=>{const inn=isIn(i),ret=i.tipo==='retirada';return `<tr><td>${dm(i.data)}</td><td><div>${esc(i.desc)}</div><div class="m">${esc([lCli(i),i.cat].filter(Boolean).join(' · '))}${isFat(i)?(i.nota?' · com nota':' · sem nota'):''}${i.fixa?' · fixa':''}</div></td><td><span class="pill ${T[i.tipo].c}">${T[i.tipo].l}</span></td><td>${i.pago?'<span class="pill p-mute">'+(inn?'recebido':'pago')+'</span>':dueTxt(i)}</td><td class="r ${ret?'vpf':inn?'up':'dn'}" style="font-weight:500">${ret?'':inn?'+ ':'− '}${brl2(i.valor)}</td><td class="r"><button class="ib" style="display:inline-grid" data-act="edit" data-id="${esc(i.id)}" aria-label="Editar">${ic('edit')}</button><button class="ib" style="display:inline-grid" data-act="del" data-id="${esc(i.id)}" aria-label="Excluir">${ic('trash')}</button></td></tr>`}).join('')}
+ return L.map(i=>{const inn=isIn(i),ret=i.tipo==='retirada';return `<tr><td>${dm(i.data)}</td><td><div>${esc(i.desc)}</div><div class="m">${esc([lCli(i),i.cat].filter(Boolean).join(' · '))}${isFat(i)?(i.nota?' · com nota':' · sem nota'):''}${i.fixa?' · fixa':''}${i.forma?' · '+esc(i.forma):''}</div></td><td><span class="pill ${T[i.tipo].c}">${T[i.tipo].l}</span></td><td>${i.pago?'<span class="pill p-mute">'+(inn?'recebido':'pago')+'</span>':dueTxt(i)}</td><td class="r ${ret?'vpf':inn?'up':'dn'}" style="font-weight:500">${ret?'':inn?'+ ':'− '}${brl2(i.valor)}</td><td class="r"><button class="ib" style="display:inline-grid" data-act="edit" data-id="${esc(i.id)}" aria-label="Editar">${ic('edit')}</button><button class="ib" style="display:inline-grid" data-act="del" data-id="${esc(i.id)}" aria-label="Excluir">${ic('trash')}</button></td></tr>`}).join('')}
 function lancTot(){let e=0,s=0;const L=lancList();for(const i of L){if(i.tipo==='retirada')continue;if(isIn(i))e+=i.valor;else s+=i.valor}return `<span class="up">+ ${brl(e)}</span> &nbsp; <span class="dn">− ${brl(s)}</span> &nbsp; <span class="m">${L.length} lançamentos</span>`}
 V.lancamentos=()=>top('Movimento','Lançamentos',`Tudo o que entrou e saiu ${perW()}, da Jovantech e pessoal.`)+
  `<section class="card"><div class="tools">${[['todos','Todos'],['pj','Jovantech'],['pf','Pessoal'],['pend','Pendentes']].map(([k,l])=>`<button class="chip${S.f.esc===k?' on':''}" data-act="chip" data-k="${k}">${l}</button>`).join('')}<input id="q" style="flex:1 1 220px;width:auto" placeholder="Buscar descrição, cliente ou categoria" value="${esc(S.f.q)}" aria-label="Buscar"></div>
@@ -581,8 +626,14 @@ V.orcamentos=()=>{const q=S.oq.toLowerCase(),L=S.O.filter(o=>!q||(numOrc(o.numer
  `<div class="grid kpis">${kpiS('Aguardando resposta',brl(ab.reduce((x,o)=>x+(+o.total_venda||0),0)),ab.length+' enviados','acc')}${kpiS('Aprovados no mês',brl(ap.reduce((x,o)=>x+(+o.total_venda||0),0)),ap.length+' orçamentos','in')}${kpiS('Taxa de aprovação',Math.round(taxa)+'%','dos enviados','pf')}</div>
  <section class="card" style="margin-top:16px"><div class="tools"><input id="oq" style="flex:1 1 260px;width:auto" placeholder="Buscar número, cliente ou produto" value="${esc(S.oq)}" aria-label="Buscar orçamento"></div>
  <table class="tbl stack"><thead><tr><th>Nº</th><th>Cliente</th><th>Data</th><th>Itens</th><th class="r">Total</th><th class="r">Lucro</th><th>Situação</th></tr></thead><tbody>
- ${L.map(o=>{const k=calcOrc(o);return `<tr class="click" data-act="orcOpen" data-id="${esc(o.id)}"><td style="font-weight:600">${numOrc(o.numero)}</td><td>${esc(o.cliente_nome||'—')}</td><td>${dmy(o.data)}</td><td><div style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((o.itens||[]).map(i=>i.nome).filter(Boolean).join(', ')||'—')}</div></td><td class="r" style="font-weight:500">${brl2(k.total)}</td><td class="r ${k.luc<0?'dn':'up'}">${brl(k.luc)} <span class="m">${Math.round(k.mg)}%</span></td><td><span class="pill ${ST[o.status][1]}">${ST[o.status][0]}</span>${o.lancado?' <span class="pill p-in">lançado</span>':''}</td></tr>`}).join('')||`<tr><td colspan="7" class="empty">${S.O.length?'Nenhum orçamento encontrado.':'Crie o primeiro orçamento.'}</td></tr>`}</tbody></table></section>`};
+ ${L.map(o=>{const k=calcOrc(o);return `<tr class="click" data-act="orcOpen" data-id="${esc(o.id)}"><td style="font-weight:600">${numOrc(o.numero)}</td><td>${esc(o.cliente_nome||'—')}</td><td>${dmy(o.data)}</td><td><div style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((o.itens||[]).map(i=>i.nome).filter(Boolean).join(', ')||'—')}</div></td><td class="r" style="font-weight:500">${brl2(k.total)}</td><td class="r ${k.luc<0?'dn':'up'}">${brl(k.luc)} <span class="m">${Math.round(k.mg)}%</span></td><td>${stPill(o)}</td></tr>`}).join('')||`<tr><td colspan="7" class="empty">${S.O.length?'Nenhum orçamento encontrado.':'Crie o primeiro orçamento.'}</td></tr>`}</tbody></table></section>`};
 
+const stPill=o=>o.lancado?'<span class="pill p-in">Virou venda</span>':o.status==='enviado'&&o.validade&&o.validade<TODAY?'<span class="pill p-warn">Vencido</span>':`<span class="pill ${ST[o.status][1]}">${ST[o.status][0]}</span>`;
+function vendaCard(o){const L=S.L.filter(i=>i.orcamento_id===o.id).sort((a,b)=>dueD(a)<dueD(b)?-1:1);if(!L.length)return `<section class="card" style="margin-top:16px"><div class="h"><h3>Venda e pagamentos</h3></div><div class="empty">Os lançamentos desta venda foram excluídos.</div></section>`;
+ const rec=L.filter(isIn),pag=L.filter(i=>!isIn(i)),s=a=>a.reduce((x,i)=>x+i.valor,0),ok=a=>s(a.filter(i=>i.pago)),
+ row=i=>{const inn=isIn(i);return `<div class="row">${i.pago?`<span class="ib" style="color:var(--in)" title="${inn?'Recebido':'Pago'}">${ic('check')}</span>`:`<button class="ib" data-act="pay" data-id="${esc(i.id)}" title="Marcar como ${inn?'recebido':'pago'}" aria-label="Marcar como ${inn?'recebido':'pago'}">${ic('check')}</button>`}<div class="t"><div>${esc(i.desc)}</div><div class="m">${esc([i.forma,i.cliente&&!inn?i.cliente:''].filter(Boolean).join(' · ')||T[i.tipo].l)}</div></div>${i.pago?`<span class="pill p-mute">${inn?'recebido':'pago'} ${dm(i.pg||i.data)}</span>`:dueTxt(i)}<div class="n ${inn?'up':'dn'}" style="min-width:92px">${inn?'+':'−'} ${brl2(i.valor)}</div></div>`},
+ grp=(t,a,inn)=>a.length?`<div class="m" style="margin:12px 0 2px;display:flex;justify-content:space-between"><b style="color:var(--ink);font-weight:600">${t}</b><span>${inn?'recebido':'pago'} ${brl2(ok(a))} de ${brl2(s(a))}</span></div>${a.map(row).join('')}`:'';
+ return `<section class="card" style="margin-top:16px"><div class="h"><h3>Venda e pagamentos</h3><span class="s">gerada a partir deste orçamento</span></div>${grp('Recebimento do cliente',rec,true)}${grp('Pagamento ao fornecedor e impostos',pag,false)}</section>`}
 /* orçamento: editor */
 const newItem=t=>({t:t||'p',pn:'',nome:'',custo:null,icms:S.cfg.icms_rs,qc:1,qv:1,pv:null});
 function itemHTML(it,k){const prod=it.t!=='s';return `<div class="it" data-i="${k}">
@@ -619,13 +670,14 @@ V.orcamento=()=>{const o=S.orc;if(!o){location.hash='orcamentos';return ''}
  <div id="itens">${o.itens.map(itemHTML).join('')}</div>
  <div class="tools" style="margin-top:12px"><button class="btn" data-act="itAdd" data-t="p">${ic('plus')} Produto</button><button class="btn" data-act="itAdd" data-t="s">${ic('plus')} Serviço</button></div>
  <section class="card" style="margin-top:4px"><div class="fg" style="margin-top:0"><label class="f">Condições (vai no orçamento)<textarea id="o_cond">${esc(o.condicoes)}</textarea></label><label class="f">Observações (vai no orçamento)<textarea id="o_obs">${esc(o.obs)}</textarea></label></div></section>
+ ${o.lancado?vendaCard(o):''}
  </div>
  <aside class="card sum"><div id="sum">${sumHTML()}</div>
  <div style="display:grid;gap:8px;margin-top:16px">
   <button class="btn wa" data-act="orcWa">${ic('wa')} Enviar pelo WhatsApp</button>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-act="orcPdf">${ic('dl')} Baixar PDF</button><button class="btn" data-act="orcMail">${ic('mail')} E-mail</button></div>
   <button class="btn pri" data-act="orcSave">Salvar</button>
-  ${o.lancado?'<div class="m" style="text-align:center">Venda já lançada no caixa.</div>':`<button class="btn" data-act="orcLancar" ${o.id&&o.numero?'':'disabled title="Salve primeiro"'}>${ic('check')} Aprovado: lançar venda</button>`}
+  ${o.lancado?'<div class="m" style="text-align:center">Virou venda. Parcelas abaixo dos itens.</div>':`<button class="btn" data-act="orcLancar" ${o.id&&o.numero?'':'disabled title="Salve primeiro"'}>${ic('check')} Aprovado: gerar venda</button>`}
   <div style="display:flex;gap:8px"><button class="btn sm" style="flex:1" data-act="orcDup">${ic('copy')} Duplicar</button>${o.numero?`<button class="btn sm" style="flex:1;color:var(--out)" data-act="orcDel">${ic('trash')} Excluir</button>`:''}</div>
  </div></aside></div>
  <datalist id="dl_icms"><option value="17"><option value="12"><option value="7"><option value="4"></datalist>`};
@@ -708,8 +760,8 @@ function render(){if($('#app').hidden)return;const h=(location.hash||'').slice(1
 
 /* ---------- dados ---------- */
 let tt;function toast(msg,undo){const t=$('#toast');t.innerHTML=esc(msg)+(undo?'<button data-act="undo">Desfazer</button>':'');S.undo=undo||null;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),undo?6000:3200)}
-const fromRow=r=>({id:r.id,tipo:r.tipo,desc:r.descricao,valor:+r.valor,custo:r.custo==null?null:+r.custo,data:r.data,venc:r.venc,pg:r.pg,pago:r.pago,cliente_id:r.cliente_id,cliente:r.cliente_nome||'',nota:r.nota,cat:r.cat,fixa:r.fixa,orcamento_id:r.orcamento_id});
-const toRow=i=>({id:i.id,tipo:i.tipo,descricao:i.desc,valor:i.valor,custo:i.custo??null,data:i.data,venc:i.venc||null,pg:i.pg||null,pago:!!i.pago,cliente_id:i.cliente_id||null,cliente_nome:i.cliente||null,nota:!!i.nota,cat:i.cat||null,fixa:!!i.fixa,orcamento_id:i.orcamento_id||null});
+const fromRow=r=>({id:r.id,tipo:r.tipo,desc:r.descricao,valor:+r.valor,custo:r.custo==null?null:+r.custo,data:r.data,venc:r.venc,pg:r.pg,pago:r.pago,cliente_id:r.cliente_id,cliente:r.cliente_nome||'',nota:r.nota,cat:r.cat,fixa:r.fixa,orcamento_id:r.orcamento_id,forma:r.forma||''});
+const toRow=i=>({id:i.id,tipo:i.tipo,descricao:i.desc,valor:i.valor,custo:i.custo??null,data:i.data,venc:i.venc||null,pg:i.pg||null,pago:!!i.pago,cliente_id:i.cliente_id||null,cliente_nome:i.cliente||null,nota:!!i.nota,cat:i.cat||null,fixa:!!i.fixa,orcamento_id:i.orcamento_id||null,forma:i.forma||null});
 async function load(){setSync('Carregando…',false);
  const[a,b,c,d]=await Promise.all([sb.from('lancamentos').select('*').order('data'),sb.from('clientes').select('*'),sb.from('orcamentos').select('*'),sb.from('config').select('*').maybeSingle()]);
  const e=a.error||b.error||c.error||d.error;if(e){setSync('Erro ao carregar',false);toast('Não foi possível carregar: '+e.message);return}
@@ -725,9 +777,9 @@ const find=id=>items().find(i=>i.id===id);
 const isDemoItem=id=>demo()&&String(id).startsWith('d');
 
 /* ---------- lançamento ---------- */
-function openForm(it){S.orig=it&&it.id?{...it}:null;S.form=it?{...it}:{tipo:'venda',data:TODAY,pago:true,nota:true,cat:'Equipamento'};if(S.form.cliente_id){const c=cliById(S.form.cliente_id);if(c)S.form.cliente=cliNome(c)}renderForm('');openModal();setTimeout(()=>{const e=$('#f_desc');if(e)e.focus()},60)}
+function openForm(it){S.PE={};S.orig=it&&it.id?{...it}:null;S.form=it?{...it}:{tipo:'venda',data:TODAY,pago:true,nota:true,cat:'Equipamento'};if(S.form.cliente_id){const c=cliById(S.form.cliente_id);if(c)S.form.cliente=cliNome(c)}renderForm('');openModal();setTimeout(()=>{const e=$('#f_desc');if(e)e.focus()},60)}
 function openModal(){$('#modal').classList.add('on')}
-function closeModal(){$('#modal').classList.remove('on');S.form=null;S.cliForm=null;S.lanc=null}
+function closeModal(){$('#modal').classList.remove('on');S.form=null;S.cliForm=null;S.lanc=null;S.PE={}}
 function renderForm(err){const f=S.form,t=f.tipo,cats=CATS[t]||[];if(!cats.includes(f.cat))f.cat=cats[0];const clis=[...new Set([...S.C.map(cliNome),...items().map(lCli)].filter(Boolean))].sort();
  const fat=t==='venda'||t==='servico';
  $('#sheet').innerHTML=`<div class="h"><h3 style="font-size:20px">${f.id?'Editar lançamento':'Novo lançamento'}</h3><button class="ib" data-act="close" aria-label="Fechar" style="margin-left:auto">${ic('x')}</button></div>
@@ -738,19 +790,23 @@ function renderForm(err){const f=S.form,t=f.tipo,cats=CATS[t]||[];if(!cats.inclu
  <label class="f">Valor (R$)<input id="f_valor" inputmode="decimal" value="${esc(nv(f.valor))}" placeholder="0,00"></label>
  <label class="f">Data<input id="f_data" type="date" value="${esc(f.data||TODAY)}"></label>
  ${fat?`<label class="f">Cliente<input id="f_cliente" list="dl_cli" value="${esc(f.cliente||'')}" placeholder="Nome do cliente" autocomplete="off"></label>`:''}
+ ${t==='despesa'?`<label class="f">Fornecedor<input id="f_forn" list="dl_forn" value="${esc(f.cliente||'')}" placeholder="Opcional" autocomplete="off"></label>`:''}
  ${t==='venda'?`<label class="f">Custo do item (R$)<input id="f_custo" inputmode="decimal" value="${esc(nv(f.custo))}" placeholder="Quanto você pagou"></label>`:''}
  ${cats.length>1?`<label class="f">Categoria<select id="f_cat">${cats.map(c=>`<option${c===f.cat?' selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}
  ${fat?`<label class="tog"><input type="checkbox" id="f_nota"${f.nota?' checked':''}>Saiu com nota fiscal</label>`:''}
  ${t==='despesa'||t==='gasto'?`<label class="tog"><input type="checkbox" id="f_fixa"${f.fixa?' checked':''}>Conta fixa (todo mês)</label>`:''}
+ ${!f.id&&t!=='retirada'?`<label class="tog w"><input type="checkbox" id="f_parc"${f.parc?' checked':''}>Dividir em parcelas (entrada + boleto, Pix agendado…)</label>`:''}
+ ${f.parc&&!f.id?'':`<label class="f">Forma de pagamento<select id="f_forma"><option value="">—</option>${fOpts(f.forma||'')}</select></label>
  <label class="tog"><input type="checkbox" id="f_pago"${f.pago?' checked':''}>${t==='retirada'?'Já transferido':isInT(t)?'Já recebido':'Já pago'}</label>
- <label class="f" id="w_venc"${f.pago?' hidden':''}>Vencimento<input id="f_venc" type="date" value="${esc(f.venc||f.data||TODAY)}"></label>
- </div><datalist id="dl_cli">${clis.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <label class="f" id="w_venc"${f.pago?' hidden':''}>Vencimento<input id="f_venc" type="date" value="${esc(f.venc||f.data||TODAY)}"></label>`}
+ </div>${f.parc&&!f.id&&S.PE.f?(Object.assign(S.PE.f,{inn:isInT(t),title:isInT(t)?'Parcelas a receber':'Parcelas a pagar'}),peHTML('f')):''}
+ <datalist id="dl_cli">${clis.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><datalist id="dl_forn">${[...new Set(S.L.filter(i=>i.tipo==='despesa'&&i.cliente).map(i=>i.cliente))].sort().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
  <div class="err">${esc(err)}</div>
  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="save">${f.id?'Salvar alterações':'Lançar'}</button></div>`}
 function readForm(){const f=S.form,g=k=>$('#f_'+k);if(!f)return;
  if(g('desc'))f.desc=g('desc').value.trim();if(g('valor'))f.valor=num(g('valor').value);if(g('data'))f.data=g('data').value;
  if(g('cliente'))f.cliente=g('cliente').value.trim();if(g('custo'))f.custo=g('custo').value.trim()===''?null:num(g('custo').value);
- if(g('cat'))f.cat=g('cat').value;if(g('nota'))f.nota=g('nota').checked;if(g('fixa'))f.fixa=g('fixa').checked;if(g('pago'))f.pago=g('pago').checked;if(g('venc'))f.venc=g('venc').value}
+ if(g('cat'))f.cat=g('cat').value;if(g('nota'))f.nota=g('nota').checked;if(g('fixa'))f.fixa=g('fixa').checked;if(g('pago'))f.pago=g('pago').checked;if(g('venc'))f.venc=g('venc').value;if(g('forma'))f.forma=g('forma').value;if(g('forn'))f.cliente=g('forn').value.trim();readPE('f')}
 async function saveForm(){readForm();const f=S.form,t=f.tipo;
  if(!f.desc)return renderForm('Escreva uma descrição.');if(!(f.valor>0))return renderForm('Informe um valor maior que zero.');if(!f.data)return renderForm('Informe a data.');
  if(t==='venda'&&f.custo!=null&&!(f.custo>=0))return renderForm('O custo precisa ser um número.');
@@ -761,6 +817,13 @@ async function saveForm(){readForm();const f=S.form,t=f.tipo;
  if(t==='venda'&&f.custo!=null)it.custo=r2(f.custo);
  const cats=CATS[t]||[];it.cat=cats.includes(f.cat)?f.cat:cats[0];
  if(t==='despesa'||t==='gasto')it.fixa=!!f.fixa;
+ if(t==='despesa'&&f.cliente)it.cliente=f.cliente;
+ it.forma=f.forma||null;
+ if(f.parc&&!ed&&S.PE.f){const P=S.PE.f;P.total=it.valor;const er=peErr('f');if(er)return renderForm(er);
+  const n=P.rows.length;let accC=0;const rows=P.rows.map((r,j)=>{const{_p,...pp}=peFields(r,j,n),x={...it,...pp,id:uid(),desc:(it.desc.slice(0,186)+_p),valor:r2(r.valor),fixa:false};delete x.venc;delete x.pg;Object.assign(x,r.pago?{pg:pp.pg}:{venc:pp.venc});
+   if(it.custo!=null){x.custo=j===n-1?r2(it.custo-accC):r2(it.custo*r.valor/it.valor);accC=r2(accC+x.custo)}return x});
+  const{error}=await sb.from('lancamentos').insert(rows.map(toRow));if(error)return renderForm('Não foi possível salvar: '+error.message);
+  S.L.push(...rows);closeModal();toast(n+(n>1?' parcelas lançadas':' parcela lançada'));render();return}
  try{await put(it);closeModal();toast(ed?'Lançamento atualizado':'Lançamento registrado')}catch(e){}}
 
 /* ---------- clientes ---------- */
@@ -838,28 +901,39 @@ async function orcSend(how){if(!orcCheck())return;try{await saveOrc(true)}catch(
   if(mobile&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:msg});await marcarEnviado();toast('Orçamento enviado');render()}catch(e){if(e.name!=='AbortError')toast('Não foi possível abrir o compartilhamento.')}return}
   doc.save(name);let n=dig(c.whatsapp||c.telefone);if(n&&!n.startsWith('55'))n='55'+n;window.open('https://wa.me/'+(n||'')+'?text='+encodeURIComponent(msg),'_blank');await marcarEnviado();toast('PDF baixado. Anexe na conversa do WhatsApp que abriu.');render();return}
  if(how==='mail'){doc.save(name);location.href='mailto:'+encodeURIComponent(c.email||'')+'?subject='+encodeURIComponent('Orçamento '+numOrc(o.numero)+' - Jovantech')+'&body='+encodeURIComponent(msg+'\n\n(PDF em anexo)');await marcarEnviado();toast('PDF baixado. Anexe no e-mail.');render()}}
-function openLancar(){readOrcHead();const o=S.orc,k=calcOrc(o);S.lanc={nota:true,pago:false,venc:addD(TODAY,30),compra:k.tcBase>0,cpago:false,cvenc:addD(TODAY,30)};renderLancar('')}
+function openLancar(){readOrcHead();const o=S.orc,k=calcOrc(o);S.lanc={nota:true,compra:k.tcBase>0,forn:'',dvenc:addD(TODAY,30),dpago:false};
+ S.PE={rec:newPE(k.total,'Recebimento do cliente',true,'Boleto',30)};if(k.tcBase>0)S.PE.pag=newPE(k.tcBase,'Pagamento ao fornecedor',false,'Boleto',30);renderLancar('')}
 function renderLancar(err){const o=S.orc,k=calcOrc(o),L=S.lanc;openModal();
- $('#sheet').innerHTML=`<div class="h"><h3 style="font-size:20px">Lançar venda do orçamento ${numOrc(o.numero)}</h3><button class="ib" data-act="close" aria-label="Fechar" style="margin-left:auto">${ic('x')}</button></div>
- <div class="hint" style="margin-top:0">Cria os lançamentos no caixa e marca o orçamento como aprovado.</div>
+ const forns=[...new Set(S.L.filter(i=>i.tipo==='despesa'&&i.cliente).map(i=>i.cliente))].sort();
+ $('#sheet').innerHTML=`<div class="h"><h3 style="font-size:20px">Gerar venda do orçamento ${numOrc(o.numero)}</h3><button class="ib" data-act="close" aria-label="Fechar" style="margin-left:auto">${ic('x')}</button></div>
+ <div class="hint" style="margin-top:0">Monte como o cliente vai pagar e como você vai pagar o fornecedor. Cada parcela vira uma conta a receber ou a pagar no caixa, na data dela.</div>
  ${k.tvP?`<div class="row"><span class="pill p-in">Venda</span><div class="t">Produtos</div><div class="n up">+ ${brl2(k.tvP)}</div></div>`:''}
  ${k.tvS?`<div class="row"><span class="pill p-in">Serviço</span><div class="t">Mão de obra</div><div class="n up">+ ${brl2(k.tvS)}</div></div>`:''}
- <div class="fg"><label class="tog"><input type="checkbox" id="l_nota"${L.nota?' checked':''}>Sai com nota fiscal</label><label class="tog"><input type="checkbox" id="l_pago"${L.pago?' checked':''}>Já recebido</label>
- <label class="f" ${L.pago?'hidden':''} id="w_lv">Recebimento previsto<input type="date" id="l_venc" value="${esc(L.venc)}"></label></div>
- ${k.tcBase>0?`<div class="row" style="margin-top:12px"><label class="tog" style="flex:1"><input type="checkbox" id="l_compra"${L.compra?' checked':''}>Lançar a compra da mercadoria</label><div class="n dn">− ${brl2(k.tcBase)}</div></div>${k.difal?`<div class="row" style="border:0;padding-top:0"><div class="t m">e o DIFAL de ICMS como imposto</div><div class="n dn">− ${brl2(k.difal)}</div></div>`:''}
- <div class="fg" ${L.compra?'':'hidden'} id="w_c"><label class="tog"><input type="checkbox" id="l_cpago"${L.cpago?' checked':''}>Compra já paga</label><label class="f" ${L.cpago?'hidden':''} id="w_cv">Vencimento da compra<input type="date" id="l_cvenc" value="${esc(L.cvenc)}"></label></div>`:''}
+ <label class="tog"><input type="checkbox" id="l_nota"${L.nota?' checked':''}>Sai com nota fiscal</label>
+ ${peHTML('rec')}
+ ${k.tcBase>0?`<div class="row" style="margin-top:14px"><label class="tog" style="flex:1"><input type="checkbox" id="l_compra"${L.compra?' checked':''}>Lançar a compra da mercadoria</label></div>
+ <div id="w_c" ${L.compra?'':'hidden'}><label class="f">Fornecedor<input id="l_forn" list="dl_forn" value="${esc(L.forn)}" placeholder="De quem você comprou" autocomplete="off"></label>
+ ${peHTML('pag')}
+ ${k.difal>0.005?`<div class="fg"><label class="f">DIFAL de ICMS (${brl2(k.difal)}) vence em<input type="date" id="l_dvenc" value="${esc(L.dvenc)}"></label><label class="tog"><input type="checkbox" id="l_dpago"${L.dpago?' checked':''}>DIFAL já pago</label></div>`:''}</div>`:''}
+ <datalist id="dl_forn">${forns.map(f=>`<option value="${esc(f)}">`).join('')}</datalist>
  <div class="err">${esc(err)}</div>
- <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="lancarOk">${ic('check')} Lançar no caixa</button></div>`}
-async function doLancar(){const o=S.orc,k=calcOrc(o),g=id=>$('#'+id),L=S.lanc;
- L.nota=g('l_nota').checked;L.pago=g('l_pago').checked;L.venc=g('l_venc').value||TODAY;if(g('l_compra')){L.compra=g('l_compra').checked;L.cpago=g('l_cpago').checked;L.cvenc=g('l_cvenc').value||TODAY}
- const nm=o.itens.filter(i=>i.nome),first=(nm[0]||{}).nome||'',more=nm.length>1?` +${nm.length-1}`:'',desc=`Orç. ${numOrc(o.numero)} · ${first}${more}`.slice(0,200);
- const base={data:TODAY,cliente_id:o.cliente_id,cliente:o.cliente_nome,orcamento_id:o.id,nota:L.nota,pago:L.pago,...(L.pago?{pg:TODAY}:{venc:L.venc})};
- const rows=[];if(k.tvP>0)rows.push({...base,id:uid(),tipo:'venda',desc,valor:r2(k.tvP),custo:r2(k.cvP),cat:'Equipamento'});
- if(k.tvS>0)rows.push({...base,id:uid(),tipo:'servico',desc:`Orç. ${numOrc(o.numero)} · serviços`,valor:r2(k.tvS),cat:'Instalação'});
- if(L.compra&&k.tcBase>0){const cb={data:TODAY,orcamento_id:o.id,pago:L.cpago,...(L.cpago?{pg:TODAY}:{venc:L.cvenc})};rows.push({...cb,id:uid(),tipo:'despesa',desc:`Compra orç. ${numOrc(o.numero)}`,valor:r2(k.tcBase),cat:'Mercadoria'});if(k.difal>0.005)rows.push({...cb,id:uid(),tipo:'despesa',desc:`DIFAL ICMS orç. ${numOrc(o.numero)}`,valor:r2(k.difal),cat:'Impostos'})}
+ <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="lancarOk">${ic('check')} Gerar venda</button></div>`}
+async function doLancar(){const o=S.orc,k=calcOrc(o),g=id=>$('#'+id),L=S.lanc;readPE('rec');readPE('pag');
+ L.nota=g('l_nota').checked;if(g('l_compra')){L.compra=g('l_compra').checked;L.forn=g('l_forn').value.trim();if(g('l_dvenc')){L.dvenc=g('l_dvenc').value||TODAY;L.dpago=g('l_dpago').checked}}
+ let er=peErr('rec');if(!er&&L.compra&&S.PE.pag)er=peErr('pag');if(er)return renderLancar(er);
+ const no=numOrc(o.numero),nm=o.itens.filter(i=>i.nome),first=(nm[0]||{}).nome||'',more=nm.length>1?` +${nm.length-1}`:'',desc=`Orç. ${no} · ${first}${more}`.slice(0,186);
+ const rows=[],R=S.PE.rec.rows,n=R.length,tot=k.total;let accV=0,accC=0;
+ R.forEach((r,j)=>{const{_p,...pp}=peFields(r,j,n),last=j===n-1,base={data:TODAY,cliente_id:o.cliente_id,cliente:o.cliente_nome,orcamento_id:o.id,nota:L.nota,...pp};
+  let vP=k.tvS<=0.005?r.valor:k.tvP<=0.005?0:last?r2(k.tvP-accV):r2(r.valor*k.tvP/tot);vP=Math.min(r.valor,Math.max(0,vP));const vS=r2(r.valor-vP);
+  const cP=k.tvP>0.005?(last?r2(k.cvP-accC):r2(k.cvP*vP/k.tvP)):0;accV=r2(accV+vP);accC=r2(accC+cP);
+  if(vP>0.005)rows.push({...base,id:uid(),tipo:'venda',desc:desc+_p,valor:r2(vP),custo:Math.max(0,cP),cat:'Equipamento'});
+  if(vS>0.005)rows.push({...base,id:uid(),tipo:'servico',desc:`Orç. ${no} · serviços${_p}`,valor:vS,cat:'Instalação'})});
+ let np=0;if(L.compra&&S.PE.pag&&k.tcBase>0){const C=S.PE.pag.rows;np=C.length;
+  C.forEach((r,j)=>{const{_p,...pp}=peFields(r,j,C.length);rows.push({data:TODAY,orcamento_id:o.id,cliente:L.forn,...pp,id:uid(),tipo:'despesa',desc:`Compra orç. ${no}${L.forn?' · '+L.forn:''}`.slice(0,186)+_p,valor:r2(r.valor),cat:'Mercadoria'})});
+  if(k.difal>0.005)rows.push({data:TODAY,orcamento_id:o.id,id:uid(),tipo:'despesa',desc:`DIFAL ICMS orç. ${no}`,valor:r2(k.difal),cat:'Impostos',forma:'Guia',pago:L.dpago,...(L.dpago?{pg:TODAY}:{venc:L.dvenc})})}
  if(!rows.length)return renderLancar('Nada a lançar: o orçamento está zerado.');
  const{error}=await sb.from('lancamentos').insert(rows.map(toRow));if(error)return renderLancar('Não foi possível lançar: '+error.message);
- S.L.push(...rows);o.status='aprovado';o.lancado=true;try{await saveOrc(true,true)}catch(_){}closeModal();toast(rows.length+' lançamentos criados no caixa');render()}
+ S.L.push(...rows);o.status='aprovado';o.lancado=true;try{await saveOrc(true,true)}catch(_){}closeModal();toast(`Venda gerada: ${n} ${n>1?'parcelas':'parcela'} a receber${np?`, ${np} a pagar`:''}`);render()}
 
 /* ---------- eventos ---------- */
 document.addEventListener('click',async e=>{
@@ -877,7 +951,7 @@ document.addEventListener('click',async e=>{
  case 'reload':load();break;
  case 'edit':{if(isDemoItem(id))return toast('Este é um exemplo. Faça um lançamento real para começar.');const it=find(id);if(it)openForm(it);break}
  case 'del':{if(isDemoItem(id))return toast('Este é um exemplo. Faça um lançamento real para começar.');const it=find(id);if(!it)return;try{await del(id);toast('Lançamento excluído',async()=>{await put(it);toast('Lançamento restaurado')})}catch(_){}break}
- case 'pay':{if(isDemoItem(id))return toast('Este é um exemplo. Faça um lançamento real para começar.');const it=find(id);if(!it)return;const before={...it};try{await put({...it,pago:true,pg:TODAY});toast(isIn(it)?'Marcado como recebido':'Marcado como pago',async()=>{await put(before)})}catch(_){}break}
+ case 'pay':{if(S.orc&&$('#o_data'))readOrcHead();if(isDemoItem(id))return toast('Este é um exemplo. Faça um lançamento real para começar.');const it=find(id);if(!it)return;const before={...it};try{await put({...it,pago:true,pg:TODAY});toast(isIn(it)?'Marcado como recebido':'Marcado como pago',async()=>{await put(before)})}catch(_){}break}
  case 'dup':{const p=find(id);if(!p)return;const day=+p.data.slice(8),rm=refM(),d=rm+'-'+pad(Math.min(day,dim(rm)));const{id:_x,pg:_p,...rest}=p;openForm({...rest,data:d,pago:false,venc:d});break}
  case 'undo':{const u=S.undo;S.undo=null;$('#toast').classList.remove('on');if(u)try{await u()}catch(_){}break}
  case 'cliNew':if(S.orc&&b.dataset.from==='orc')readOrcHead();openCli(null,b.dataset.from);break;
@@ -910,6 +984,7 @@ document.addEventListener('click',async e=>{
  case 'orcMail':busy(()=>orcSend('mail'));break;
  case 'orcLancar':if(!orcCheck())return;busy(async()=>{try{await saveOrc(true);openLancar()}catch(_){}});break;
  case 'lancarOk':busy(doLancar);break;
+ case 'peGen':case 'peAdd':case 'peDel':case 'peVista':case 'peFix':peAction(a,b.dataset.k,+b.dataset.i);break;
  case 'orcDup':{readOrcHead();const o=JSON.parse(JSON.stringify(S.orc));Object.assign(o,{id:null,numero:0,status:'rascunho',lancado:false,data:TODAY,validade:addD(TODAY,+S.cfg.validade_dias||7)});S.orc=o;S.dirty=true;render();toast('Cópia criada. Salve para gerar o número.');break}
  case 'orcDel':{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.lastChild.textContent=' Confirmar exclusão';return}const o=S.orc;const{error}=await sb.from('orcamentos').delete().eq('id',o.id);if(error)return toast('Não foi possível excluir.');S.O=S.O.filter(x=>x.id!==o.id);S.orc=null;S.dirty=false;location.hash='orcamentos';toast('Orçamento excluído');break}
  case 'cfgsave':busy(async()=>{const v={aliq_revenda:num($('#c_ar').value),aliq_servico:num($('#c_as').value),icms_rs:num($('#c_icms').value),validade_dias:parseInt($('#c_val').value,10),ini_pj:num($('#c_pj').value||'0'),ini_pf:num($('#c_pf').value||'0'),condicoes:$('#c_cond').value};
@@ -926,7 +1001,9 @@ document.addEventListener('click',async e=>{
  }});
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const s=Math.min(1,500/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/png'))};im.src=r.result};r.readAsDataURL(file)})}
 document.addEventListener('input',e=>{const t=e.target;
- if(t.id==='q'){S.f.q=t.value;$('#tb').innerHTML=lancRows();$('#tt').innerHTML=lancTot()}
+ if(t.dataset.pr){readPE(t.dataset.pr);const el=$('#pes_'+t.dataset.pr);if(el)el.innerHTML=peSumHTML(t.dataset.pr)}
+ else if(t.id==='f_valor'&&S.PE.f){const P=S.PE.f;readPE('f');P.total=r2(nz(t.value));if(P.rows.length===1){P.rows[0].valor=P.total;const v=document.querySelector('[data-pr="f"][data-pf="valor"]');if(v)v.value=nv(P.total)}$('#pet_f').textContent=brl2(P.total);$('#pes_f').innerHTML=peSumHTML('f')}
+ else if(t.id==='q'){S.f.q=t.value;$('#tb').innerHTML=lancRows();$('#tt').innerHTML=lancTot()}
  else if(t.id==='cq'){S.cq=t.value;const p=t.selectionStart;render();const n=$('#cq');n.focus();n.setSelectionRange(p,p)}
  else if(t.id==='oq'){S.oq=t.value;const p=t.selectionStart;render();const n=$('#oq');n.focus();n.setSelectionRange(p,p)}
  else if(t.dataset.f&&S.orc){const it=S.orc.itens[+t.dataset.i];if(!it)return;const f=t.dataset.f;it[f]=(f==='pn'||f==='nome')?t.value:num(t.value);S.dirty=true;refreshCalc()}
@@ -934,6 +1011,7 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id&&t.id.startsWith('o_'))S.dirty=true});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='f_pago'){$('#w_venc').hidden=t.checked}
+ else if(t.id==='f_parc'){readForm();S.form.parc=t.checked;if(t.checked&&!S.PE.f)S.PE.f=newPE(S.form.valor>0?S.form.valor:0,'',isInT(S.form.tipo),'Boleto',30);renderForm('')}
  else if(t.id==='l_pago'){$('#w_lv').hidden=t.checked}else if(t.id==='l_compra'){$('#w_c').hidden=!t.checked}else if(t.id==='l_cpago'){$('#w_cv').hidden=t.checked}
  else if(t.id==='o_cli'){readOrcHead();S.dirty=true;render()}
  else if(t.id==='per'){S.per=+t.value;try{localStorage.setItem('jf_per',S.per)}catch(_){}render()}});
