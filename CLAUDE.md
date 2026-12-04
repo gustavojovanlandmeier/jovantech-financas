@@ -33,6 +33,7 @@ Fluxo de caixa da Jovantech (empresa do Gustavo, só ele, sem sócios nem funcio
 - Clientes: cadastro pelo CNPJ via BrasilAPI (`brasilapi.com.br/api/cnpj/v1/`), com reserva em `publica.cnpj.ws`. Clientes são só empresas (CNPJ).
 - Tipos de lançamento: venda, servico, despesa (PJ), retirada (sai da PJ e entra na PF), gasto (PF), receita (PF). Caixa = saldo inicial + tudo pago/recebido (data `pg`).
 - Sem lançamentos reais, painel mostra dados de exemplo (gerados no navegador, nunca gravados).
+- Cores da marca no app (04/12/2026): menu #14223A com logo branca (`site/logo-branco.png`), item ativo azul-claro #80AEBE, primária #2E5E86, navy #253A57; apoio harmonizado: verde #1E8A6E, coral #C94A42, âmbar, roxo #6B5CA5, teal #2A8C8C. Topo do celular e login usam `logo.png`.
 - Visual (v2, 03/12/2026, modelo de referência escolhido pelo Gustavo): menu escuro fixo com grupos e ícones coloridos (esquerda por padrão; Ajustes → Aparência troca para a direita, `localStorage` `jf_side`); no celular o menu abre por botão. Barra de atalhos flutuante embaixo (`#dock`: nova venda, serviço, despesa, gasto, orçamento, cliente | receber e pagar com contador de vencidas, lançamentos, ajustes). Space Grotesk + Inter.
 
 ## Painel e períodos (03/12/2026)

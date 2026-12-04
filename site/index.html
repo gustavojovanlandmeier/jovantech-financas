@@ -15,14 +15,14 @@
    COLOUR and TYPE: grafite quase preto, azul elétrico de acento, menta entra, coral sai, violeta = pessoal; Space Grotesk + Inter
    LAYOUT: conteúdo à esquerda, trilho fixo à direita; no celular vira barra inferior */
 :root{color-scheme:light dark;
---bg:light-dark(#EEF1F6,#07090D);--panel:light-dark(#FFFFFF,#0E131A);--panel2:light-dark(#F4F6FA,#141B25);
---line:light-dark(#E1E6EE,#1B2430);--line2:light-dark(#CBD3DE,#2A3646);
---ink:light-dark(#0B1220,#E6ECF4);--mute:light-dark(#566274,#8a97a8);--faint:light-dark(#7d8898,#5f6c7d);
---acc:light-dark(#2F6BFF,#5B8CFF);--accbg:light-dark(#E6EDFF,#14213D);
---in:light-dark(#0B8F63,#2BD9A0);--inbg:light-dark(#E1F5EC,#0D2A22);
---out:light-dark(#D23A4F,#FF6B7A);--outbg:light-dark(#FCE7EA,#2E141A);
---pf:light-dark(#7046F0,#A78BFA);--pfbg:light-dark(#EEE8FF,#221B3A);
---warn:light-dark(#A55A06,#FBBF24);--warnbg:light-dark(#FDF1DE,#2D2210)}
+--bg:light-dark(#EDF1F5,#0A111B);--panel:light-dark(#FFFFFF,#101A27);--panel2:light-dark(#F3F6F9,#16222F);
+--line:light-dark(#DDE4EB,#1E2B3B);--line2:light-dark(#C8D2DC,#2C3B4E);
+--ink:light-dark(#13202F,#E6EDF3);--mute:light-dark(#536274,#8C9BAC);--faint:light-dark(#7C8999,#5F6C7D);
+--acc:light-dark(#2E5E86,#80AEBE);--accbg:light-dark(#E3EEF2,#16283A);
+--in:light-dark(#1E8A6E,#4CC9A0);--inbg:light-dark(#E2F3EC,#0E2A24);
+--out:light-dark(#C94A42,#F07A70);--outbg:light-dark(#FBE8E6,#2E1716);
+--pf:light-dark(#6B5CA5,#A99BDB);--pfbg:light-dark(#ECE9F7,#211D36);
+--warn:light-dark(#9A6514,#E8B04B);--warnbg:light-dark(#FBF0DC,#2D2312)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -188,23 +188,23 @@ body::before{display:none}
 .app{grid-template-columns:268px minmax(0,1fr)}
 .app.rr{grid-template-columns:minmax(0,1fr) 268px}.app.rr nav.rail{order:2}
 main{max-width:1560px;padding:22px clamp(16px,2.4vw,32px) 120px}
-nav.rail{order:-1;position:sticky;top:0;height:100vh;background:#0E1628;color:#C7D0DE;border:0;padding:18px 12px 12px;gap:1px;overflow-y:auto;scrollbar-width:thin;z-index:30}
-.rail .brand{color:#fff;padding:4px 8px 16px}.rail .brand small{color:#8C97AB}
+nav.rail{order:-1;position:sticky;top:0;height:100vh;background:#14223A;color:#C9D4E0;border:0;padding:18px 12px 12px;gap:1px;overflow-y:auto;scrollbar-width:thin;z-index:30}
+.rail .brand{color:#fff;padding:6px 8px 18px}.rail .brand img{height:40px;width:auto;display:block}.rail .brand small{color:#8C97AB}
 .rail .nav-g{color:#6E7A90;font-size:12px;font-weight:600;padding:16px 12px 6px}
 .nav-a{color:#C7D0DE;gap:12px;padding:6px 10px;min-height:44px;border-radius:12px}
-.nav-a:hover{background:#18233A;color:#fff}
-.nav-a.on{background:#2F6BFF;color:#fff}
+.nav-a:hover{background:#1F3250;color:#fff}
+.nav-a.on{background:#80AEBE;color:#14223A;font-weight:600}
 .tile{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 20%,transparent);color:var(--t);flex:none}
 .tile svg.i{width:17px;height:17px}
-.nav-a.on .tile{background:rgba(255,255,255,.2);color:#fff}
-.ct{background:#E5484D;color:#fff;font-weight:600}
+.nav-a.on .tile{background:rgba(20,34,58,.14);color:#14223A}
+.ct{background:#D1534A;color:#fff;font-weight:600}
 .rail .btn.pri{margin:0 2px 6px}
-.ufoot{margin-top:auto;border-top:1px solid #1E2A42;padding:12px 6px 0;display:grid;gap:10px}
+.ufoot{margin-top:auto;border-top:1px solid #24395A;padding:12px 6px 0;display:grid;gap:10px}
 .user{display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:500}.user>div{min-width:0;flex:1}
-.av{width:36px;height:36px;border-radius:50%;background:#2F6BFF;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.av{width:36px;height:36px;border-radius:50%;background:#80AEBE;color:#14223A;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
 .user small{display:block;color:#8C97AB;font-size:12px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rail .sync{border:0;padding:0 4px;color:#8C97AB;margin:0}
-.rail .ib{color:#8C97AB}.rail .ib:hover{background:#18233A;color:#fff}
+.rail .ib{color:#8FA3B8}.rail .ib:hover{background:#1F3250;color:#fff}
 .fab{display:none!important}
 .mtop{display:none}#navx{display:none}
 /* dock */
@@ -216,12 +216,12 @@ body.side-r .dock{left:calc(50% - 134px)}
 .dk-b .plus{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:var(--panel);color:var(--ink);display:grid;place-items:center;border:1px solid var(--line2)}
 .dk-b .plus svg.i{width:11px;height:11px;stroke-width:3}
 .dk-sep{width:1px;height:28px;background:var(--line2);margin:0 3px;flex:none}
-.dk-b .bd{position:absolute;top:-7px;right:-7px;background:#E5484D;color:#fff;font-size:12px;font-weight:600;border-radius:99px;min-width:21px;height:21px;padding:0 5px;display:grid;place-items:center;border:2px solid var(--panel)}
+.dk-b .bd{position:absolute;top:-7px;right:-7px;background:#D1534A;color:#fff;font-size:12px;font-weight:600;border-radius:99px;min-width:21px;height:21px;padding:0 5px;display:grid;place-items:center;border:2px solid var(--panel)}
 /* painel */
 .ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .ptop .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ptab{height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);font-weight:500;font-size:14px;color:var(--ink)}
-.ptab.on{background:#2F6BFF;border-color:#2F6BFF;color:#fff}
+.ptab.on{background:#253A57;border-color:#253A57;color:#fff}
 .ptop .mnav{margin:0}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
 .strip>div{padding:14px 18px;background:var(--panel)}
@@ -241,8 +241,8 @@ body.side-r .dock{left:calc(50% - 134px)}
 .wb{padding:14px 16px}
 .wb>.h:first-child{display:none}
 .wb .row:first-of-type{border-top:0}
-.wd.dk{background:#0F1729;border-color:#0F1729}
-.dk .wb{--panel:#0F1729;--panel2:#18233A;--ink:#E6ECF4;--mute:#8C97AB;--faint:#6E7A90;--line:#1E2A42;--line2:#2A3852;--inbg:#0D2A22;--outbg:#3A1820;--warnbg:#3A2A10;--accbg:#14213D;--pfbg:#221B3A;--in:#2BD9A0;--out:#FF6B7A;--warn:#FBBF24;--acc:#5B8CFF;--pf:#A78BFA;color:var(--ink)}
+.wd.dk{background:#1B2D47;border-color:#1B2D47}
+.dk .wb{--panel:#1B2D47;--panel2:#24395A;--ink:#E6ECF4;--mute:#8C97AB;--faint:#6E7A90;--line:#2A3F5E;--line2:#355070;--inbg:#0D2A22;--outbg:#3A1820;--warnbg:#3A2A10;--accbg:#22405E;--pfbg:#2E2A4A;--in:#2BD9A0;--out:#FF6B7A;--warn:#FBBF24;--acc:#80AEBE;--pf:#A78BFA;color:var(--ink)}
 .editing .wd{outline:2px dashed var(--acc);outline-offset:3px;cursor:grab}
 .editing .wh .ws{display:none}.editing .wh .wi{width:26px}
 .editing .wd.over{outline-color:#E5484D}.editing .wd.dragging{opacity:.4}
@@ -282,7 +282,7 @@ body.side-r .dock{left:calc(50% - 134px)}
 <body>
 <div class="login" id="login" hidden>
   <div class="card">
-    <div class="brand" style="padding:0"><div class="logo">J</div><div>jovantech<small>finanças</small></div></div>
+    <div class="brand" style="padding:0"><img src="logo.png" alt="Jovantech Soluções em Informática" style="height:40px;width:auto;display:block"></div>
     <h1 id="lgTit">Entrar</h1>
     <div class="m" id="lgSub">Fluxo de caixa da Jovantech e contas pessoais.</div>
     <form id="lgForm" style="display:grid;gap:12px;margin-top:18px">
@@ -544,21 +544,21 @@ function cliBox(lim){const L=cliAgg(addM(S.mes,-11),S.mes).slice(0,lim),mx=L[0]?
 const V={};
 const WG={
  kpis:{t:'Indicadores',strip:1},
- graf:{t:'Entradas e despesas',hc:'#0F1729',go:'lancamentos'},
- orc:{t:'Orçamentos em aberto',hc:'#2563EB',go:'orcamentos'},
- fixas:{t:'Contas fixas',hc:'#16A34A',go:'pessoal'},
- cli:{t:'Top clientes',hc:'#15803D',go:'clientes'},
- proj:{t:'Projeção de saldo',hc:'#0B5C47',go:'projecao'},
- nota:{t:'Com nota × sem nota',hc:'#1D4ED8',go:'vendas'},
- margem:{t:'Margem',hc:'#2563EB',go:'vendas'},
- atal:{t:'Atalhos',hc:'#2563EB',dk:1},
- prox:{t:'Receber e pagar',hc:'#C2410C',dk:1,go:'contas'},
- pessoal:{t:'Pessoal',hc:'#6D28D9',go:'pessoal'}};
+ graf:{t:'Entradas e despesas',hc:'#1B2D47',go:'lancamentos'},
+ orc:{t:'Orçamentos em aberto',hc:'#2E5E86',go:'orcamentos'},
+ fixas:{t:'Contas fixas',hc:'#1E8A6E',go:'pessoal'},
+ cli:{t:'Top clientes',hc:'#2A8C8C',go:'clientes'},
+ proj:{t:'Projeção de saldo',hc:'#1F5A63',go:'projecao'},
+ nota:{t:'Com nota × sem nota',hc:'#253A57',go:'vendas'},
+ margem:{t:'Margem',hc:'#3D7EA6',go:'vendas'},
+ atal:{t:'Atalhos',hc:'#2E5E86',dk:1},
+ prox:{t:'Receber e pagar',hc:'#C0623B',dk:1,go:'contas'},
+ pessoal:{t:'Pessoal',hc:'#6B5CA5',go:'pessoal'}};
 const DEFLAY=[['kpis',0],['graf',1],['orc',1],['fixas',1],['cli',1],['proj',2],['nota',2],['margem',2],['atal',3],['prox',3],['pessoal',3]];
 function layout(){const sv=Array.isArray(S.cfg.painel)?S.cfg.painel.filter(x=>WG[x.id]&&x.c!=null):[];const out=sv.map(x=>({id:x.id,c:x.id==='kpis'?0:Math.min(3,Math.max(1,+x.c||1)),h:!!x.h}));for(const[id,c]of DEFLAY)if(!out.some(x=>x.id===id))out.push({id,c,h:false});return out}
 function proxRow(i){const inn=isIn(i),k=diffD(TODAY,dueD(i)),pl=k<0?`<span class="pill p-out">venceu</span>`:k===0?'<span class="pill p-warn">hoje</span>':`<span class="pill p-mute">${dm(dueD(i))}</span>`;
  return `<div class="pr"><button class="bx" style="--c:${inn?'var(--in)':'var(--out)'}" data-act="pay" data-id="${esc(i.id)}" title="Marcar como ${inn?'recebido':'pago'}" aria-label="Marcar ${esc(i.desc)} como ${inn?'recebido':'pago'}">${ic('check')}</button><div class="t"><b>${esc(i.desc)}</b><span class="m">${esc(lCli(i)||T[i.tipo].l)}</span></div>${pl}<span class="n ${inn?'up':'dn'}" style="min-width:84px">${inn?'+':'−'} ${brl(i.valor)}</span></div>`}
-const ATAL=[['venda','#16A34A','vendas','Nova venda'],['servico','#0D9488','wrench','Novo serviço'],['despesa','#DC2626','down','Despesa PJ'],['gasto','#7C3AED','cart','Gasto pessoal'],['retirada','#9333EA','pessoal','Retirada'],['receita','#0EA5E9','projecao','Receita pessoal'],['orc','#2563EB','orcamentos','Novo orçamento'],['cli','#0891B2','clientes','Novo cliente']];
+const ATAL=[['venda','#1E8A6E','vendas','Nova venda'],['servico','#2A8C8C','wrench','Novo serviço'],['despesa','#C94A42','down','Despesa PJ'],['gasto','#6B5CA5','cart','Gasto pessoal'],['retirada','#8A6BB8','pessoal','Retirada'],['receita','#4F95B0','projecao','Receita pessoal'],['orc','#2E5E86','orcamentos','Novo orçamento'],['cli','#3D7EA6','clientes','Novo cliente']];
 function wInfo(id){const a=S._a,p=S._p;switch(id){
  case 'graf':return[({1:'12 meses',2:'6 bimestres',3:'8 trimestres',6:'6 semestres',12:'5 anos'})[S.per],`<div class="legend" style="margin-bottom:6px"><span><i class="tag" style="background:var(--in)"></i>Entradas</span><span><i class="tag" style="background:var(--out)"></i>Despesas</span><span><i class="tag" style="background:var(--acc);height:3px"></i>Resultado</span></div><div class="fig" id="fig12" style="min-height:250px"></div>`];
  case 'orc':{const L=S.O.filter(o=>o.status==='enviado'||o.status==='rascunho').sort((x,y)=>(x.status==='enviado'?0:1)-(y.status==='enviado'?0:1)||y.numero-x.numero);
@@ -885,11 +885,11 @@ let ro=null;function drawAll(){const a=$('#fig12'),b=$('#figP');if(a)draw12(a);i
 
 /* ---------- render ---------- */
 const NAV=[['g','Visão'],['painel','Painel'],['projecao','Projeção'],['g','Movimento'],['lancamentos','Lançamentos'],['contas','Receber e pagar'],['extrato','Extrato do banco'],['g','Jovantech'],['orcamentos','Orçamentos'],['estoque','Estoque'],['clientes','Clientes'],['vendas','Vendas e margem'],['g','Pessoal'],['pessoal','Contas pessoais'],['g','Sistema'],['ajustes','Ajustes']];
-const TC={extrato:'#38BDF8',estoque:'#FB923C',painel:'#3B82F6',projecao:'#14B8A6',lancamentos:'#818CF8',contas:'#F59E0B',orcamentos:'#60A5FA',clientes:'#22D3EE',vendas:'#34D399',pessoal:'#A78BFA',ajustes:'#94A3B8'};
-$('#rail').innerHTML=`<div class="brand"><div class="logo">J</div><div>jovantech<small>finanças</small></div><button class="ib" data-act="navx" aria-label="Fechar menu" style="margin-left:auto" id="navx">${ic('x')}</button></div><button class="btn pri" data-act="new">${ic('plus')} Lançar</button>`+
+const TC={extrato:'#7FB9D4',estoque:'#E59866',painel:'#80AEBE',projecao:'#5FB3A8',lancamentos:'#9DB0D8',contas:'#E0A458',orcamentos:'#8DB6DC',clientes:'#6FC3C9',vendas:'#6CC4A1',pessoal:'#B3A6E0',ajustes:'#A9B4C2'};
+$('#rail').innerHTML=`<div class="brand"><img src="logo-branco.png" alt="Jovantech Soluções em Informática"><button class="ib" data-act="navx" aria-label="Fechar menu" style="margin-left:auto" id="navx">${ic('x')}</button></div><button class="btn pri" data-act="new">${ic('plus')} Lançar</button>`+
  NAV.map(([k,l])=>k==='g'?`<div class="nav-g">${l}</div>`:`<a class="nav-a" href="#${k}"><span class="tile" style="--t:${TC[k]}">${ic(k)}</span><span>${l}</span>${k==='contas'?'<span class="ct" id="ctc"></span>':''}</a>`).join('')+
  `<div class="ufoot"><div class="user"><span class="av" id="uav">J</span><div><span id="unm">Jovantech</span><small id="uem"></small></div><button class="ib" data-act="logout" aria-label="Sair" title="Sair">${ic('out')}</button></div><div class="sync"><span class="dot" id="dot"></span><span id="synct">Conectando…</span><button data-act="reload" title="Atualizar dados">Atualizar</button></div></div>`;
-const DOCK=[['venda','#16A34A','vendas','Nova venda'],['servico','#0D9488','wrench','Novo serviço'],['despesa','#DC2626','down','Nova despesa PJ'],['gasto','#7C3AED','cart','Novo gasto pessoal'],['orc','#2563EB','orcamentos','Novo orçamento'],['cli','#0891B2','clientes','Novo cliente'],['|'],['#contas','#F59E0B','contas','Receber e pagar'],['#lancamentos','#4F46E5','lancamentos','Lançamentos'],['#ajustes','#64748B','ajustes','Ajustes']];
+const DOCK=[['venda','#1E8A6E','vendas','Nova venda'],['servico','#2A8C8C','wrench','Novo serviço'],['despesa','#C94A42','down','Nova despesa PJ'],['gasto','#6B5CA5','cart','Novo gasto pessoal'],['orc','#2E5E86','orcamentos','Novo orçamento'],['cli','#3D7EA6','clientes','Novo cliente'],['|'],['#contas','#D08B2E','contas','Receber e pagar'],['#lancamentos','#4A5F8C','lancamentos','Lançamentos'],['#ajustes','#687789','ajustes','Ajustes']];
 $('#dock').innerHTML=DOCK.map(([k,c,i,l])=>k==='|'?'<span class="dk-sep"></span>':k[0]==='#'?`<a class="dk-b" href="${k}" style="--t:${c}" title="${l}" aria-label="${l}">${ic(i)}${k==='#contas'?'<span class="bd" id="dkb" hidden></span>':''}</a>`:`<button class="dk-b" data-act="quick" data-k="${k}" style="--t:${c}" title="${l}" aria-label="${l}">${ic(i)}<span class="plus">${ic('plus')}</span></button>`).join('');
 function applySide(){let sd='l';try{sd=localStorage.getItem('jf_side')||'l'}catch(_){}$('#app').classList.toggle('rr',sd==='r');document.body.classList.toggle('side-r',sd==='r')}
 applySide();
@@ -898,7 +898,7 @@ function setSync(t,ok){$('#synct').textContent=t;$('#dot').classList.toggle('ok'
 const DEMO_VIEWS=['painel','projecao','lancamentos','contas','vendas','pessoal'];
 function render(){if($('#app').hidden)return;const h=(location.hash||'').slice(1),v=V[h]?h:'painel';const fresh=v!==S.last;S.last=v;
  const ban=demo()&&DEMO_VIEWS.includes(v)?`<div class="banner"><span>Você está vendo <b>dados de exemplo</b>. No primeiro lançamento real, o painel passa a mostrar só os seus números.</span><button class="btn pri" data-act="new" style="height:38px">${ic('plus')} Fazer o primeiro lançamento</button></div>`:'';
- $('#main').innerHTML=`<div class="mtop"><button class="btn" data-act="navo" aria-label="Abrir menu" style="width:44px;padding:0">${ic('menu')}</button><span class="brand"><span class="logo" style="width:30px;height:30px;font-size:15px">J</span>jovantech</span></div>`+ban+`<div class="${fresh?'view':''}">${V[v]()}</div>`;
+ $('#main').innerHTML=`<div class="mtop"><button class="btn" data-act="navo" aria-label="Abrir menu" style="width:44px;padding:0">${ic('menu')}</button><span class="brand"><img src="logo.png" alt="Jovantech" style="height:26px;width:auto;display:block"></span></div>`+ban+`<div class="${fresh?'view':''}">${V[v]()}</div>`;
  document.body.dataset.v=v;const nv2=v==='orcamento'?'orcamentos':v;
  document.querySelectorAll('.nav-a').forEach(a=>{const on=a.getAttribute('href')==='#'+nv2;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const n=pend().filter(i=>dueD(i)<TODAY).length,ct=$('#ctc');ct.textContent=n||'';ct.style.display=n?'':'none';const db=$('#dkb');db.textContent=n;db.hidden=!n;document.body.classList.remove('navopen');
