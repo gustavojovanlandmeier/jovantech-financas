@@ -360,7 +360,7 @@ const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>
 
 const T={venda:{l:'Venda',s:'pj',c:'p-in'},servico:{l:'Serviço',s:'pj',c:'p-in'},despesa:{l:'Despesa PJ',s:'pj',c:'p-out'},retirada:{l:'Retirada',s:'pj',c:'p-pf'},gasto:{l:'Gasto pessoal',s:'pf',c:'p-out'},receita:{l:'Receita pessoal',s:'pf',c:'p-pf'}};
 const ORD=['venda','servico','despesa','retirada','gasto','receita'];
-const CATS={venda:['Equipamento','Peça','Licença','Acessório'],servico:['Suporte','Manutenção','Instalação','Contrato mensal'],despesa:['Mercadoria','Impostos','Contador','Software','Combustível','Ferramentas','Marketing','Outros'],gasto:['Casa','Mercado','Combustível','Saúde','Lazer','Educação','Cartão','Outros'],receita:['Outros'],retirada:['Retirada']};
+const CATS={venda:['Equipamento','Peça','Licença','Acessório'],servico:['Suporte','Manutenção','Instalação','Contrato mensal'],despesa:['Mercadoria','Imposto Simples','Imposto Pró-labore','Contador','Software','Combustível','Ferramentas','Marketing','Outros'],gasto:['Casa','Mercado','Combustível','Saúde','Lazer','Educação','Cartão','Outros'],receita:['Outros'],retirada:['Retirada']};
 const HINT={venda:'Equipamento ou produto vendido. O custo serve só para calcular a margem; a compra do item você lança como Despesa PJ › Mercadoria (o orçamento aprovado faz isso sozinho).',servico:'Mão de obra: suporte, manutenção, instalação, contrato mensal.',despesa:'Tudo que sai do caixa da Jovantech: mercadoria, imposto, contador, software, combustível de trabalho.',retirada:'O que você tira da Jovantech para a conta pessoal. Sai do caixa da empresa e entra no seu.',gasto:'Contas da casa e gastos seus.',receita:'Dinheiro pessoal que não vem da Jovantech.'};
 const PH={venda:'Notebook Lenovo i5',servico:'Formatação + backup',despesa:'Contador',retirada:'Retirada mensal',gasto:'Conta de luz',receita:'Venda de item pessoal'};
 const ST={rascunho:['Rascunho','p-mute'],enviado:['Enviado','p-acc'],aprovado:['Aprovado','p-in'],recusado:['Recusado','p-out']};
@@ -431,7 +431,7 @@ function genDemo(){let seed=11;const r=()=>(seed=seed*16807%2147483647)/21474836
   const ns=fut?1:rn(4,8);for(let j=0;j<ns;j++){const[p,v,c]=pick(SV);add({tipo:'servico',desc:p,valor:Math.round(v*(.9+r()*.4)/10)*10,cliente:pick(CL),nota:r()<.6,cat:c,data:D(fut?rn(5,25):rn(1,dd))})}
   add({tipo:'despesa',desc:'Contador',valor:350,cat:'Contador',fixa:true,data:D(5)});
   add({tipo:'despesa',desc:'Sistema de gestão',valor:89,cat:'Software',fixa:true,data:D(10)});
-  add({tipo:'despesa',desc:'DAS Simples Nacional',valor:rn(380,560),cat:'Impostos',fixa:true,data:D(20)});
+  add({tipo:'despesa',desc:'DAS Simples Nacional',valor:rn(380,560),cat:'Imposto Simples',fixa:true,data:D(20)});
   add({tipo:'gasto',desc:'Conta de luz',valor:rn(240,320),cat:'Casa',fixa:true,data:D(10)});
   add({tipo:'gasto',desc:'Internet',valor:119,cat:'Casa',fixa:true,data:D(15)});
   add({tipo:'gasto',desc:'Financiamento da casa',valor:1200,cat:'Casa',fixa:true,data:D(15)});
