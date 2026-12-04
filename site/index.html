@@ -135,6 +135,36 @@ label.f{display:grid;gap:6px;font-size:12.5px;color:var(--mute);align-content:st
 .aq .sp{width:70px;height:26px;flex:none}.aq .v{text-align:right;white-space:nowrap}.aq .v b{font-weight:600;font-size:14px;display:block}.aq .v span{font-size:12.5px}
 .aq .x{width:28px;height:28px}
 @media(max-width:600px){.aq .sp{display:none}}
+.aqg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:6px 28px}
+.aqh{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);padding:8px 0 6px;border-bottom:2px solid color-mix(in srgb,var(--acc) 25%,transparent)}.aqh span{background:var(--accbg);color:var(--acc);border-radius:99px;padding:0 7px;font-size:11px;letter-spacing:0}
+.aqc .aq:first-of-type{border-top:0}
+/* dashboards mais compactos */
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .top{margin-bottom:14px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .top h1{font-size:clamp(19px,1.9vw,23px)}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.grid,.cols,.col){gap:12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .c2b{margin-top:12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .card{padding:13px 15px;border-radius:14px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .card>.h h3{font-size:13.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .kpi .v{font-size:clamp(16px,1.5vw,19px);margin-top:5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.kpi .l,.kpi .d){font-size:11.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .strip>div{padding:9px 14px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .strip .v{font-size:17px;margin-top:3px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.strip .l,.strip .d){font-size:11.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .wh{height:34px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .wh h3{font-size:12.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .wb{padding:9px 12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .row{padding:6px 0;font-size:12px;gap:10px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.tl,.pr){min-height:0;padding:6px 8px;font-size:12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .orow{padding:6px 0;font-size:12px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .mini{padding:7px 11px}body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .mini b{font-size:14px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .ptab{height:32px;font-size:12.5px;padding:0 13px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .fig{min-height:220px}body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .fig.big{min-height:280px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .tile{width:24px;height:24px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .aq{padding:6px 0;gap:10px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .aq .lg{width:30px;height:30px;font-size:10px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.aq .t b,.aq .v b){font-size:13px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) :is(.aq .t span,.aq .v span){font-size:11.5px}
+body:is([data-v=inicio],[data-v=painel],[data-v=dpessoal]) .aq .sp{width:56px;height:22px}
 /* parcelas */
 .pbox{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;background:var(--panel2)}
 .pbox>.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pbox>.ph b{font:600 14px 'Space Grotesk',sans-serif}.pbox>.ph .n{margin-left:auto;font-weight:600}
@@ -663,20 +693,27 @@ async function cotLoad(force){const L=acoes();if(!force&&Date.now()-S.cotT<55000
 const aqHora=()=>S.cotT?'atualizado '+new Date(S.cotT).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
 function aqSpark(v,up){if(!v||v.length<2)return '';const mn=Math.min(...v),mx=Math.max(...v),w=70,h=26,r=mx-mn||1;const pts=v.map((y,i)=>[(i/(v.length-1))*w,h-2-((y-mn)/r)*(h-4)]);
  return `<svg class="sp" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" style="fill:none;stroke:var(${up?'--in':'--out'});stroke-width:1.6;stroke-linejoin:round"/></svg>`}
-function aqRows(){const L=acoes(),ed=!!S.aqEd;return (S.cotErr?`<div class="hint" style="margin:0 0 8px;color:var(--out)">${esc(S.cotErr)}</div>`:'')+L.map((a,i)=>{const q=S.cot[a.s]||{},up=(q.var||0)>=0,cl=q.var==null?'m':up?'up':'dn',d=aqDec(q.preco||0),sg=v=>v==null?'':(v>=0?'+':'−');
+const AQG=[['cm','Dólar e cripto'],['us','Ações americanas'],['br','Ações brasileiras']];
+const aqGrp=a=>a.g&&AQG.some(x=>x[0]===a.g)?a.g:/\.SA$|^\^BVSP$/.test(a.s)?'br':/=X$|-(USD|BRL|EUR)$/.test(a.s)?'cm':'us';
+function aqRow(a,i,L,ed){const q=S.cot[a.s]||{},up=(q.var||0)>=0,cl=q.var==null?'m':up?'up':'dn',d=aqDec(q.preco||0),sg=v=>v==null?'':(v>=0?'+':'−'),g=aqGrp(a),first=!L.slice(0,i).some(x=>aqGrp(x)===g);
  return `<div class="aq"><span class="lg" style="background:${aqCor(a.l)}">${esc(aqBadge(a.l))}</span><div class="t"><b>${esc(a.l)}</b><span>${esc(a.n||q.nome||'')}</span></div>${ed?'':aqSpark(q.spark,up)}
  <div class="v"><b>${q.erro?'<span class="m">sem cotação</span>':fNum(q.preco,d)}</b><span class="${cl}">${q.var==null?'':sg(q.var)+fNum(Math.abs(q.var),d)+' '+sg(q.pct)+fNum(Math.abs(q.pct),2)+'%'}</span></div>
- ${ed?`<button class="ib x" data-act="aqUp" data-i="${i}" aria-label="Subir"${i?'':' disabled'}>${ic('up')}</button><button class="ib x" data-act="aqDel" data-i="${i}" aria-label="Remover ${esc(a.l)}">${ic('trash')}</button>`:''}</div>`}).join('')||'<div class="empty">Nenhum símbolo. Use “Adicionar símbolo”.</div>'}
+ ${ed?`<button class="ib x" data-act="aqUp" data-i="${i}" aria-label="Subir"${first?' disabled':''}>${ic('up')}</button><button class="ib x" data-act="aqDel" data-i="${i}" aria-label="Remover ${esc(a.l)}">${ic('trash')}</button>`:''}</div>`}
+function aqRows(){const L=acoes(),ed=!!S.aqEd;if(!L.length)return '<div class="empty">Nenhum símbolo. Use “Adicionar símbolo”.</div>';
+ return (S.cotErr?`<div class="hint" style="margin:0 0 8px;color:var(--out)">${esc(S.cotErr)}</div>`:'')+`<div class="aqg">`+AQG.map(([g,t])=>{const it=L.map((a,i)=>[a,i]).filter(([a])=>aqGrp(a)===g);
+  return `<div class="aqc"><div class="aqh">${t}<span>${it.length}</span></div>${it.map(([a,i])=>aqRow(a,i,L,ed)).join('')||`<div class="m" style="padding:10px 0;font-size:12.5px">Nada aqui. ${g==='br'?'Ex.: PETR4, VALE3, ITUB4.':''}</div>`}</div>`}).join('')+`</div>`}
 function acoesCard(){setTimeout(()=>cotLoad(false),0);const ed=!!S.aqEd;
  return `<section class="card"><div class="h"><h3>Ações monitoradas</h3><span class="s" id="aq_t">${aqHora()}</span><div style="margin-left:auto;display:flex;gap:6px">${ed?`<button class="btn sm pri" data-act="aqDone">${ic('check')} Concluir</button>`:`<button class="btn sm" data-act="aqAdd">${ic('plus')} Adicionar símbolo</button><button class="btn sm" data-act="aqEd" title="Organizar ou remover">${ic('edit')}</button>`}</div></div>
  <div id="aq_b">${aqRows()}</div><div class="hint" style="margin-top:10px">Cotações com atraso de alguns minutos (Yahoo Finance). Atualiza sozinho a cada minuto.</div></section>`}
 function aqAddForm(err){$('#sheet').innerHTML=`<div class="h"><h3 style="font-size:18px">Adicionar símbolo</h3><button class="ib" data-act="close" aria-label="Fechar" style="margin-left:auto">${ic('x')}</button></div>
  <div class="hint" style="margin-top:0">Exemplos: <b>PETR4</b>, <b>VALE3</b>, <b>ITUB4</b> (B3) · <b>AAPL</b>, <b>TSLA</b> (EUA) · <b>SOLUSDT</b> (cripto) · <b>EURBRL</b> (moeda) · <b>IBOV</b>.</div>
- <div class="fg"><label class="f">Símbolo<input id="aq_s" placeholder="PETR4" autocomplete="off" style="text-transform:uppercase"></label><label class="f">Nome (opcional)<input id="aq_n" placeholder="Petrobras PN"></label></div>
+ <div class="tools" style="margin-top:12px;gap:6px">${['PETR4','VALE3','ITUB4','BBAS3','BBDC4','WEGE3','ABEV3','B3SA3','TAEE11','ELET3'].filter(t=>!acoes().some(a=>a.l===t)).map(t=>`<button class="chip" data-act="aqChip" data-t="${t}">${t}</button>`).join('')}</div>
+ <div class="fg"><label class="f">Símbolo<input id="aq_s" placeholder="PETR4" autocomplete="off" style="text-transform:uppercase"></label><label class="f">Nome (opcional)<input id="aq_n" placeholder="Petrobras PN"></label>
+ <label class="f">Grupo<select id="aq_g"><option value="">Automático</option>${AQG.map(([g,t])=>`<option value="${g}">${t}</option>`).join('')}</select></label></div>
  <div class="err">${esc(err||'')}</div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="aqAddOk">${ic('plus')} Adicionar</button></div>`;openModal();setTimeout(()=>{const e=$('#aq_s');if(e)e.focus()},60)}
 async function aqSave(L){try{await saveCfg({acoes:L})}catch(_){}}
 setInterval(()=>{if(!document.hidden&&(S.last==='inicio'||S.last==='dpessoal')&&!$('#app').hidden)cotLoad(false)},60000);
-V.inicio=()=>top('Visão','Dashboard',new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),false)+`<div class="grid c2b" style="margin-top:0">${acoesCard()}<div></div></div>`;
+V.inicio=()=>top('Visão','Dashboard',new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),false)+acoesCard();
 V.dpessoal=()=>{const a=aggP(0),p=aggP(-1);return top('Pessoal','Dashboard Pessoal',`Entraram ${brl(a.pfIn)} e saíram ${brl(a.pfOut)} ${perW()} na conta pessoal.`)+
  `<div class="grid kpis">${kpi('Caixa pessoal',saldo('pf'),null,'pf')}${kpi('Entradas',a.pfIn,p.pfIn,'in')}${kpi('Gastos',a.pfOut,p.pfOut,'out',true)}${kpi('Sobra '+(S.per===1?'do mês':'do período'),a.pfIn-a.pfOut,p.pfIn-p.pfOut,'pf')}</div>
  <div class="grid c2b">${acoesCard()}<div style="display:grid;gap:16px;align-content:start"><section class="card">${pessoalBox()}</section><section class="card">${fixasBox()}</section></div></div>`};
@@ -1268,12 +1305,13 @@ document.addEventListener('click',async e=>{
  case 'nvReset':S.navEd=NAV.map(x=>[...x]);S.navOc=[];renderNav();break;
  case 'nvDone':busy(async()=>{const m={nav:S.navEd.map(x=>x[0]==='g'?x:[x[0]]),oc:S.navOc};try{await saveCfg({menu:m});S.navEd=null;renderNav();render();toast('Menu salvo')}catch(_){}});break;
  case 'aqAdd':aqAddForm('');break;
+ case 'aqChip':$('#aq_s').value=b.dataset.t;$('#aq_n').focus();break;
  case 'aqAddOk':busy(async()=>{const r=aqSym($('#aq_s').value),n=$('#aq_n').value.trim();if(!r)return aqAddForm('Símbolo inválido.');const L=[...acoes()];if(L.some(a=>a.s===r.s))return aqAddForm('Esse símbolo já está na lista.');
-  try{const x=await fetch('/api/cotacoes?s='+encodeURIComponent(r.s)).then(z=>z.json()),q=(x.q||[])[0];if(!q||q.erro)return aqAddForm('Não achei cotação para '+r.l+'. Confira o código.');S.cot[q.s]=q;L.push({s:r.s,l:r.l,n:n||q.nome||''});await aqSave(L);closeModal();render();toast(r.l+' adicionado')}catch(_){aqAddForm('Sem conexão com as cotações agora.')}});break;
+  try{const x=await fetch('/api/cotacoes?s='+encodeURIComponent(r.s)).then(z=>z.json()),q=(x.q||[])[0];if(!q||q.erro)return aqAddForm('Não achei cotação para '+r.l+'. Confira o código.');S.cot[q.s]=q;const gg=$('#aq_g').value;L.push({s:r.s,l:r.l,n:n||q.nome||'',...(gg?{g:gg}:{})});await aqSave(L);closeModal();render();toast(r.l+' adicionado')}catch(_){aqAddForm('Sem conexão com as cotações agora.')}});break;
  case 'aqEd':S.aqEd=true;render();break;
  case 'aqDone':S.aqEd=false;render();break;
  case 'aqDel':{const L=[...acoes()];L.splice(+b.dataset.i,1);await aqSave(L);render();break}
- case 'aqUp':{const L=[...acoes()],i=+b.dataset.i;if(i>0){[L[i-1],L[i]]=[L[i],L[i-1]];await aqSave(L);render()}break}
+ case 'aqUp':{const L=[...acoes()],i=+b.dataset.i,g=aqGrp(L[i]);let j=i-1;while(j>=0&&aqGrp(L[j])!==g)j--;if(j>=0){const x=L.splice(i,1)[0];L.splice(j,0,x);await aqSave(L);render()}break}
  case 'xImp':openImp();break;
  case 'xConta':S.xconta=b.dataset.c;document.querySelectorAll('[data-act=xConta]').forEach(x=>{const on=x.dataset.c===S.xconta;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});break;
  case 'xImport':busy(async()=>{const f=$('#x_file').files[0];if(!f){$('#xerr').textContent='Escolha o arquivo OFX.';return}$('#xerr').className='m';$('#xerr').textContent='Lendo o extrato…';
