@@ -1020,7 +1020,7 @@ function orcCheck(){readOrcHead();const o=S.orc;if(!o.cliente_id){toast('Escolha
 let LOGO_DEF='';fetch('logo.png').then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const fr=new FileReader();fr.onload=()=>{LOGO_DEF=fr.result};fr.readAsDataURL(b)}).catch(()=>{});
 function orcPDF(o){const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),E=S.cfg.empresa||{},LG=E.logo||LOGO_DEF,c=cliById(o.cliente_id)||{},k=calcOrc(o),W=210,M=16;
  const NAVY=[37,58,87],SKY=[128,174,190],INK=[23,33,48],MUT=[110,121,138],SOFT=[244,247,250],LINE=[226,232,240];let y=16;
- const up=(t,x,yy,al)=>{doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...SKY);doc.setCharSpace(.6);doc.text(t.toUpperCase(),x,yy,al?{align:al}:undefined);doc.setCharSpace(0)};
+ const up=(t,x,yy,al)=>{doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...SKY);doc.text(t.toUpperCase(),x,yy,al?{align:al}:undefined);doc.setCharSpace(0)};
  // topo: faixa fina da marca
  doc.setFillColor(...NAVY);doc.rect(0,0,W,3,'F');doc.setFillColor(...SKY);doc.rect(0,3,W,.8,'F');
  // logo
@@ -1060,7 +1060,7 @@ function orcPDF(o){const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4
  const ln=(l,v,col)=>{doc.setFont('helvetica','normal');doc.setTextColor(...MUT);doc.text(l,bx+4,y);doc.setTextColor(...(col||INK));doc.text(v,W-M-4,y,{align:'right'});y+=6};
  if(k.desc){ln('Subtotal',brl2(k.tv));ln('Desconto','- '+brl2(k.desc),[200,60,60])}
  doc.setFillColor(...NAVY);doc.roundedRect(bx,y-1,bw,15,3,3,'F');doc.setFillColor(...SKY);doc.rect(bx+4,y+12.2,bw-8,.6,'F');
- doc.setTextColor(...SKY);doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setCharSpace(.6);doc.text('TOTAL',bx+5,y+7.6);doc.setCharSpace(0);
+ doc.setTextColor(...SKY);doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.text('TOTAL',bx+5,y+7.6);doc.setCharSpace(0);
  doc.setTextColor(255,255,255);doc.setFontSize(15);doc.text(brl2(k.total),W-M-5,y+8.4,{align:'right'});y+=24;
  // condições / observações
  const blk=(t,txt)=>{if(!txt||!txt.trim())return;const ls=(doc.setFont('helvetica','normal').setFontSize(9),doc.splitTextToSize(txt.trim(),W-2*M-8));const hh=ls.length*4.3+11;if(y+hh>270){doc.addPage();y=20}
