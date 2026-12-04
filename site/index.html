@@ -822,12 +822,37 @@ V.ajustes=()=>{const c=S.cfg,E=c.empresa||{};return top('Sistema','Ajustes','Imp
  <label class="f">E-mail<input id="e_email" type="email" value="${esc(E.email||'')}"></label>
  <label class="f w">Logo do orçamento (padrão: Jovantech; envie outra só se quiser trocar)<div class="inrow" style="align-items:center"><img src="${esc(E.logo||'logo.png')}" alt="Logo atual" style="height:44px;max-width:180px;object-fit:contain;background:#fff;border-radius:8px;padding:4px"><input id="e_logo" type="file" accept="image/png,image/jpeg,image/webp" style="padding-top:9px">${E.logo?`<button class="btn sm" data-act="logoDel">Remover</button>`:''}</div></label></div>
  <div class="err" id="eerr"></div><button class="btn pri" data-act="empSave">Salvar dados da empresa</button></section></div>
+ <section class="card" style="margin-top:16px"><div class="h"><h3>Assinatura do orçamento</h3><span class="s">sai no fim de todo PDF</span></div>
+ <div class="fg" style="margin-top:0"><label class="f">Nome<input id="a_nome" value="${esc(E.assin_nome||'Gustavo')}"></label><label class="f">Cargo<input id="a_cargo" value="${esc(E.assin_cargo||'Proprietário')}"></label>
+ <label class="f w">Assine no quadro (dedo, caneta ou mouse) ou envie uma foto da assinatura em papel branco
+  <canvas id="sigpad" width="900" height="260" style="width:100%;max-width:560px;height:auto;aspect-ratio:900/260;background:#fff;border:1px dashed var(--line2);border-radius:12px;touch-action:none;cursor:crosshair"></canvas></label>
+ <div class="tools w" style="margin-top:0"><button class="btn sm" data-act="sigClear">Limpar</button><label class="btn sm" style="cursor:pointer">Enviar foto<input id="sig_file" type="file" accept="image/*" hidden></label>
+  <label class="tog" style="margin-left:auto"><input type="checkbox" id="a_on"${E.assin_on!==false?' checked':''}>Incluir no PDF</label></div></div>
+ <div class="err" id="aerr"></div><button class="btn pri" data-act="sigSave">Salvar assinatura</button></section>
  <div class="grid c2b"><section class="card"><div class="h"><h3>Backup</h3></div><div class="hint" style="margin-top:0">Copia lançamentos, clientes, orçamentos e configuração como texto.</div>
  <div class="tools" style="margin-top:12px"><button class="btn" data-act="copy">${ic('copy')} Copiar backup</button></div><textarea id="bk" class="mono" placeholder="O backup aparece aqui se o navegador não deixar copiar" aria-label="Backup"></textarea></section>
  <section class="card"><div class="h"><h3>Aparência</h3></div><div class="m" style="margin-bottom:10px">Posição do menu</div><div class="side-opt"><button class="chip${!$('#app').classList.contains('rr')?' on':''}" data-act="side" data-s="l">Menu à esquerda</button><button class="chip${$('#app').classList.contains('rr')?' on':''}" data-act="side" data-s="r">Menu à direita</button></div></section>
  <section class="card"><div class="h"><h3>Conta</h3></div><div class="m">Conectado como ${esc(S.user?.email||'')}</div><div class="tools" style="margin-top:12px"><button class="btn" data-act="logout">Sair</button></div></section></div>
  <section class="card" style="margin-top:16px"><div class="h"><h3>Como lançar</h3></div>${ORD.map(t=>`<div class="row"><span class="pill ${T[t].c}" style="width:130px;text-align:center">${T[t].l}</span><div class="t m" style="white-space:normal">${HINT[t]}</div></div>`).join('')}</section>`};
 
+/* assinatura */
+const SIG={drawn:false};
+function sigInit(){const cv=$('#sigpad');if(!cv)return;const g=cv.getContext('2d'),E=S.cfg.empresa||{};SIG.drawn=false;g.clearRect(0,0,cv.width,cv.height);
+ if(E.assinatura){const im=new Image();im.onload=()=>{const r=Math.min((cv.width-40)/im.width,(cv.height-40)/im.height,1);g.drawImage(im,(cv.width-im.width*r)/2,(cv.height-im.height*r)/2,im.width*r,im.height*r)};im.src=E.assinatura}
+ let on=false,last=null;const pt=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*cv.width/b.width,(e.clientY-b.top)*cv.height/b.height]};
+ g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1b2b45';g.lineWidth=5;
+ cv.onpointerdown=e=>{e.preventDefault();if(!SIG.drawn&&!SIG.keep){g.clearRect(0,0,cv.width,cv.height)}SIG.drawn=true;SIG.keep=false;on=true;last=pt(e);cv.setPointerCapture(e.pointerId);g.beginPath();g.arc(last[0],last[1],2.5,0,7);g.fillStyle='#1b2b45';g.fill()};
+ cv.onpointermove=e=>{if(!on)return;const p=pt(e);g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();last=p};
+ cv.onpointerup=cv.onpointercancel=()=>{on=false}}
+function sigTrim(cv){const g=cv.getContext('2d'),d=g.getImageData(0,0,cv.width,cv.height).data;let x0=cv.width,y0=cv.height,x1=-1,y1=-1;
+ for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++)if(d[(y*cv.width+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return '';const pd=8,o=document.createElement('canvas');o.width=x1-x0+1+2*pd;o.height=y1-y0+1+2*pd;o.getContext('2d').drawImage(cv,x0,y0,x1-x0+1,y1-y0+1,pd,pd,x1-x0+1,y1-y0+1);return o.toDataURL('image/png')}
+function sigFromPhoto(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const cv=$('#sigpad'),g=cv.getContext('2d');
+ const t=document.createElement('canvas'),k=Math.min(1,1400/Math.max(im.width,im.height));t.width=Math.round(im.width*k);t.height=Math.round(im.height*k);const tg=t.getContext('2d');tg.drawImage(im,0,0,t.width,t.height);
+ const id=tg.getImageData(0,0,t.width,t.height),d=id.data;let sum=0;for(let i=0;i<d.length;i+=4)sum+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;const bg=sum/(d.length/4),thr=bg*.72;
+ for(let i=0;i<d.length;i+=4){const L=d[i]*.3+d[i+1]*.59+d[i+2]*.11,a=L>=thr?0:Math.min(255,Math.round((thr-L)/thr*255*2.2));d[i]=27;d[i+1]=43;d[i+2]=69;d[i+3]=a}
+ tg.putImageData(id,0,0);const url=sigTrim(t);if(!url)return rej(new Error('Não achei a assinatura na foto. Use papel branco e caneta escura.'));
+ const s2=new Image();s2.onload=()=>{g.clearRect(0,0,cv.width,cv.height);const q=Math.min((cv.width-40)/s2.width,(cv.height-40)/s2.height);g.drawImage(s2,(cv.width-s2.width*q)/2,(cv.height-s2.height*q)/2,s2.width*q,s2.height*q);SIG.drawn=true;SIG.keep=true;res()};s2.src=url};im.src=r.result};r.readAsDataURL(file)})}
 /* ---------- gráficos ---------- */
 function draw12(el){const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const N=({1:12,2:6,3:8,6:6,12:5})[S.per],ks=[];for(let k=-(N-1);k<=0;k++)ks.push(k);const d=ks.map(k=>aggP(k));
  const sm=W<520,pl=sm?36:48,pr=6,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb;
@@ -874,6 +899,7 @@ function render(){if($('#app').hidden)return;const h=(location.hash||'').slice(1
  document.querySelectorAll('.nav-a').forEach(a=>{const on=a.getAttribute('href')==='#'+nv2;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const n=pend().filter(i=>dueD(i)<TODAY).length,ct=$('#ctc');ct.textContent=n||'';ct.style.display=n?'':'none';const db=$('#dkb');db.textContent=n;db.hidden=!n;document.body.classList.remove('navopen');
  if(v==='orcamento')refreshCalc();
+ if(v==='ajustes')sigInit();
  if(ro)ro.disconnect();ro=new ResizeObserver(drawAll);['#fig12','#figP'].forEach(s=>{const e=$(s);if(e)ro.observe(e)});
  if(fresh)window.scrollTo(0,0)}
 
@@ -1015,6 +1041,10 @@ function orcPDF(o){const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4
  doc.setFillColor(...ACC);doc.roundedRect(lx-4,y,74,12,2,2,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('TOTAL',lx,y+7.8);doc.setFontSize(13);doc.text(brl2(k.total),rx-2,y+8,{align:'right'});y+=22;
  const blk=(t,txt)=>{if(!txt||!txt.trim())return;if(y>262){doc.addPage();y=20}doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(t,M,y);y+=5;doc.setFont('helvetica','normal');doc.setTextColor(...MUT);doc.setFontSize(9);const ls=doc.splitTextToSize(txt.trim(),W-2*M);doc.text(ls,M,y);y+=ls.length*4.3+5};
  blk('Condições',o.condicoes);blk('Observações',o.obs);
+ if(E.assin_on!==false&&(E.assinatura||E.assin_nome)){if(y>238){doc.addPage();y=24}else y=Math.max(y+6,y);const cx=W/2,sw=70;
+  if(E.assinatura){try{const pr=doc.getImageProperties(E.assinatura),r=pr.width/pr.height;let h=20,w=h*r;if(w>sw){w=sw;h=w/r}doc.addImage(E.assinatura,'PNG',cx-w/2,y+22-h,w,h)}catch(_){}}
+  y+=24;doc.setDrawColor(...MUT);doc.setLineWidth(.3);doc.line(cx-sw/2,y,cx+sw/2,y);y+=5;doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(E.assin_nome||'',cx,y,{align:'center'});
+  y+=4.5;doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...MUT);doc.text([E.assin_cargo,E.razao_social||'Jovantech'].filter(Boolean).join(' · '),cx,y,{align:'center'});if(E.cnpj){y+=4;doc.text('CNPJ '+fmtCNPJ(E.cnpj),cx,y,{align:'center'})}}
  const pg=doc.getNumberOfPages();for(let i=1;i<=pg;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(...MUT);doc.text('Jovantech Soluções em Informática  ·  Orçamento '+numOrc(o.numero),M,289);doc.text(i+'/'+pg,W-M,289,{align:'right'})}
  return doc}
 const pdfName=o=>('Orcamento '+numOrc(o.numero)+' - '+(o.cliente_nome||'cliente')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w .-]/g,'').trim()+'.pdf';
@@ -1119,6 +1149,9 @@ document.addEventListener('click',async e=>{
  case 'orcMail':busy(()=>orcSend('mail'));break;
  case 'orcLancar':if(!orcCheck())return;busy(async()=>{try{await saveOrc(true);openLancar()}catch(_){}});break;
  case 'lancarOk':busy(doLancar);break;
+ case 'sigClear':{const cv=$('#sigpad');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);SIG.drawn=true;SIG.keep=true;break}
+ case 'sigSave':busy(async()=>{const cv=$('#sigpad'),url=SIG.drawn?sigTrim(cv):(S.cfg.empresa||{}).assinatura||'';const E={...(S.cfg.empresa||{}),assin_nome:$('#a_nome').value.trim(),assin_cargo:$('#a_cargo').value.trim(),assin_on:$('#a_on').checked};
+  if(url)E.assinatura=url;else delete E.assinatura;try{await saveCfg({empresa:E});SIG.drawn=false;toast(url?'Assinatura salva':'Assinatura removida')}catch(_){}});break;
  case 'xImp':openImp();break;
  case 'xConta':S.xconta=b.dataset.c;document.querySelectorAll('[data-act=xConta]').forEach(x=>{const on=x.dataset.c===S.xconta;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});break;
  case 'xImport':busy(async()=>{const f=$('#x_file').files[0];if(!f){$('#xerr').textContent='Escolha o arquivo OFX.';return}$('#xerr').className='m';$('#xerr').textContent='Lendo o extrato…';
@@ -1168,6 +1201,7 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id&&t.id.startsWith('o_'))S.dirty=true});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='f_pago'){$('#w_venc').hidden=t.checked}
+ else if(t.id==='sig_file'&&t.files[0]){$('#aerr').textContent='';sigFromPhoto(t.files[0]).then(()=>toast('Foto convertida. Confira e clique em Salvar assinatura.')).catch(e=>{$('#aerr').textContent=e.message||'Não foi possível ler a imagem.'});t.value=''}
  else if(t.id==='s_lanc'){readEst();S.est.lanc=t.checked;renderEst('')}
  else if(t.id==='f_parc'){readForm();S.form.parc=t.checked;if(t.checked&&!S.PE.f)S.PE.f=newPE(S.form.valor>0?S.form.valor:0,'',isInT(S.form.tipo),'Boleto',30);renderForm('')}
  else if(t.id==='l_pago'){$('#w_lv').hidden=t.checked}else if(t.id==='l_compra'){$('#w_c').hidden=!t.checked}else if(t.id==='l_cpago'){$('#w_cv').hidden=t.checked}
