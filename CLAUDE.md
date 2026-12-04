@@ -34,6 +34,7 @@ Fluxo de caixa da Jovantech (empresa do Gustavo, só ele, sem sócios nem funcio
 - Tipos de lançamento: venda, servico, despesa (PJ), retirada (sai da PJ e entra na PF), gasto (PF), receita (PF). Caixa = saldo inicial + tudo pago/recebido (data `pg`).
 - Sem lançamentos reais, painel mostra dados de exemplo (gerados no navegador, nunca gravados).
 - Cores da marca no app (04/12/2026): menu #14223A com logo branca (`site/logo-branco.png`), item ativo azul-claro #80AEBE, primária #2E5E86, navy #253A57; apoio harmonizado: verde #1E8A6E, coral #C94A42, âmbar, roxo #6B5CA5, teal #2A8C8C. Topo do celular e login usam `logo.png`.
+- Menu lateral (04/12/2026): título do grupo abre/fecha (clique ou duplo clique; fechado mostra só o item ativo; guardado no aparelho `jf_navfech`). "Organizar menu" no fim: setas para mover itens e grupos, ocultar itens (Painel e Ajustes fixos), Padrão, Concluir → `config.menu` {nav, oc}. Itens novos entram no grupo padrão.
 - Visual (v2, 03/12/2026, modelo de referência escolhido pelo Gustavo): menu escuro fixo com grupos e ícones coloridos (esquerda por padrão; Ajustes → Aparência troca para a direita, `localStorage` `jf_side`); no celular o menu abre por botão. Barra de atalhos flutuante embaixo (`#dock`: nova venda, serviço, despesa, gasto, orçamento, cliente | receber e pagar com contador de vencidas, lançamentos, ajustes). Space Grotesk + Inter.
 
 ## Painel e períodos (03/12/2026)
