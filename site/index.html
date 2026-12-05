@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07090D">
+<meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#07090D" media="(prefers-color-scheme: dark)">
 <title>Jovantech Finanças</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -370,6 +370,43 @@ body.side-r .dock{left:calc(50% - 134px)}
  main{padding-bottom:100px}
 }
 @media(prefers-reduced-motion:reduce){nav.rail{transition:none}.dk-b{transition:none}}
+/* ===== tema harmonioso (05/12/2026): branco + cinza claro + azuis da logo ===== */
+:root{--bg:light-dark(#F3F5F8,#0A111B);--panel:light-dark(#FFFFFF,#101A27);--panel2:light-dark(#F6F8FA,#16222F);--line:light-dark(#E5E9EE,#1E2B3B);--line2:light-dark(#D5DCE4,#2C3B4E);
+ --ink:light-dark(#1B2A3D,#E6EDF3);--mute:light-dark(#5F6E80,#8C9BAC);--faint:light-dark(#8A97A8,#5F6C7D);--acc:light-dark(#2E5E86,#80AEBE);--accbg:light-dark(#E6EFF4,#16283A)}
+.lg-d{display:none!important}
+:root[data-theme=dark] .lg-l{display:none!important}:root[data-theme=dark] .lg-d{display:block!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none!important}:root:not([data-theme=light]) .lg-d{display:block!important}}
+nav.rail{background:light-dark(#FFFFFF,#14223A);color:light-dark(#4A5A6E,#C9D4E0);border-right:1px solid light-dark(#E5E9EE,transparent)!important}
+.app.rr nav.rail{border-right:0!important;border-left:1px solid light-dark(#E5E9EE,transparent)!important}
+.rail .brand{color:light-dark(#1B2A3D,#fff)}
+.rail .nav-g{color:light-dark(#8A97A8,#7D8FA6)}.ngb:hover{color:light-dark(#253A57,#C9D4E0)}
+.nav-a{color:light-dark(#4A5A6E,#C7D0DE)}.nav-a:hover{background:light-dark(#F1F4F7,#1F3250);color:light-dark(#1B2A3D,#fff)}
+.nav-a.on{background:light-dark(#E6EFF4,#80AEBE);color:light-dark(#1B3A57,#14223A)}
+.nav-a.on:before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:light-dark(#2E5E86,transparent)}
+.tile{background:light-dark(#EEF3F7,rgba(255,255,255,.06));color:light-dark(#2E5E86,#80AEBE)}
+.nav-a.on .tile{background:light-dark(#FFFFFF,rgba(20,34,58,.14));color:light-dark(#2E5E86,#14223A)}
+.nav-org{border-color:light-dark(#D5DCE4,#2C4466);color:light-dark(#6B7A8C,#8FA3B8)}.nav-org:hover{color:light-dark(#253A57,#fff);border-color:#80AEBE}
+.nav-ed .nav-g.ned{color:light-dark(#2E5E86,#80AEBE)}
+.ufoot{border-top-color:light-dark(#E5E9EE,#24395A)}.user{color:light-dark(#1B2A3D,#fff)}.user small{color:light-dark(#8A97A8,#8C97AB)}
+.av{background:light-dark(#253A57,#80AEBE);color:light-dark(#fff,#14223A)}
+.rail .sync{color:light-dark(#8A97A8,#8C97AB)}.rail .ib{color:light-dark(#6B7A8C,#8FA3B8)}.rail .ib:hover{background:light-dark(#F1F4F7,#1F3250);color:light-dark(#1B2A3D,#fff)}
+.rail .btn.pri,.btn.pri{background:light-dark(#253A57,#80AEBE);border-color:light-dark(#253A57,#80AEBE);color:light-dark(#fff,#0E1A2C)}
+.btn.pri:hover{background:light-dark(#2E5E86,#9CC2CF)}
+.ptab.on{background:light-dark(#253A57,#80AEBE);border-color:light-dark(#253A57,#80AEBE);color:light-dark(#fff,#0E1A2C)}
+.dk-b{background:light-dark(#F0F4F7,#1B2D47);color:light-dark(#253A57,#80AEBE)}.dk-b:hover{background:light-dark(#253A57,#80AEBE);color:light-dark(#fff,#0E1A2C);filter:none}
+.dk-b .plus{background:light-dark(#253A57,#80AEBE);color:light-dark(#fff,#0E1A2C);border-color:var(--panel)}
+.dock{box-shadow:0 10px 30px rgba(27,42,61,.12)}
+.tl .tile{background:light-dark(#E6EFF4,rgba(255,255,255,.1));color:light-dark(#2E5E86,#80AEBE)}
+.b-marinho .tl .tile{background:rgba(255,255,255,.1);color:#80AEBE}
+.bstrip>div:nth-child(n){background:var(--panel)!important;border:1px solid var(--line)}
+.bstrip>div:nth-child(1){background:light-dark(#E6EFF4,#15273A)!important;border-color:transparent}
+.bx{box-shadow:0 1px 2px rgba(27,42,61,.04),0 6px 18px rgba(27,42,61,.04)}
+.b-branco{border:1px solid var(--line)!important}
+.ceu-t{color:#2E5E86}
+.b-ceu{--bbg:light-dark(#E6EFF4,#15273A);--bac:light-dark(#2E5E86,#80AEBE)}
+.b-cinza{--bbg:light-dark(#F1F3F6,#151F2C);--bac:light-dark(#3D5873,#9DB0C4)}
+.b-aco{--bbg:light-dark(#E1E8F0,#1A2638);--bac:light-dark(#253A57,#9CC2CF)}
+.banner{background:light-dark(#EEF4F8,#12202F);border-color:light-dark(#D8E5EC,#1E2B3B)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -675,10 +712,10 @@ function stripHTML(){const a=S._a,p=S._p;const it=[['Caixa Jovantech',saldo('pj'
  return it.map(([l,v,pv,c,inv])=>{let d='saldo hoje';if(pv!=null){if(!pv&&!v)d='sem movimento';else{const ch=pv?(v-pv)/Math.abs(pv)*100:100,good=inv?ch<=0:ch>=0;d=`<span class="${good?'up':'dn'}">${ch>=0?'▲':'▼'} ${Math.abs(Math.round(ch))}%</span> vs ${prevW()}`}}return `<div><div class="l"><i class="tag" style="background:var(--${c})"></i>${l}</div><div class="v${v<0?' dn':''}">${brl(v)}</div><div class="d">${d}</div></div>`}).join('')}
 function nCols(){const w=($('#main')||{}).clientWidth||1200;return w>=1060?3:w>=660?2:1}
 /* ---------- dashboards em grade (Principal, Jovantech, Pessoal): ordem, largura e altura de cada bloco; salvo em config.dash ---------- */
-const BC={azul:['#DCEBF2','#16283A','#2E5E86'],verde:['#D8F1E6','#10291F','#1E8A6E'],roxo:['#E8E3F7','#221D36','#6B5CA5'],laranja:['#FBE7DF','#2E1B14','#C0623B'],amarelo:['#FFF1CC','#2B2412','#B7791F'],rosa:['#FBE3EA','#2E1620','#C2457A'],teal:['#D6F0EF','#0F2A2A','#2A8C8C'],branco:['#FFFFFF','#111C2B','#253A57'],marinho:['#14223A','#0E1A2C','#80AEBE']};
-const BDEF={graf:['branco','lancamentos'],proj:['teal','projecao'],atal:['marinho','plus'],orc:['azul','orcamentos'],nota:['branco','vendas'],prox:['marinho','contas'],fixas:['verde','check'],margem:['amarelo','vendas'],pessoal:['roxo','pessoal'],cli:['teal','clientes'],acoes:['branco','projecao'],cpos:['branco','carteira'],ccor:['azul','banco'],chist:['verde','projecao']};
+const BC={ceu:['#E6EFF4','#15273A','#2E5E86'],cinza:['#F1F3F6','#151F2C','#3D5873'],aco:['#E1E8F0','#1A2638','#253A57'],azul:['#DCEBF2','#16283A','#2E5E86'],verde:['#D8F1E6','#10291F','#1E8A6E'],roxo:['#E8E3F7','#221D36','#6B5CA5'],laranja:['#FBE7DF','#2E1B14','#C0623B'],amarelo:['#FFF1CC','#2B2412','#B7791F'],rosa:['#FBE3EA','#2E1620','#C2457A'],teal:['#D6F0EF','#0F2A2A','#2A8C8C'],branco:['#FFFFFF','#111C2B','#253A57'],marinho:['#14223A','#0E1A2C','#80AEBE']};
+const BDEF={graf:['branco','lancamentos'],proj:['ceu','projecao'],atal:['marinho','plus'],orc:['cinza','orcamentos'],nota:['branco','vendas'],prox:['branco','contas'],fixas:['cinza','check'],margem:['ceu','vendas'],pessoal:['aco','pessoal'],cli:['branco','clientes'],acoes:['branco','projecao'],cpos:['branco','carteira'],ccor:['ceu','banco'],chist:['cinza','projecao']};
 const BICO=['painel','lancamentos','contas','orcamentos','vendas','clientes','pessoal','projecao','banco','carteira','estoque','check','cart','wrench','down','up','mail','wa','eye','ajustes'];
-const bcor=w=>BC[w.cor]?w.cor:((BDEF[w.id]||[])[0]||(w.id.startsWith('cx_')?'azul':'branco')),bico=w=>w.ico&&BICO.includes(w.ico)?w.ico:((BDEF[w.id]||[])[1]||(w.cfg?({fat:'vendas',vendas:'vendas',serv:'wrench',desp:'down',lucro:'projecao',ret:'pessoal',gasto:'cart',rec:'up',cxpj:'banco',cxpf:'banco',areceber:'contas',apagar:'contas',invest:'carteira'})[w.cfg.m]:'')||'painel');
+const bcor=w=>BC[w.cor]?w.cor:((BDEF[w.id]||[])[0]||(w.id.startsWith('cx_')?'ceu':'branco')),bico=w=>w.ico&&BICO.includes(w.ico)?w.ico:((BDEF[w.id]||[])[1]||(w.cfg?({fat:'vendas',vendas:'vendas',serv:'wrench',desp:'down',lucro:'projecao',ret:'pessoal',gasto:'cart',rec:'up',cxpj:'banco',cxpf:'banco',areceber:'contas',apagar:'contas',invest:'carteira'})[w.cfg.m]:'')||'painel');
 const wgOf=w=>w.id.startsWith('cx_')?{t:w.t||'Meu bloco',cx:1}:{...WG[w.id],t:w.t||WG[w.id].t};
 const DASHS={inicio:{def:[['acoes',12]],cat:['acoes','prox','atal','proj','graf']},
  painel:{def:[['kpis',12],['graf',4],['proj',4],['atal',4],['orc',4],['nota',4],['prox',4],['fixas',4],['margem',4],['pessoal',4],['cli',4]],cat:['kpis','graf','proj','atal','orc','nota','prox','fixas','margem','pessoal','cli','acoes']},
@@ -749,7 +786,7 @@ V.projecao=()=>{const{ev}=projSeries();return top('Visão','Projeção de 90 dia
 const ACOES_DEF=[{s:'^BVSP',l:'IBOV',n:'IBOVESPA'},{s:'BRL=X',l:'USDBRL',n:'Dólar Americano / Real'},{s:'ETH-USD',l:'ETHUSDT',n:'Ethereum'},{s:'BTC-USD',l:'BTCUSD',n:'Bitcoin / Dólar'},
  {s:'WGS',l:'WGS',n:'GeneDx Holdings'},{s:'RBLX',l:'RBLX',n:'Roblox'},{s:'MSFT',l:'MSFT',n:'Microsoft'},{s:'AMZN',l:'AMZN',n:'Amazon'},{s:'INTC',l:'INTC',n:'Intel'},{s:'META',l:'META',n:'Meta Platforms'},{s:'NVDA',l:'NVDA',n:'NVIDIA'},{s:'GOOGL',l:'GOOGL',n:'Alphabet (Google)'},{s:'AMD',l:'AMD',n:'Advanced Micro Devices'}];
 const acoes=()=>S.cfg.acoes&&S.cfg.acoes.length?S.cfg.acoes:ACOES_DEF;
-const AQC=['#253A57','#2E5E86','#1E8A6E','#C0623B','#6B5CA5','#2A8C8C','#3D7EA6','#B7791F','#4A5F8C','#C94A42'];
+const AQC=['#253A57','#2E5E86','#3D7EA6','#4A5F8C','#5B8FB0','#1F5A63','#36506F','#6C8FA8'];
 const aqBadge=l=>{l=l.replace(/^\^/,'');if(/(USDT|USD|BRL)$/.test(l)&&l.length>4)l=l.replace(/(USDT|USD|BRL)$/,'');return l.slice(0,4)};
 const aqCor=s=>AQC[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%AQC.length];
 const fNum=(v,d)=>v==null||isNaN(v)?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1147,7 +1184,7 @@ let ro=null;function drawAll(){const a=$('#fig12'),b=$('#figP');if(a)draw12(a);i
 /* ---------- render ---------- */
 const NAV=[['g','Visão'],['inicio','Dashboard'],['projecao','Projeção'],['g','Movimento'],['lancamentos','Lançamentos'],['contas','Receber e pagar'],['g','Jovantech'],['painel','Dashboard Jovantech'],['orcamentos','Orçamentos'],['estoque','Estoque'],['clientes','Clientes'],['vendas','Vendas e margem'],['extrato','Extrato do banco'],['g','Pessoal'],['dpessoal','Dashboard Pessoal'],['pessoal','Contas pessoais'],['extratopf','Extrato do banco'],['g','Investimentos'],['carteira','Carteira de Investimentos'],['g','Sistema'],['ajustes','Ajustes']];
 const TC={carteira:'#E8B04B',inicio:'#80AEBE',dpessoal:'#B3A6E0',extrato:'#7FB9D4',extratopf:'#B3A6E0',estoque:'#E59866',painel:'#80AEBE',projecao:'#5FB3A8',lancamentos:'#9DB0D8',contas:'#E0A458',orcamentos:'#8DB6DC',clientes:'#6FC3C9',vendas:'#6CC4A1',pessoal:'#B3A6E0',ajustes:'#A9B4C2'};
-$('#rail').innerHTML=`<div class="brand"><img src="logo-branco.png" alt="Jovantech Soluções em Informática"><button class="ib" data-act="navx" aria-label="Fechar menu" style="margin-left:auto" id="navx">${ic('x')}</button></div><button class="btn pri" data-act="new">${ic('plus')} Lançar</button>`+
+$('#rail').innerHTML=`<div class="brand"><img class="lg-l" src="logo.png" alt="Jovantech Soluções em Informática"><img class="lg-d" src="logo-branco.png" alt=""><button class="ib" data-act="navx" aria-label="Fechar menu" style="margin-left:auto" id="navx">${ic('x')}</button></div><button class="btn pri" data-act="new">${ic('plus')} Lançar</button>`+
  '<div id="navlist" style="display:contents"></div>'+
  `<div class="ufoot"><div class="user"><span class="av" id="uav">J</span><div><span id="unm">Jovantech</span><small id="uem"></small></div><button class="ib" data-act="logout" aria-label="Sair" title="Sair">${ic('out')}</button></div><div class="sync"><span class="dot" id="dot"></span><span id="synct">Conectando…</span><button data-act="reload" title="Atualizar dados">Atualizar</button></div></div>`;
 
@@ -1484,7 +1521,7 @@ document.addEventListener('click',async e=>{
  case 'cxEdit':{const w=(S.dlay||[]).find(x=>x.id===b.dataset.w);if(w)cxForm(S.dedit,w,'');break}
  case 'cxSave':busy(async()=>{const f=S.cxf,c={m:$('#cx_m').value,cat:$('#cx_cat').value||null,per:$('#cx_per').value,vis:$('#cx_vis').value,meta:num($('#cx_meta').value)||null};if(c.vis==='anel'&&!(c.meta>0))return cxForm(f.k,f.id?(S.dlay||[]).find(x=>x.id===f.id):null,'Informe a meta para o anel.');
   const t=$('#cx_t').value.trim()||CXM[c.m][0];const ed=S.dedit===f.k,L=ed?S.dlay:dLayout(f.k).map(x=>({...x}));
-  if(f.id){const w=L.find(x=>x.id===f.id);if(w){w.cfg=c;w.t=t}}else{const lastVis=L.map(x=>!x.h).lastIndexOf(true);L.splice(lastVis+1,0,{id:'cx_'+uid().slice(0,8),w:4,ht:'a',h:false,t,cfg:c,cor:['azul','verde','roxo','laranja','amarelo','rosa','teal'][L.length%7]})}
+  if(f.id){const w=L.find(x=>x.id===f.id);if(w){w.cfg=c;w.t=t}}else{const lastVis=L.map(x=>!x.h).lastIndexOf(true);L.splice(lastVis+1,0,{id:'cx_'+uid().slice(0,8),w:4,ht:'a',h:false,t,cfg:c,cor:['ceu','cinza','aco','branco'][L.length%4]})}
   if(!ed)await dSaveNow(f.k,L);closeModal();toast(f.id?'Bloco atualizado':'Bloco criado');render()});break;
  case 'cxDel':busy(async()=>{const f=S.cxf;const ed=S.dedit===f.k,L=(ed?S.dlay:dLayout(f.k).map(x=>({...x}))).filter(x=>x.id!==f.id);if(ed)S.dlay=L;else await dSaveNow(f.k,L);closeModal();toast('Bloco excluído');render()});break;
  case 'bxCfg':{const w=(S.dlay||[]).find(x=>x.id===b.dataset.w);if(w)bxForm(w);break}
