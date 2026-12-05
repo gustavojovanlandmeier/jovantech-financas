@@ -135,6 +135,11 @@ label.f{display:grid;gap:6px;font-size:12.5px;color:var(--mute);align-content:st
 .dstrip{display:flex;flex-direction:column;gap:0}.dstrip .wh{border-radius:14px 14px 0 0}
 .dedit .dw{outline:2px dashed var(--acc);outline-offset:3px;cursor:grab}.dedit .dw.over{outline-color:#C94A42}.dedit .dw.dragging{opacity:.4}
 .dedit .wh .ws{display:none}.dedit .wh .wi{width:26px}
+.dw{position:relative}
+.rsz{position:absolute;z-index:5;touch-action:none}.rsz.e{top:40px;bottom:18px;right:0;width:10px;cursor:ew-resize}.rsz.s{left:12px;right:18px;bottom:0;height:10px;cursor:ns-resize}
+.rsz.se{right:0;bottom:0;width:20px;height:20px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 45%,var(--acc) 45%,var(--acc) 55%,transparent 55%,transparent 65%,var(--acc) 65%,var(--acc) 75%,transparent 75%);border-radius:0 0 12px 0}
+.rsz.e:hover,.rsz.s:hover,.dw.rzing .rsz.e,.dw.rzing .rsz.s{background:color-mix(in srgb,var(--acc) 35%,transparent);border-radius:7px}
+.dw.rzing{outline:2px solid var(--acc)!important;z-index:4}.rztip{position:fixed;z-index:9999;background:#14223A;color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .dsz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--mute)}.dsz .wsz button{height:26px;min-width:30px;font-size:11.5px;padding:0 7px}
 .aqtop{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 @media(max-width:1060px){.dw{grid-column:span max(6,var(--w))}}
@@ -648,17 +653,18 @@ const DASHS={inicio:{def:[['acoes',12]],cat:['acoes','prox','atal','proj','graf'
  dpessoal:{def:[['kpf',12],['acoes',8],['pessoal',4],['fixas',4]],cat:['kpf','acoes','pessoal','fixas','proj','prox','atal']}};
 const DW=[[3,'¼'],[4,'⅓'],[6,'½'],[8,'⅔'],[12,'Inteira']],DH=[['a','Auto'],['p','Baixa'],['m','Média'],['g','Alta']],DHPX={p:260,m:380,g:540};
 function dDef(k){const D=DASHS[k],L=D.def.map(([id,w])=>({id,w,ht:'a',h:false}));for(const id of D.cat)if(!L.some(x=>x.id===id))L.push({id,w:WG[id].strip?12:4,ht:'a',h:true});return L}
+const dHt=v=>DHPX[v]?DHPX[v]:(+v>=100?Math.min(1600,Math.round(+v)):'a');
 function dLayout(k){const D=DASHS[k];let sv=S.cfg.dash&&Array.isArray(S.cfg.dash[k])?S.cfg.dash[k]:null;
  if(!sv&&k==='painel'&&Array.isArray(S.cfg.painel)&&S.cfg.painel.length){sv=[...S.cfg.painel].sort((x,y)=>(x.id==='kpis'?-1:y.id==='kpis'?1:(+x.c||1)-(+y.c||1))).map(x=>({id:x.id,w:x.id==='kpis'?12:4,ht:'a',h:!!x.h}))}
- if(!sv)return dDef(k);const out=[];for(const x of sv)if(D.cat.includes(x.id)&&!out.some(y=>y.id===x.id))out.push({id:x.id,w:DW.some(d=>d[0]===+x.w)?+x.w:4,ht:DHPX[x.ht]?x.ht:'a',h:!!x.h});
+ if(!sv)return dDef(k);const out=[];for(const x of sv)if(D.cat.includes(x.id)&&!out.some(y=>y.id===x.id))out.push({id:x.id,w:Math.min(12,Math.max(3,Math.round(+x.w)||4)),ht:dHt(x.ht),h:!!x.h});
  for(const y of dDef(k))if(!out.some(x=>x.id===y.id))out.push(y);return out}
 function kpfHTML(){const a=aggP(0),p=aggP(-1),it=[['Caixa pessoal',saldo('pf'),null,'pf'],['Entradas '+perW(),a.pfIn,p.pfIn,'in'],['Gastos '+perW(),a.pfOut,p.pfOut,'out',1],['Sobra '+(S.per===1?'do mês':'do período'),a.pfIn-a.pfOut,p.pfIn-p.pfOut,'pf']];
  return it.map(([l,v,pv,c,inv])=>{let d='saldo hoje';if(pv!=null){if(!pv&&!v)d='sem movimento';else{const ch=pv?(v-pv)/Math.abs(pv)*100:100,good=inv?ch<=0:ch>=0;d=`<span class="${good?'up':'dn'}">${ch>=0?'▲':'▼'} ${Math.abs(Math.round(ch))}%</span> vs ${prevW()}`}}return `<div><div class="l"><i class="tag" style="background:var(--${c})"></i>${l}</div><div class="v${v<0?' dn':''}">${brl(v)}</div><div class="d">${d}</div></div>`}).join('')}
 function dashGrid(k){S._a=aggP(0);S._p=aggP(-1);const ed=S.dedit===k,L=ed?S.dlay:dLayout(k),vis=L.filter(w=>!w.h),hid=L.filter(w=>w.h);
- const edMsg=ed?`<div class="banner"><span><b>Organizando.</b> Arraste os blocos para mudar a ordem (ou use as setas). Em cada bloco escolha a <b>largura</b> e a <b>altura</b>. O ✕ oculta. Toque em Concluir para salvar.</span></div>${hid.length?`<div class="tools" style="margin-bottom:10px"><span class="m">Adicionar:</span>${hid.map(w=>`<button class="chip" data-act="dShow" data-w="${w.id}">${ic('plus')} ${esc(WG[w.id].t)}</button>`).join('')}</div>`:''}`:'';
+ const edMsg=ed?`<div class="banner"><span><b>Organizando.</b> Arraste o bloco pelo cabeçalho para mudar a ordem. Para mudar o <b>tamanho</b>, puxe a borda direita, a borda de baixo ou o canto ◢ com o mouse (duplo clique no canto volta à altura automática). O ✕ oculta. Concluir salva.</span></div>${hid.length?`<div class="tools" style="margin-bottom:10px"><span class="m">Adicionar:</span>${hid.map(w=>`<button class="chip" data-act="dShow" data-w="${w.id}">${ic('plus')} ${esc(WG[w.id].t)}</button>`).join('')}</div>`:''}`:'';
  const ctl=(w,i)=>ed?`<button class="wi" data-act="dMove" data-w="${w.id}" data-d="-1" aria-label="Mover para trás"${i===0?' disabled':''}>${ic('l')}</button><button class="wi" data-act="dMove" data-w="${w.id}" data-d="1" aria-label="Mover para frente"${i===vis.length-1?' disabled':''}>${ic('r')}</button><button class="wi" data-act="dHide" data-w="${w.id}" aria-label="Ocultar">${ic('x')}</button>`:'';
- const szb=w=>ed?`<div class="dsz">${WG[w.id].strip?'':`<span>Largura</span><span class="wsz">${DW.map(([v,l])=>`<button class="${w.w===v?'on':''}" data-act="dW" data-w="${w.id}" data-v="${v}">${l}</button>`).join('')}</span><span>Altura</span><span class="wsz">${DH.map(([v,l])=>`<button class="${w.ht===v?'on':''}" data-act="dH" data-w="${w.id}" data-v="${v}">${l}</button>`).join('')}</span>`}</div>`:'';
- const card=(w,i)=>{const g=WG[w.id],st=`--w:${g.strip?12:w.w}${w.ht!=='a'&&!g.strip?';--hh:'+DHPX[w.ht]+'px':''}`,cls=`dw${w.ht!=='a'&&!g.strip?' fx':''}`;
+ const szb=w=>ed&&!WG[w.id].strip?`<span class="rsz e" data-rz="${w.id}" data-d="e" title="Arraste para mudar a largura"></span><span class="rsz s" data-rz="${w.id}" data-d="s" title="Arraste para mudar a altura · duplo clique: altura automática"></span><span class="rsz se" data-rz="${w.id}" data-d="se" title="Arraste para mudar o tamanho · duplo clique: altura automática"></span>`:'';
+ const card=(w,i)=>{const g=WG[w.id],st=`--w:${g.strip?12:w.w}${w.ht!=='a'&&!g.strip?';--hh:'+dHt(w.ht)+'px':''}`,cls=`dw${w.ht!=='a'&&!g.strip?' fx':''}`;
   if(g.strip)return `<div class="${cls} dstrip" data-w="${w.id}" style="${st}"${ed?' draggable="true"':''}>${ed?`<header class="wh" style="--hc:#687789"><span class="sq"></span><h3>${esc(g.t)}</h3><span class="sp"></span>${ctl(w,i)}</header>`:''}<div class="strip" style="margin:0">${w.id==='kpis'?stripHTML():w.id==='ckpi'?ckpiHTML():kpfHTML()}</div></div>`;
   let sub='',body='';if(w.id==='acoes'){body=acoesBody()}else if(CW[w.id]){[sub,body]=CW[w.id]()}else{[sub,body]=wInfo(w.id)}
   const tools=ed?ctl(w,i):`${g.go?`<a class="wi" href="#${g.go}" aria-label="Abrir ${esc(g.t)}" title="Abrir">${ic('ext')}</a>`:''}<button class="wi" data-act="dEdit" data-k="${k}" aria-label="Organizar" title="Organizar e mudar tamanhos">${ic('ajustes')}</button>`;
@@ -1468,7 +1474,19 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName
  if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();
  else if(e.key==='n'&&!$('#modal').classList.contains('on')&&!/INPUT|TEXTAREA|SELECT/.test(tag)&&!e.metaKey&&!e.ctrlKey&&!$('#app').hidden){e.preventDefault();openForm()}
  else if(e.key==='Enter'&&S.form&&tag==='INPUT'){e.preventDefault();saveForm()}});
-document.addEventListener('dragstart',e=>{const w=e.target.closest&&e.target.closest('.dedit .dw');if(!w)return;S.drag=w.dataset.w;w.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',S.drag)}catch(_){}});
+/* redimensionar blocos com o mouse (modo Organizar) */
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.rsz');if(!h||!S.dlay)return;e.preventDefault();e.stopPropagation();
+ const el=h.closest('.dw'),grid=el.parentElement,cs=getComputedStyle(grid),gap=parseFloat(cs.columnGap)||12,n=(cs.gridTemplateColumns.split(' ').length)||12,colW=(grid.clientWidth-gap*(n-1))/n,it=S.dlay.find(x=>x.id===h.dataset.rz);if(!it)return;
+ const r=el.getBoundingClientRect(),tip=document.createElement('div');tip.className='rztip';document.body.appendChild(tip);el.draggable=false;el.classList.add('rzing');
+ S.rz={el,it,d:h.dataset.d,x:e.clientX,y:e.clientY,w0:r.width,h0:r.height,colW,gap,n,w:it.w,ht:it.ht,tip,moved:false};try{h.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{const z=S.rz;if(!z)return;const dx=e.clientX-z.x,dy=e.clientY-z.y;if(Math.abs(dx)+Math.abs(dy)>3)z.moved=true;
+ if(z.d!=='s'){const span=Math.min(12,Math.max(3,Math.round((z.w0+dx+z.gap)/(z.colW+z.gap))));z.w=span;z.el.style.gridColumn='span '+Math.min(span,z.n)}
+ if(z.d!=='e'){const hh=Math.max(120,Math.round((z.h0+dy)/10)*10);z.ht=hh;z.el.style.height=hh+'px';z.el.classList.add('fx')}
+ z.tip.textContent=`Largura ${z.w}/12`+(z.d!=='e'?` · Altura ${z.ht}px`:'');z.tip.style.left=(e.clientX+14)+'px';z.tip.style.top=(e.clientY+14)+'px'});
+const rzEnd=()=>{const z=S.rz;if(!z)return;S.rz=null;z.tip.remove();z.el.classList.remove('rzing');z.el.draggable=true;if(z.moved){z.it.w=z.w;if(z.d!=='e')z.it.ht=z.ht;render()}};
+document.addEventListener('pointerup',rzEnd);document.addEventListener('pointercancel',rzEnd);
+document.addEventListener('dblclick',e=>{const h=e.target.closest&&e.target.closest('.rsz');if(!h||!S.dlay)return;const it=S.dlay.find(x=>x.id===h.dataset.rz);if(it&&h.dataset.d!=='e'){it.ht='a';render()}});
+document.addEventListener('dragstart',e=>{if(S.rz||(e.target.closest&&e.target.closest('.rsz'))){e.preventDefault();return}const w=e.target.closest&&e.target.closest('.dedit .dw');if(!w)return;S.drag=w.dataset.w;w.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',S.drag)}catch(_){}});
 document.addEventListener('dragover',e=>{if(!S.drag)return;const t=e.target.closest&&e.target.closest('.dedit .dw');if(!t)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x!==t&&x.classList.remove('over'));t.classList.add('over')});
 document.addEventListener('dragend',()=>{S.drag=null;document.querySelectorAll('.over,.dragging').forEach(x=>x.classList.remove('over','dragging'))});
 document.addEventListener('drop',e=>{if(!S.drag||!S.dlay)return;const tw=e.target.closest&&e.target.closest('.dedit .dw');if(!tw)return;e.preventDefault();const L=S.dlay,it=L.find(x=>x.id===S.drag);if(!it||tw.dataset.w===it.id){S.drag=null;return}
